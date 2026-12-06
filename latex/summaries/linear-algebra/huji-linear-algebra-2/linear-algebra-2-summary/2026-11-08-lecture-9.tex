@@ -10,6 +10,9 @@
 \usepackage{graphicx}
 
 \makeatletter
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+
 \@ifundefined{date}{}{\date{}}
 \usepackage{graphicx}
 \usepackage{geometry}
@@ -30,6 +33,10 @@
 \makeatother
 
 \usepackage{babel}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\providecommand{\remarkname}{הערה}
+
 \begin{document}
 \newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
 \title{אלגברה ליניארית {\beginL 2\endL} - הרצאה {\beginL 9\endL}}
@@ -338,12 +345,28 @@ v=\alpha_{1}e_{1}+\alpha_{2}e_{2},\quad u=\beta_{1}e_{1}+\beta_{2}e_{2}
 
 כל חמש האקסיומות מתקיימות, ולכן זו מכפלה פנימית.\\
 
+\begin{rem*}
 אצל אקסלר, כאשר מדובר על \L{$\mathbb{F}^{n}$} ולא מגדירים מכפלה פנימית
 מפורשות, ברירת המחדל היא המכפלה הפנימית הסטנדרטית )הוא קורא לה \textquotedblleft המכפלה
-הפנימית האוקלידית\textquotedblright (.
+הפנימית האוקלידית\textquotedblright (:
 
+עבור \L{%
+\[
+w,z\in\mathbb{F}^{n}:w=\left(w_{1},\dots,w_{n}\right),z=\left(z_{1},\dots,z_{n}\right)
+\]
+}%
+נגדיר\L{%
+\[
+\left\langle w,z\right\rangle =w_{1}\overline{z_{1}}+\dots+w_{n}\overline{z_{n}}
+\]
+}%
+ ובפרט כאשר \L{$\mathbb{F}=\mathbb{R}$}:\L{%
+\[
+\left\langle w,z\right\rangle =w_{1}z_{1}+\dots+w_{n}z_{n}
+\]
+}%
 אפשר להסיק מכך שזו מכפלה פנימית שניתקל בה הרבה.\\
-
+\end{rem*}
 לפי הגדרת הנורמה: \L{%
 \[
 \|u\|=\sqrt{\langle u,u\rangle}=\sqrt{\beta_{1}^{2}+\beta_{2}^{2}}
@@ -440,7 +463,7 @@ v=\alpha_{1}e_{1}+\alpha_{2}e_{2},\quad u=\beta_{1}e_{1}+\beta_{2}e_{2}
 
 הרשימה נקראת אורתונורמלית אם היא אורתוגונלית וגם\L{%
 \[
-\forall1\le i\le n:\quad\left|\left|v_{i}\right|\right|=1
+\forall1\le i\le n:\quad\|v_{i}\|=1
 \]
 }%
 
@@ -453,7 +476,7 @@ v=\alpha_{1}e_{1}+\alpha_{2}e_{2},\quad u=\beta_{1}e_{1}+\beta_{2}e_{2}
 \]
 }%
 
-כי \L{$1=\sqrt[]{1}$} לכן \L{$\left|\left|v\right|\right|=1\iff\left\langle v,v\right\rangle =1$}.\\
+כי \L{$1=\sqrt{1}$} לכן \L{$\|v\|=1\iff\left\langle v,v\right\rangle =1$}.\\
 
 וקטור האפס אורתוגונלי לכל וקטור:\L{%
 \[
@@ -948,13 +971,12 @@ v\neq0_{V}\quad\wedge\quad u\neq0_{V}
 לפי אקסיומת הודאות, \L{$\langle v,v\rangle\neq0$}, כלומר \L{$\|v\|^{2}\neq0$},
 ולכן מותר לחלק ב-\L{$\|v\|^{2}$}.
 
-3. יהי \L{$a\in\mathbb{F}$}. 
+3. נרצה להציג את \L{$u$} בתור ההיטל שלו על \L{$v$} ועוד שארית מאונכת:
+\L{$u=av+w$}.
 
-נבחר \L{$w=u-av\in V$}. אז \L{%
-\[
-u=av+w
-\]
-}%
+יהי \L{$a\in\mathbb{F}$}. נגדיר \L{$w=u-av\in V$}. נקבל \L{$u=w+av$}
+)בין השאר נראה ש-\L{$w$} אורתוגונלי ל-\L{$v$}(.
+
 לפי האדיטיביות וההומוגניות ברכיב הראשון: \L{%
 \[
 \langle u,v\rangle=\langle av+w,v\rangle=a\langle v,v\rangle+\langle w,v\rangle=a\|v\|^{2}+\langle w,v\rangle
@@ -966,41 +988,34 @@ u=av+w
 a=\frac{\langle u,v\rangle}{\|v\|^{2}}
 \]
 }%
-אז \L{%
-\[
-a\|v\|^{2}=\langle u,v\rangle
-\]
-}%
-ולכן מהשוויון ב-3:\L{%
+אז \L{$a\|v\|^{2}=\langle u,v\rangle$} ולכן מהשוויון ב-3:\L{%
 \[
 \langle u,v\rangle=\langle u,v\rangle+\langle w,v\rangle
 \]
 }%
  \L{%
 \[
-\langle w,v\rangle=0
+\therefore\quad\langle w,v\rangle=0
 \]
 }%
-כאשר \L{%
+כלומר \L{$w$} ו-\L{$v$} אורתוגונליים.
+
+מכאן גם \L{$w$} ו-\L{$av$} אורתוגונליים:\L{%
 \[
-w=u-av=u-\frac{\langle u,v\rangle}{\|v\|^{2}}v
+\left\langle w,av\right\rangle \underset{\heartsuit}{=}\overline{a}\left\langle w,v\right\rangle =\overline{a}\cdot0_{\mathbb{F}}=0_{\mathbb{F}}
 \]
 }%
 
-5. נחשב את \L{$\|u\|^{2}$}.
+\L{$\heartsuit$} הומוגניות-צמודה ברכיב השני.
 
-לפי 4 והומוגניות-צמודה ברכיב השני, \L{%
+)כאשר \L{$w=u-av=u-\frac{\langle u,v\rangle}{\|v\|^{2}}v$}(
+
+5. לכן, לפי משפט פיתגורס של מרחבי מכפלה פנימית \L{%
 \[
-\langle w,av\rangle=\overline{a}\langle w,v\rangle=\overline{a}\cdot0=0
+\|u\|^{2}=\|av+w\|^{2}=\|av\|^{2}+\|w\|^{2}
 \]
 }%
-כלומר \L{$w$} ו- \L{$av$} אורתוגונליים, ולכן לפי משפט פיתגורס של
-מרחבי מכפלה פנימית \L{%
-\[
-\|av+w\|^{2}=\|av\|^{2}+\|w\|^{2}
-\]
-}%
-בנוסף, \L{%
+נשים לב:\L{%
 \[
 \|av\|^{2}=\langle av,av\rangle=a\overline{a}\langle v,v\rangle=|a|^{2}\langle v,v\rangle
 \]
@@ -1008,12 +1023,13 @@ w=u-av=u-\frac{\langle u,v\rangle}{\|v\|^{2}}v
 
 מכאן\L{%
 \[
-\left|\left|u\right|\right|^{2}=\left|\left|av+w\right|\right|^{2}=\|av\|^{2}+\|w\|^{2}=|a|^{2}\langle v,v\rangle+\|w\|^{2}
+\|u\|^{2}=|a|^{2}\langle v,v\rangle+\|w\|^{2}
 \]
 }%
-\L{%
+
+נציב \L{$a=\frac{\langle u,v\rangle}{\|v\|^{2}}$} ונקבל\L{%
 \[
-\underset{a=\frac{\langle u,v\rangle}{\|v\|^{2}}}{=}\frac{\left|\langle u,v\rangle\right|^{2}}{\|v\|^{4}}\cdot\|v\|^{2}+\|w\|^{2}=\frac{\left|\langle u,v\rangle\right|^{2}}{\|v\|^{2}}+\|w\|^{2}
+\|u\|^{2}=\frac{\left|\langle u,v\rangle\right|^{2}}{\|v\|^{4}}\cdot\|v\|^{2}+\|w\|^{2}=\frac{\left|\langle u,v\rangle\right|^{2}}{\|v\|^{2}}+\|w\|^{2}
 \]
 }%
 
@@ -1136,7 +1152,7 @@ u=av
 
 3. אם \L{$v=\alpha u$}, אז \L{%
 \[
-\left|\langle u,v\rangle\right|=\left|\langle u,\alpha u\rangle\right|\underset{(4)}{=}\left|\overline{\alpha}\langle u,u\rangle\right|\underset{(2)}{=}|\alpha|\cdot\|u\|^{2}=\left(\left|\alpha\right|\cdot\left|\left|u\right|\right|\right)\cdot\left|\left|u\right|\right|\underset{(3)}{=}\|\alpha u\|\cdot\|u\|=\|u\|\cdot\|v\|
+\left|\langle u,v\rangle\right|=\left|\langle u,\alpha u\rangle\right|\underset{(4)}{=}\left|\overline{\alpha}\langle u,u\rangle\right|\underset{(2)}{=}|\alpha|\cdot\|u\|^{2}=\left(\left|\alpha\right|\cdot\left|\left|u\right|\right|\right)\cdot\|u\|\underset{(3)}{=}\|\alpha u\|\cdot\|u\|=\|u\|\cdot\|v\|
 \]
 }%
 
