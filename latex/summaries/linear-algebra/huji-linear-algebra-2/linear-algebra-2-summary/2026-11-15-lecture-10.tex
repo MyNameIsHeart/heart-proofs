@@ -1,0 +1,957 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{calc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\makeatletter
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{definition}
+\newtheorem*{problem*}{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\providecommand{\problemname}{בעיה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\solutionname}{פתרון}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{אלגברה ליניארית {\beginL 2\endL} - הרצאה {\beginL 10\endL}}
+\author{נעם לב}
+\date{\L{$15.11.2026$}}
+
+\maketitle
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\begin{center}
+האוניברסיטה העברית \textbar{} אלגברה ליניארית ){\beginL 2\endL}( -
+\L{$80135$} \textbar{} סמסטר{\small{} }{\beginL 2027\endL}{\small{} }א'
+)תשפ\textquotedblleft ז א'( \textbar{} מרצה: פרופסור יבגני סטרחוב
+\textbar{} מתרגל: מר לזר גוטרמן
+\par\end{center}%
+\end{minipage}}
+\begin{center}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\par\end{center}
+
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+
+\section{תזכורת - א\textquotedblright ש קושי-שוורץ}
+
+סיכום תשע מכסה חלק מהדברים שמופיעים בהרצאה הזו, לכן לא אחזור עליהם
+ורק אפנה לשם.
+
+נזכיר את א\textquotedblright ש קושי-שוורץ: עבור מרחב מכפלה פנימית
+\L{$\left(V,\left\langle \cdot,\text{\ensuremath{\cdot}}\right\rangle \right)$},
+לכל \L{$u,v\in V$} מתקיים \L{$\left|\langle u,v\rangle\right|\leq\|u\|\cdot\|v\|$}.
+
+\part{שימושים באי-שוויון קושי-שוורץ}
+
+\section{דוגמאות - אי-שוויון קושי-שוורץ במרחבים מהרצאה \L{$9$}}
+
+נציב באי-שוויון קושי-שוורץ, חלק )א(, את שלושה מהמרחבים שראינו בהרצאה
+\L{$9$} )בחלק על דוגמאות למרחבי מכפלה פנימית(.
+
+בכל דוגמה נזכיר את המכפלה הפנימית ואת הנורמה, ונכתוב את אי השוויון
+שמתקבל.
+
+כמו בהרצאה \L{$9$}, \L{$\alpha_{1},\dots,\alpha_{n}$} הם הקואורדינטות
+של \L{$v$} ו- \L{$\beta_{1},\dots,\beta_{n}$} הם הקואורדינטות של
+\L{$u$}.
+
+\subsection{\L{$\mathbb{R}^{n}$} עם המכפלה הפנימית הסטנדרטית}
+
+עבור \L{$v=\alpha_{1}e_{1}+\dots+\alpha_{n}e_{n}$} ו- \L{$u=\beta_{1}e_{1}+\dots+\beta_{n}e_{n}$},
+\L{%
+\[
+\langle v,u\rangle=\alpha_{1}\beta_{1}+\dots+\alpha_{n}\beta_{n}
+\]
+}%
+\L{%
+\[
+\|v\|=\sqrt{\alpha_{1}^{2}+\dots+\alpha_{n}^{2}}
+\]
+}%
+נציב ב- \L{$\left|\langle v,u\rangle\right|\leq\|v\|\cdot\|u\|$}
+ונקבל:\L{%
+\[
+\left|\alpha_{1}\beta_{1}+\dots+\alpha_{n}\beta_{n}\right|\leq\sqrt{\alpha_{1}^{2}+\dots+\alpha_{n}^{2}}\cdot\sqrt{\beta_{1}^{2}+\dots+\beta_{n}^{2}}
+\]
+}%
+
+\subsection{\L{$\mathbb{C}^{n}$} עם המכפלה הפנימית הסטנדרטית}
+
+עבור \L{$v=\alpha_{1}e_{1}+\dots+\alpha_{n}e_{n}$} ו- \L{$u=\beta_{1}e_{1}+\dots+\beta_{n}e_{n}$},
+\L{%
+\[
+\langle v,u\rangle=\alpha_{1}\overline{\beta_{1}}+\dots+\alpha_{n}\overline{\beta_{n}}
+\]
+}%
+\L{%
+\[
+\|v\|=\sqrt{|\alpha_{1}|^{2}+\dots+|\alpha_{n}|^{2}}
+\]
+}%
+נציב ב- \L{$\left|\langle v,u\rangle\right|\leq\|v\|\cdot\|u\|$}
+ונקבל:\L{%
+\[
+\left|\alpha_{1}\overline{\beta_{1}}+\dots+\alpha_{n}\overline{\beta_{n}}\right|\leq\sqrt{|\alpha_{1}|^{2}+\dots+|\alpha_{n}|^{2}}\cdot\sqrt{|\beta_{1}|^{2}+\dots+|\beta_{n}|^{2}}
+\]
+}%
+
+\subsection{מרחב הפונ' הרציפות \L{$C[0,1]$} עם המכפלה הפנימית שראינו}
+
+\L{$C[0,1]$} הוא מרחב הפונקציות הרציפות \L{$f:[0,1]\to\mathbb{R}$},
+מעל \L{$\mathbb{R}$}, עם \L{%
+\[
+\langle f,g\rangle=\int_{0}^{1}f(x)g(x)dx
+\]
+}%
+\L{%
+\[
+\|f\|=\sqrt{\int_{0}^{1}f^{2}(x)dx}
+\]
+}%
+נקבל שלכל שתי פונקציות \L{$f,g$} רציפות בקטע \L{$[0,1]$}: \L{%
+\[
+\left|\int_{0}^{1}f(x)g(x)dx\right|\leq\sqrt{\int_{0}^{1}f^{2}(x)dx}\cdot\sqrt{\int_{0}^{1}g^{2}(x)dx}
+\]
+}%
+
+\section{טענה - חסם על הערך המוחלט של ערך עצמי}
+
+יהי \L{$V$} מ\textquotedblright ו מעל \L{$\mathbb{C}$} כך ש- \L{%
+\[
+\dim V=n\geq1,\quad T\in\mathcal{L}(V)
+\]
+}%
+ויהי \L{$\lambda$} ערך עצמי של \L{$T$}. \\
+
+\begin{rem*}
+מה אפשר לומר על \L{$|\lambda|$}? \L{%
+\[
+0\leq|\lambda|\leq\ ?
+\]
+}%
+
+היינו רוצים נוסחה ל-\L{$\lambda$}, אבל זה שורש של הפולינום האופייני,
+וכאשר \L{$n$} גדול זה נהיה לא מעשי לחשב את השורשים של הפולינום האופייני:
+לכן נחפש חסם.
+
+אי אפשר לשפר את החסם מלמטה באופן כללי )למשל, ראינו דוגמאות בהן \L{$\lambda=0$}(.\\
+\end{rem*}
+יהי \L{$\mathcal{B}_{V}=(v_{1},\dots,v_{n})$} בסיס ב-\L{$V$}, ונסמן
+\L{%
+\[
+A=M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}a_{1,1} & \cdots & a_{1,n}\\
+\vdots &  & \vdots\\
+a_{n,1} & \cdots & a_{n,n}
+\end{pmatrix}
+\]
+}%
+
+אז
+
+\L{%
+\[
+|\lambda|^{2}\leq\sum_{i=1}^{n}\sum_{j=1}^{n}|a_{i,j}|^{2}\underset{\left(*\right)}{=}\|A\|^{2}
+\]
+}%
+ \L{$\left(*\right)$} לפי הנורמה במרחב המטריצות מהרצאה \L{$9$} )דוגמה
+- מרחב המטריצות, המקרה הכללי, עם \L{$m=n$}(.
+
+כלומר, הטענה אומרת ש- \L{$|\lambda|\leq\|A\|$}. \\
+
+האינטואיציה לטענה הזו היא שמאיברי המטריצה בונים את הפולינום האיפייני,
+ולפולינום עם מקדמים קטנים לא יכול להיות שורש גדול באופן לא פרופורציונאלי
+למקדמים.\\
+
+\begin{proof}
+1. \L{$\lambda$} הוא ערך עצמי של \L{$T$}, לכן קיים \L{$0_{V}\ne v\in V$}
+כך ש- \L{%
+\[
+T(v)=\lambda v
+\]
+}%
+
+2. \L{$\mathcal{B}_{V}$} בסיס ב-\L{$V$}, לכן קיימים \L{$c_{1},\dots,c_{n}\in\mathbb{C}$}
+כך ש- \L{%
+\[
+v=c_{1}v_{1}+\dots+c_{n}v_{n}
+\]
+}%
+כלומר \L{%
+\[
+M(v,\mathcal{B}_{V})=\begin{pmatrix}c_{1}\\
+\vdots\\
+c_{n}
+\end{pmatrix}\in\mathbb{C}^{n}
+\]
+}%
+
+כאשר \L{$M(v,\mathcal{B}_{V})$} הוא וקטור הקואורדינטות \L{$\left[v\right]_{\mathcal{B}_{V}}$}
+)זה הסימון של אקסלר(.
+
+המטריצה המייצגת כפול וקטור הקואורדינטות של \L{$v$} היא וקטור הקואורדינטות
+של \L{$T(v)$} )רענון ההגדרות בהרצאה \L{$1$}(.
+
+לכן מהשוויון \L{$T(v)=\lambda v$} נקבל: \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})\cdot M(v,\mathcal{B}_{V})=\lambda\cdot M(v,\mathcal{B}_{V})
+\]
+}%
+
+ובצורה מפורשת: \L{%
+\[
+\begin{pmatrix}a_{1,1} & \cdots & a_{1,n}\\
+\vdots &  & \vdots\\
+a_{j,1} & \cdots & a_{j,n}\\
+\vdots &  & \vdots\\
+a_{n,1} & \cdots & a_{n,n}
+\end{pmatrix}\begin{pmatrix}c_{1}\\
+\vdots\\
+c_{n}
+\end{pmatrix}=\lambda\begin{pmatrix}c_{1}\\
+\vdots\\
+c_{n}
+\end{pmatrix}
+\]
+}%
+{\beginL 3\endL}. בפרט, לכל \L{$j\in\{1,\dots,n\}$} מתקיים \L{%
+\[
+\lambda c_{j}=\sum_{i=1}^{n}a_{j,i}c_{i}=a_{j,1}c_{1}+\dots+a_{j,n}c_{n}
+\]
+}%
+{\beginL 4\endL}. נרצה להציג את הסכום כמכפלה פנימית במרחב \L{$\mathbb{C}^{n}$}.
+נגדיר \L{%
+\[
+\alpha=\begin{pmatrix}a_{j,1}\\
+\vdots\\
+a_{j,n}
+\end{pmatrix}\overset{\text{def}}{=}\begin{pmatrix}\alpha_{1}\\
+\vdots\\
+\alpha_{n}
+\end{pmatrix}\in\mathbb{C}^{n}
+\]
+}%
+\L{%
+\[
+\beta=\begin{pmatrix}\overline{c_{1}}\\
+\vdots\\
+\overline{c_{n}}
+\end{pmatrix}\overset{\text{def}}{=}\begin{pmatrix}\beta_{1}\\
+\vdots\\
+\beta_{n}
+\end{pmatrix}\in\mathbb{C}^{n}
+\]
+}%
+
+)בחרנו כך את \L{$\beta$} בשביל שנקבל עכשיו \L{$\overline{\beta_{i}}=\overline{\overline{c_{i}}}=c_{i}$}(
+
+לכן לפי הגדרת המכפלה הפנימית הסטנדרטית ב-\L{$\mathbb{C}^{n}$} )הרצאה
+\L{$9$}(: \L{%
+\[
+\left\langle \alpha,\beta\right\rangle =\alpha_{1}\overline{\beta_{1}}+\dots+\alpha_{n}\overline{\beta_{n}}=a_{j,1}c_{1}+\dots+a_{j,n}c_{n}
+\]
+}%
+מכאן \L{%
+\[
+\lambda c_{j}=\left\langle \alpha,\beta\right\rangle 
+\]
+}%
+
+יבגני אמר שזה המעבר החשוב ביותר בתרגיל מהסוג הזה - להבין שאת הסכום
+אפשר להציג כמכפלה פנימית.
+
+5. לפי א\textquotedblright ש קושי-שוורץ: \L{%
+\[
+|\lambda c_{j}|^{2}=\left|\langle\alpha,\beta\rangle_{\mathbb{C}^{n}}\right|^{2}\leq\|\alpha\|^{2}\cdot\|\beta\|^{2}
+\]
+}%
+לפי הנוסחה לנורמה ב-\L{$\mathbb{C}^{n}$} )הרצאה \L{$9$}(: \L{%
+\[
+\|\alpha\|^{2}=|a_{j,1}|^{2}+\dots+|a_{j,n}|^{2}=\sum_{k=1}^{n}|a_{j,k}|^{2}
+\]
+}%
+\L{%
+\[
+\|\beta\|^{2}=\sum_{\ell=1}^{n}|c_{\ell}|^{2}
+\]
+}%
+בסה\textquotedblright כ קיבלנו:\L{%
+\begin{align*}
+\forall j & \in\{1,\dots,n\}:\\
+ & |\lambda c_{j}|^{2}=|\lambda|^{2}|c_{j}|^{2}\leq\left(\sum_{k=1}^{n}|a_{j,k}|^{2}\right)\cdot\left(\sum_{\ell=1}^{n}|c_{\ell}|^{2}\right)
+\end{align*}
+}%
+
+6. נסכום את אי-השוויונות מ-\L{$1$} עד \L{$n$} ונקבל\L{%
+\[
+|\lambda|^{2}\left(\sum_{j=1}^{n}|c_{j}|^{2}\right)\leq\left(\sum_{j=1}^{n}\sum_{k=1}^{n}|a_{j,k}|^{2}\right)\cdot\left(\sum_{\ell=1}^{n}|c_{\ell}|^{2}\right)
+\]
+}%
+
+7. \L{$v$} הוא וקטור עצמי של \L{$\lambda$}, לכן \L{$v\neq0_{V}$},
+כלומר קיים \L{$1\le i\le n$} עבורו \L{$c_{i}\ne0$}. מכאן \L{%
+\[
+\sum_{j=1}^{n}|c_{j}|^{2}=\sum_{\ell=1}^{n}|c_{\ell}|^{2}\neq0
+\]
+}%
+לכן אפשר לחלק בסכום הזה ולקבל\L{%
+\[
+|\lambda|^{2}\leq\sum_{j=1}^{n}\sum_{k=1}^{n}|a_{j,k}|^{2}
+\]
+}%
+כנדרש. 
+\end{proof}
+כדאי לשים לב שהצמצום אפשרי רק אחרי הסכימה על \L{$j$}, כשאותו סכום
+מופיע בשני האגפים. 
+
+בפרט, לא נכון לחסום את \L{$|\lambda|^{2}$} בסכום על שורה אחת של המטריצה;
+צריך את כל איברי המטריצה.
+
+\subsection{מבחנים בע\textquotedblright פ לקראת דוקטורט )\L{$\text{\ensuremath{"}Don't Panic\ensuremath{"} - D. Adams}$}(}
+
+אי השוויון שראינו עכשיו נכון בכל מ\textquotedblright ו נ\textquotedblright ס
+מעל \L{$\mathbb{R}$} או \L{$\mathbb{C}$} ללא תלות בהעתקה, בבסיס
+או בערך עצמי.
+
+יבגני סיפר שאוהבים לשאול עליו בכל מני אוניברסיטאות במבחנים בע\textquotedblright פ
+לקראת דוקטורט.
+
+למשל,
+\begin{problem*}
+נתונה מטריצה ממשית\L{%
+\[
+\begin{pmatrix}\alpha & \beta\\
+\gamma & \delta
+\end{pmatrix}
+\]
+}%
+כך ש- \L{%
+\[
+\alpha^{2}+\beta^{2}+\gamma^{2}+\delta^{2}=4
+\]
+}%
+האם ייתכן שיש לה ערך עצמי השווה ל-\L{$5$}?
+\end{problem*}
+\begin{sol*}
+מהטענה שראינו עכשיו,\L{%
+\[
+\left|\lambda\right|^{2}\le\alpha^{2}+\beta^{2}+\gamma^{2}+\delta^{2}=4
+\]
+}%
+\L{%
+\[
+\therefore\quad\left|\lambda\right|\le2<5
+\]
+}%
+ והתשובה היא לא.
+\end{sol*}
+
+\part{א\textquotedblright ש המשולש}
+
+\section{משפט א\textquotedblright ש המשולש}
+
+המשפט כבר מופיע בנספח של הרצאה \L{$9$}, יחד עם ההוכחה של )א( ושל
+)ב(\L{$;$} שם הוא נלקח מהרשומות. 
+
+בהרצאה הזאת יבגני כתב אותו על הלוח והוכיח באותה דרך, לכן לא נחזור
+על ההוכחות.
+
+נזכיר את המשפט:
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}$}
+)כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}(
+ויהיו \L{$u,v\in V$}. אז:
+
+)א( \L{%
+\[
+\|u+v\|\leq\|u\|+\|v\|
+\]
+}%
+
+)ב( אם \L{%
+\[
+\|u+v\|=\|u\|+\|v\|,\quad u\neq0_{V},\quad v\neq0_{V}
+\]
+}%
+אז קיים \L{$0<\alpha\in\mathbb{R}$}, כך ש- \L{%
+\[
+u=\alpha v
+\]
+}%
+
+המשפט הזה הוא למעשה מסקנה מא\textquotedblright ש קושי-שוורץ.
+
+ב-)ב( יש יותר מידע על הסקלר מאשר בקושי-שוורץ: \L{$\alpha$} אינו סתם
+סקלר מהשדה, אלא ממשי וחיובי ממש.
+
+\subsection{הבדל מהנספח של הרצאה \L{$9$}: \L{$\alpha>0$}}
+
+בנספח נכתב ב-)ב( \L{$\alpha\geq0$}.
+
+לעומת זאת, בהרצאה השתמשנו בניסוח \L{$\alpha>0$}.\\
+
+בניסוח \L{$\alpha>0$}, מתחילים בכך ש-\L{$u\ne0_{V}$} ו- \L{$u=\alpha v$},
+לכן חייב להתקיים \L{$\alpha\ne0$}.
+
+מסיימים את ההוכחה ב- \L{$\text{Re}(\alpha)=|\alpha|=\sqrt[]{x^{2}+y^{2}}$},
+מכאן \L{$\alpha$} ממשי וגם גדול או שווה לאפס, ואנחנו יודעים מקודם
+שהוא לא שווה לאפס: לכן הוא גדול ממש מאפס וסיימנו.\\
+
+למעשה, זה ניסוח עדיף, כי הוא נותן מידע יותר חזק על הסקלר הזה.
+
+\subsection{במישור}
+
+נניח כי \L{$V=\mathbb{R}^{2}$}. יהיו \L{$\vec{u},\vec{v}$} שני וקטורים
+במישור ותהי \L{$\theta$} הזווית ביניהם.
+
+1. ראינו בהרצאה \L{$9$} )בהקדמה, ובהערה על קוסינוס במרחב מכפלה פנימית(
+שבמישור מתקיים \L{%
+\[
+\langle\vec{u},\vec{v}\rangle=|\vec{u}|\cdot|\vec{v}|\cdot\cos\theta
+\]
+}%
+
+מכאן, א\textquotedblright ש קושי-שוורץ במישור אומר שהערך המוחלט של
+קוסינוס של כל זווית הוא לכל היותר \L{$1$}: \L{%
+\[
+\left|\langle\vec{u},\vec{v}\rangle\right|\leq|\vec{u}|\cdot|\vec{v}|\iff|\cos\theta|\leq1
+\]
+}%
+
+2. נסמן ב-\L{$\vec{\gamma}$} את הסכום \L{$\vec{u}+\vec{v}$} )כמו
+באיור שעל הלוח(. אי-שוויון המשולש במישור אומר ש- \L{%
+\[
+|\vec{\gamma}|\leq|\vec{u}|+|\vec{v}|
+\]
+}%
+
+\section{דוגמה - אי-שוויון המשולש ב- \L{$C[0,1]$}}
+
+ניקח את \L{%
+\[
+C[0,1]=\left\{ f:\left[0,1\right]\rightarrow\mathbb{R}:f\text{ is continuous}\right\} 
+\]
+}%
+ עם המכפלה הפנימית והנורמה שראינו.
+
+יהיו \L{$f,g\in C\left[0,1\right]$}. לפי א\textquotedblright ש המשולש\L{%
+\[
+\|f+g\|\le\|f\|+\|g\|
+\]
+}%
+\L{%
+\[
+\sqrt[]{\int_{0}^{1}\left(f\left(x\right)+g\left(x\right)\right)^{2}dx}\le\sqrt{\int_{0}^{1}f^{2}\left(x\right)dx}+\sqrt{\int_{0}^{1}g^{2}\left(x\right)dx}
+\]
+}%
+
+\part{רשימות אורתונורמליות ותהליך גרם-שמידט}
+
+\section{תזכורת - רשימה אורתונורמלית}
+
+תהי \L{$S=\left(v_{1},\dots,v_{n}\right)$} רשימה של וקטורים מ-\L{$V$}.
+
+הרשימה נקראת אורתונורמלית אם\L{%
+\[
+\forall1\le i,j\le n:\quad\left\langle v_{i},v_{j}\right\rangle =\begin{cases}
+0 & i\ne j\\
+1 & i=j
+\end{cases}
+\]
+}%
+
+\section{טענה - כל רשימה אורתונורמלית היא בלתי תלויה לינארית}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}$}
+ותהי \L{$(e_{1},\dots,e_{m})$} רשימה אורתונורמלית ב-\L{$V$}.
+
+אז \L{$(e_{1},\dots,e_{m})$} בלתי תלויה לינארית.
+\begin{proof}
+1. יהיו \L{$\alpha_{1},\dots,\alpha_{m}\in\mathbb{F}$} כך ש- \L{%
+\[
+\alpha_{1}e_{1}+\dots+\alpha_{m}e_{m}=0_{V}
+\]
+}%
+נרצה להוכיח ש- \L{%
+\[
+\alpha_{1}=\dots=\alpha_{m}=0
+\]
+}%
+
+{\beginL 2\endL}. מההנחה מתקיים\L{%
+\[
+\left\langle \alpha_{1}e_{1}+\dots+\alpha_{m}e_{m},\alpha_{1}e_{1}+\dots+\alpha_{m}e_{m}\right\rangle =\left\langle 0_{V},0_{V}\right\rangle =0_{\mathbb{F}}
+\]
+}%
+
+לפי אדיטיביות והומוגניות ברכיב הראשון זה שקול ל:\L{%
+\[
+\underset{i=1}{\overset{m}{\sum}}\alpha_{i}\left\langle e_{i},\alpha_{1}e_{1}+\dots+\alpha_{m}e_{m}\right\rangle =0
+\]
+}%
+לפי אדיטיביות ברכיב השני והומוגניות-צמודה ברכיב השני זה שקול ל:\L{%
+\[
+\underset{i=1}{\overset{m}{\sum}}\underset{j=1}{\overset{m}{\sum}}\alpha_{i}\overline{\alpha_{j}}\left\langle e_{i},e_{j}\right\rangle =0
+\]
+}%
+
+ומכך שהרשימה אורתונורמלית כאשר \L{$i\ne j$} הנסכם הוא אפס, אז נקבל
+שזה שקול ל:\L{%
+\[
+\underset{i=1}{\overset{m}{\sum}}\alpha_{i}\overline{\alpha_{i}}\left\langle e_{i},e_{i}\right\rangle =0
+\]
+}%
+
+ושוב מכך שהרשימה אורתונורמלית, לכל \L{$i$} מתקיים \L{$\left\langle e_{i},e_{i}\right\rangle =1$}
+לכן זה שקול ל:\L{%
+\[
+\underset{i=1}{\overset{m}{\sum}}\alpha_{i}\overline{\alpha_{i}}=0
+\]
+}%
+\L{%
+\[
+\iff\underset{i=1}{\overset{m}{\sum}}|\alpha_{i}|^{2}=0
+\]
+}%
+
+3. סכום של מספרים ממשיים אי-שליליים שווה ל-\L{$0$} רק אם כולם שווים
+ל-\L{$0$}. אז\L{%
+\[
+\forall1\le i\le m:\left|\alpha_{i}\right|^{2}=0
+\]
+}%
+\L{%
+\[
+\therefore\quad\forall1\le i\le m:\alpha_{i}=0
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\section{טענת עזר - מכפלה פנימית של וקטור שאינו וקטור האפס חלקי הנורמה שלו,
+עם עצמו, שווה ל-\L{$1$}}
+\begin{rem*}
+זה לא היה בהרצאה, אבל משתמשים בעובדה הזאת הרבה ואני רוצה להוכיח אותה.
+\end{rem*}
+\begin{proof}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית ויהי \L{$0_{V}\ne v\in V$}.
+אז\L{%
+\begin{align*}
+ & \left\langle \frac{v}{\|v\|},\frac{v}{\|v\|}\right\rangle \\
+ & \underset{\left(1\right)}{=}\frac{1}{\|v\|}\cdot\overline{\frac{1}{\|v\|}}\cdot\left\langle v,v\right\rangle \\
+ & \underset{\left(2\right)}{=}\frac{1}{\|v\|}\cdot\frac{1}{\|v\|}\cdot\left\langle v,v\right\rangle \\
+ & =\frac{1}{\|v\|^{2}}\cdot\left\langle v,v\right\rangle =\frac{1}{\|v\|^{2}}\cdot\|v\|^{2}=1
+\end{align*}
+}%
+
+\L{$\left(1\right)$} הומוגניות ברכיב הראשון והומוגניות-צמודה ברכיב
+השני
+
+\L{$\left(2\right)$} הנורמה היא תמיד מספר ממשי והצמוד של מספר ממשי
+הוא המספר עצמו
+\end{proof}
+
+\section{טענת עזר - נורמה של וקטור שווה לאפס אם\textquotedblright ם הוקטור
+שווה לאפס}
+\begin{rem*}
+בהרצאה {\beginL 9\endL} זה מופיע כהערה, אבל משתמשים בעובדה הזאת הרבה
+ואני רוצה להוכיח אותה.
+\end{rem*}
+\begin{proof}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית ויהי \L{$v\in V$}.
+אז\L{%
+\begin{align*}
+\|v\| & =0_{\mathbb{F}}\\
+\iff & \sqrt{\left\langle v,v\right\rangle }=0_{\mathbb{F}}\\
+\iff & \left\langle v,v\right\rangle =0_{\mathbb{F}}\\
+\underset{\left(1\right)}{\iff} & v=0_{V}
+\end{align*}
+}%
+
+\L{$\left(1\right)$} מאקסיומת הודאות
+\end{proof}
+
+\section{שאלה - קיום בסיס אורתונורמלי}
+
+אנחנו יודעים שלמשל במרחב \L{$\mathbb{R}^{2}$} עם המכפלה הפנימית הסטנדרטית
+קיים בסיס אורתונורמלי, כמו \L{$\left(e_{1},e_{2}\right)$} מהדוגמה
+בהרצאה {\beginL 9\endL}. 
+
+נרצה לדעת אם בכל מרחב מכפלה פנימית \L{$\left(V,\left\langle \cdot,\cdot\right\rangle \right)$}
+)עם \L{$\dim V=n$}( קיים בסיס אורתונורמלי.
+
+התשובה לכך היא שכן, ונוכיח זאת ע\textquotedblright י כך שנוכיח אלגוריתם
+שבונה מרשימה בת\textquotedblright ל רשימה אורתונורמלית.
+
+בצורה זו נוכל לקחת בסיס כלשהו של \L{$V$}, שהוא בודאי רשימה בת\textquotedblright ל,
+להפעיל עליו את האלגוריתם ולקבל רשימה אורתונורמלית שהיא בסיס.
+
+\section{משפט - תהליך גרם-שמידט \L{$(\text{The Gram-Schmidt Orthogonalization Procedure})$}}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית ותהי \L{$(v_{1},\dots,v_{m})$}
+רשימה בת\textquotedblright ל ב-\L{$V$}.
+
+אז קיימת רשימה \L{$\left(e_{1},\dots,e_{m}\right)$} ב-\L{$V$} שהיא
+אורתונורמלית ב-\L{$(V,\langle\cdot,\cdot\rangle)$} וגם \L{%
+\begin{align*}
+\forall1 & \le j\le m:\\
+ & \text{Span}(e_{1},\dots,e_{j})=\text{Span}(v_{1},\dots,v_{j})
+\end{align*}
+}%
+
+\begin{rem*}
+זה משפט מפורסם, וההוכחה שלו היא למעשה האלגוריתם שבונה את הרשימה הזו
+מתוך הרשימה המקורית.
+
+זו לא סתם רשימה אורתונורמלית, אלא תתי-המרחבים שמוגדרים בעזרת הרשימה
+המקורית מתקבלים גם בעזרת הרשימה החדשה.
+\end{rem*}
+\begin{proof}
+נניח כי \L{$(v_{1},\dots,v_{m})$} רשימה בת\textquotedblright ל ב-\L{$V$}.
+
+נוכיח באינדוקציה על \L{$m$}.
+
+{\beginL 1\endL}. עבור \L{$m=1$}, הרשימה \L{$\left(v_{1}\right)$}
+בת\textquotedblright ל, לכן \L{$v_{1}\ne0_{V}$} ולכן גם \L{$\|v_{1}\|\ne0_{\mathbb{F}}$}
+ואפשר לחלק בו.
+
+נגדיר\L{%
+\[
+e_{1}\overset{\text{def}}{=}\frac{v_{1}}{\|v_{1}\|}
+\]
+}%
+אז לפי טענת העזר שראינו\L{%
+\[
+\left\langle e_{1},e_{1}\right\rangle =1
+\]
+}%
+
+וגם \L{%
+\[
+e_{1}=\frac{1}{\|v_{1}\|}\cdot v_{1},\quad v_{1}=\|v_{1}\|\cdot e_{1}
+\]
+}%
+כלומר כל אחד מהם הוא כפולה של השני בסקלר. לכן\L{%
+\[
+\text{Span}(e_{1})=\text{Span}(v_{1})
+\]
+}%
+כנדרש.
+
+2. עבור \L{$m=2$}, נגדיר את \L{$e_{1}$} כמו בשלב \L{$1$}, ונגדיר
+\L{%
+\[
+e_{2}\overset{\text{def}}{=}\frac{v_{2}-\langle v_{2},e_{1}\rangle e_{1}}{\|v_{2}-\langle v_{2},e_{1}\rangle e_{1}\|}
+\]
+}%
+ראשית, נוכיח כי \L{$e_{2}$} מוגדר היטב, כלומר שהמכנה הוא לא אפס.
+
+נניח בשלילה שמתקיים \L{$v_{2}=\langle v_{2},e_{1}\rangle e_{1}$}.
+אז נציב את \L{$e_{1}$} ונקבל\L{%
+\[
+v_{2}=\langle v_{2},e_{1}\rangle e_{1}=\langle v_{2},e_{1}\rangle\cdot\frac{1}{\|v_{1}\|}\cdot v_{1}
+\]
+}%
+
+כלומר, \L{$v_{2}$} הוא כפולה בסקלר של \L{$v_{1}$}, בסתירה להנחה
+ש-\L{$\left(v_{1},v_{2}\right)$} בת\textquotedblright ל.
+
+\L{$e_{2}$} הוא וקטור חלקי הנורמה שלו, לכן לפי טענת העזר שראינו\L{%
+\[
+\langle e_{2},e_{2}\rangle=1
+\]
+}%
+בנוסף, לפי אדיטיביות והומוגניות ברכיב הראשון\L{%
+\[
+\left\langle \langle v_{2},e_{1}\rangle e_{1},e_{1}\right\rangle =\left\langle v_{2},e_{1}\right\rangle \cdot\left\langle e_{1},e_{1}\right\rangle 
+\]
+}%
+\L{%
+\[
+\left\langle e_{2},e_{1}\right\rangle =\left\langle \frac{1}{\|v_{2}-\langle v_{2},e_{1}\rangle e_{1}\|}\cdot\left(v_{2}-\langle v_{2},e_{1}\rangle e_{1}\right),e_{1}\right\rangle 
+\]
+}%
+\L{%
+\[
+=\frac{1}{\|v_{2}-\langle v_{2},e_{1}\rangle e_{1}\|}\cdot\left\langle v_{2}-\langle v_{2},e_{1}\rangle e_{1},e_{1}\right\rangle 
+\]
+}%
+\L{%
+\[
+=\frac{1}{\|v_{2}-\langle v_{2},e_{1}\rangle e_{1}\|}\cdot\left(\left\langle v_{2},e_{1}\right\rangle -\left\langle \langle v_{2},e_{1}\rangle e_{1},e_{1}\right\rangle \right)
+\]
+}%
+\L{%
+\[
+=\frac{1}{\|v_{2}-\langle v_{2},e_{1}\rangle e_{1}\|}\cdot\left(\left\langle v_{2},e_{1}\right\rangle -\left\langle v_{2},e_{1}\right\rangle \cdot\underset{=1}{\underbrace{\left\langle e_{1},e_{1}\right\rangle }}\right)
+\]
+}%
+\L{%
+\[
+=\frac{1}{\|v_{2}-\langle v_{2},e_{1}\rangle e_{1}\|}\cdot\left(\underset{=0}{\underbrace{\left\langle v_{2},e_{1}\right\rangle -\left\langle v_{2},e_{1}\right\rangle }}\right)=0
+\]
+}%
+ולפי סימטריית הצמוד גם \L{$\langle e_{1},e_{2}\rangle=0$}.
+
+בסך הכל קיבלנו:\L{%
+\[
+\begin{cases}
+\left\langle e_{1},e_{1}\right\rangle  & =1\\
+\left\langle e_{2},e_{2}\right\rangle  & =1\\
+\left\langle e_{1},e_{2}\right\rangle  & =0\\
+\left\langle e_{2},e_{1}\right\rangle  & =0
+\end{cases}
+\]
+}%
+
+לכן \L{$(e_{1},e_{2})$} אורתונורמלית כנדרש.
+
+כבר הראינו שמתקיים \L{$e_{1}\in\text{Span}\left(v_{1}\right)$}.
+
+מההגדרה שלו, \L{$e_{2}$} הוא צירוף לינארי של \L{$v_{2}$} ו-\L{$e_{1}$}.
+
+היות ו-\L{$e_{1}$} הוא צ\textquotedblright ל של \L{$v_{1}$}, נקבל
+ש-\L{$e_{2}$} הוא צ\textquotedblright ל של \L{$v_{2}$} ו-\L{$v_{1}$},
+כלומר\L{%
+\[
+e_{2}\in\text{Span}(v_{1},v_{2})
+\]
+}%
+לכן \L{%
+\[
+\text{Span}(e_{1},e_{2})\subseteq\text{Span}(v_{1},v_{2})
+\]
+}%
+אבל \L{$\left(e_{1},e_{2}\right)$} אורתונורמלית, לכן לפי הטענה שראינו
+היום היא בת\textquotedblright ל, וגם \L{$(v_{1},v_{2})$} בת\textquotedblright ל
+מההנחה.
+
+רשימה בת\textquotedblright ל היא בסיס של הפרוש שלה, לכן המימד של שני
+התמ\textquotedblright וים האלו הוא \L{$2$}.
+
+למדנו בלינארית {\beginL 1\endL} שתמ\textquotedblright ו המוכל בתמ\textquotedblright ו
+מאותו מימד שווה לו, לכן בסה\textquotedblright כ\L{%
+\[
+\text{Span}(e_{1},e_{2})=\text{Span}(v_{1},v_{2})
+\]
+}%
+
+כנדרש.
+
+3. יהי \L{$m\ge2$}. 
+
+נניח שהמשפט מתקיים לכל רשימה בת\textquotedblright ל ב-\L{$V$} באורך
+\L{$m-1$} ונוכיח שהוא מתקיים גם עבור כל רשימה בת\textquotedblright ל
+ב-\L{$V$} באורך \L{$m$}.
+
+{\beginL 4\endL}. תהא \L{$\left(v_{1},\dots,v_{m}\right)$} רשימה
+בת\textquotedblright ל של איברים ב-\L{$V$}.
+
+בפרט, גם הרשימה \L{$\left(v_{1},\dots,v_{m-1}\right)$} היא בת\textquotedblright ל,
+ולפי הנחת האינדוקציה קיימת רשימה אורתונורמלית \L{$\left(e_{1},\dots,e_{m-1}\right)$}
+ב-\L{$V$} כך ש-\L{%
+\[
+\forall1\le j\le m-1:\text{Span}\left(e_{1},\dots,e_{j}\right)=\text{Span}\left(v_{1},\dots,v_{j}\right)
+\]
+}%
+נגדיר\L{%
+\[
+e_{m}\overset{\text{def}}{=}\frac{v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1}}{\|v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1}\|}
+\]
+}%
+
+{\beginL 5\endL}. ראשית, נוכיח כי \L{$e_{m}$} מוגדר היטב, כלומר שהמכנה
+הוא לא אפס.
+
+נניח בשלילה שהמכנה מתאפס.\L{%
+\[
+\|v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1}\|=0
+\]
+}%
+
+אז לפי טענת עזר שראינו\L{%
+\[
+v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1}=0_{V}
+\]
+}%
+
+לפי הנחת האינדוקציה \L{$\text{Span}(e_{1},\dots,e_{m-1})=\text{Span}(v_{1},\dots,v_{m-1})$}
+ונקבל\L{%
+\[
+v_{m}=\underset{\in\text{Span}(e_{1},\dots,e_{m-1})}{\underbrace{\langle v_{m},e_{1}\rangle e_{1}+\dots+\langle v_{m},e_{m-1}\rangle e_{m-1}}}\in\text{Span}(v_{1},\dots,v_{m-1})
+\]
+}%
+
+בסתירה לכך שהרשימה \L{$(v_{1},\dots,v_{m})$} בת\textquotedblright ל.
+
+{\beginL 6\endL}. נוכיח כי\L{%
+\[
+\langle e_{m},e_{1}\rangle=\dots=\langle e_{m},e_{m-1}\rangle=0
+\]
+}%
+יהי \L{$j\in\{1,\dots,m-1\}$}. 
+
+לפי אדיטיביות והומוגניות ברכיב הראשון מתקיים\L{%
+\[
+\left\langle e_{m},e_{j}\right\rangle =\left\langle \frac{v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1}}{\|v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1}\|},e_{j}\right\rangle 
+\]
+}%
+\L{%
+\[
+=\frac{1}{\|v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1}\|}\cdot\left\langle v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1},e_{j}\right\rangle 
+\]
+}%
+
+בשביל לקצר, נסמן\L{%
+\[
+N\overset{\text{def}}{=}\|v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1}\|
+\]
+}%
+
+אז\L{%
+\[
+\frac{1}{N}\cdot\left\langle v_{m}-\left\langle v_{m},e_{1}\right\rangle e_{1}-\dots-\left\langle v_{m},e_{m-1}\right\rangle e_{m-1},e_{j}\right\rangle 
+\]
+}%
+\L{%
+\[
+=\frac{1}{N}\cdot\left(\left\langle v_{m},e_{j}\right\rangle -\left\langle \left\langle v_{m},e_{1}\right\rangle e_{1},e_{j}\right\rangle -\dots-\left\langle \left\langle v_{m},e_{m-1}\right\rangle e_{m-1},e_{j}\right\rangle \right)
+\]
+}%
+\L{%
+\[
+=\frac{1}{N}\cdot\left(\left\langle v_{m},e_{j}\right\rangle -\left\langle v_{m},e_{1}\right\rangle \cdot\left\langle e_{1},e_{j}\right\rangle -\dots-\left\langle v_{m},e_{m-1}\right\rangle \cdot\left\langle e_{m-1},e_{j}\right\rangle \right)
+\]
+}%
+לפי הנחת האינדוקציה, הרשימה \L{$(e_{1},\dots,e_{m-1})$} אורתונורמלית,
+לכן המכפלה היחידה מבין \L{$\langle e_{1},e_{j}\rangle,\dots,\langle e_{m-1},e_{j}\rangle$}
+השונה מאפס היא \L{$\langle e_{j},e_{j}\rangle=1$}:\L{%
+\[
+=\frac{1}{N}\cdot\left(\left\langle v_{m},e_{j}\right\rangle -\left\langle v_{m},e_{j}\right\rangle \right)=\frac{1}{N}\cdot0=0
+\]
+}%
+ולפי סימטריית הצמוד גם \L{$\langle e_{j},e_{m}\rangle=0$}.
+
+בנוסף, \L{$e_{m}$} הוא וקטור מחולק בנורמה שלו, ולכן \L{$\langle e_{m},e_{m}\rangle=1$}.
+
+קיבלנו ש-\L{$(e_{1},\dots,e_{m})$} אורתונורמלית.
+
+{\beginL 7\endL}. כעת נוכיח כי \L{%
+\[
+\forall1\le j\le m:\text{Span}(e_{1},\dots,e_{j})=\text{Span}(v_{1},\dots,v_{j})
+\]
+}%
+
+מהנחת האינדוקציה זה נכון לכל \L{$1\le j\le m-1$}, לכן נותר להוכיח
+עבור \L{$m$}.
+
+בפרט נובע מהנחת האינדוקציה שלכל \L{$1\le i\le m-1$} מתקיים\L{%
+\[
+e_{i}\in\text{Span}(e_{1},\dots,e_{i})=\text{Span}(v_{1},\dots,v_{i})\subseteq\text{Span}(v_{1},\dots,v_{m})
+\]
+}%
+
+\L{$e_{m}$} הוא צירוף לינארי של \L{$v_{m}$} ושל \L{$e_{1},\dots,e_{m-1}$},
+לכן \L{%
+\[
+e_{m}\in\text{Span}(v_{1},\dots,v_{m})
+\]
+}%
+כלומר, \L{$\text{Span}(v_{1},\dots,v_{m})$} מכיל את \L{$e_{1},\dots,e_{m}$}
+ותמ\textquotedblright ו סגור לצ\textquotedblright ל אז \L{%
+\[
+\text{Span}(e_{1},\dots,e_{m})\subseteq\text{Span}(v_{1},\dots,v_{m})
+\]
+}%
+
+אבל \L{$(e_{1},\dots,e_{m})$} אורתונורמלית, לכן לפי הטענה שראינו
+היום היא בת\textquotedblright ל, וגם \L{$(v_{1},\dots,v_{m})$} בת\textquotedblright ל
+מההנחה.
+
+רשימה בת\textquotedblright ל היא בסיס של הפרוש שלה, לכן המימד של שני
+התמ\textquotedblright וים האלו הוא \L{$m$}.
+
+למדנו בלינארית {\beginL 1\endL} שתמ\textquotedblright ו המוכל בתמ\textquotedblright ו
+מאותו מימד שווה לו, לכן בסה\textquotedblright כ\L{%
+\[
+\text{Span}(e_{1},\dots,e_{m})=\text{Span}(v_{1},\dots,v_{m})
+\]
+}%
+
+כנדרש.
+\end{proof}
+
+\part{נספח - מהרשומות של יבגני}
+
+\section{מסקנה - קיום בסיס אורתונורמלי}
+
+המסקנה מופיעה ברשומות של יבגני להרצאה הזו, אחרי תהליך גרם-שמידט.
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+אז קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$}
+ב-\L{$V$}. 
+\begin{proof}
+1. \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+לכן קיים בסיס \L{$(v_{1},\dots,v_{n})$} של \L{$V$}, והוא רשימה בת\textquotedblright ל.
+
+2. לפי תהליך גרם-שמידט קיימת רשימה אורתונורמלית \L{$(e_{1},\dots,e_{n})$}
+כך ש- \L{%
+\[
+\text{Span}(e_{1},\dots,e_{n})=\text{Span}(v_{1},\dots,v_{n})=V
+\]
+}%
+
+3. \L{$(e_{1},\dots,e_{n})$} אורתונורמלית, ולכן בת\textquotedblright ל.
+
+היא גם פורשת את \L{$V$}, ולכן היא בסיס אורתונורמלי של \L{$V$}, כנדרש. 
+\end{proof}
+
+\end{document}
