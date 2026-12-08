@@ -1,0 +1,689 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\makeatletter
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{plain}
+\newtheorem*{cor*}{\protect\corollaryname}
+\theoremstyle{definition}
+\newtheorem*{defn*}{\protect\definitionname}
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{definition}
+\newtheorem*{problem*}{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+\theoremstyle{remark}
+\newtheorem*{claim*}{\protect\claimname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\claimname}{Claim}}
+\addto\captionsenglish{\renewcommand{\corollaryname}{Corollary}}
+\addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\claimname}{טענה}}
+\addto\captionshebrew{\renewcommand{\corollaryname}{מסקנה}}
+\addto\captionshebrew{\renewcommand{\definitionname}{הגדרה}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\claimname}{טענה}
+\providecommand{\corollaryname}{מסקנה}
+\providecommand{\definitionname}{הגדרה}
+\providecommand{\problemname}{בעיה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{אלגברה ליניארית {\beginL 2\endL} - הרצאה {\beginL 11\endL}}
+\author{נעם לב}
+\date{\L{$18.11.2026$}}
+
+\maketitle
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\begin{center}
+האוניברסיטה העברית \textbar{} אלגברה ליניארית ){\beginL 2\endL}( -
+\L{$80135$} \textbar{} סמסטר{\small{} }{\beginL 2027\endL}{\small{} }א'
+)תשפ\textquotedblleft ז א'( \textbar{} מרצה: פרופסור יבגני סטרחוב
+\textbar{} מתרגל: מר לזר גוטרמן
+\par\end{center}%
+\end{minipage}}
+\begin{center}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\par\end{center}
+
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+
+\section{אטימולוגיה של אורתוגונלית ואורתונורמלית}
+
+אישית, להבין את משמעות המילים עוזר לי לזכור אותן.
+
+\subsection{אורתוגונלית}
+
+אורתו - ישר 
+
+גון - זווית
+
+אלית - שייך ל-\\
+
+כלומר: בעל זווית ישרה.
+
+ואכן, רשימה אורתוגונלית היא רשימה )ללא וקטור האפס וללא חזרות( שכל
+שני וקטורים שונים בה הם מאונכים.
+
+\subsection{אורתונורמלית}
+
+אורתו - קיצור של אורתוגונלית
+
+נורמלית - מהמילה נורמה\\
+
+ואכן, רשימה אורתונורמלית היא רשימה אורתוגונלית מנורמלת )הנורמה של
+כל וקטור היא 1(.
+
+\part{משפט ההצגה של ריס}
+
+\section{מסקנה - קיום בסיס אורתונורמלי}
+\begin{rem*}
+ראינו אותה בסוף סיכום הרצאה {\beginL 10\endL}, ובתחילת הרצאה {\beginL 11\endL}.
+\end{rem*}
+\begin{cor*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית כך ש- \L{$\dim V=n\geq1$}.
+
+אז קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$}
+ב-\L{$V$}.
+\end{cor*}
+\begin{rem*}
+נשתמש במסקנה הזאת הרבה.
+
+למשל, בפירוק \L{$A=QDQ^{-1}$} המטריצה \L{$Q$} היא מטריצת מעבר בין
+בסיסים, ובהמשך הקורס יתברר שכאשר הבסיס אורתונורמלי, \L{$Q$} היא מטריצה
+אוניטרית - מטריצה \L{$Q\in\text{Mat}(n\times n,\mathbb{C})$} נקראת
+אוניטרית אם \L{$Q^{*}Q=I_{n}$}, כלומר \L{$Q^{-1}=Q^{*}$} )כאשר \L{$Q^{*}$}
+זו המטריצה הצמודה של \L{$Q$}, הגדרנו בהרצאה \L{$9$}(.
+
+כרגע אנחנו יודעים את המסקנה רק במ\textquotedblright ו נ\textquotedblright ס.
+\end{rem*}
+
+\section{פונקציונל לינארי}
+\begin{defn*}
+יהי \L{$V$} מ\textquotedblright ו מעל \L{$\mathbb{F}$}.
+
+פונקציונל לינארי על \L{$V$} )או פונקציה לינארית( הוא ה\textquotedblright ל
+\L{%
+\[
+\varphi:V\rightarrow\mathbb{F}
+\]
+}%
+כלומר \L{$\varphi\in\mathcal{L}(V,\mathbb{F})$}, כאשר מסתכלים על
+\L{$\mathbb{F}$} כעל מ\textquotedblright ו.
+\end{defn*}
+\begin{rem*}
+\L{$\varphi$} אינו אופרטור. אופרטור הוא ה\textquotedblright ל מ-\L{$V$}
+לעצמו, וכאן זו ה\textquotedblright ל מ-\L{$V$} לשדה.
+\end{rem*}
+
+\section{משפט ההצגה של ריס - \L{$\text{The Riesz Representation Theorem}$}}
+\begin{thm*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}$}
+)כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}(
+כך ש- \L{$\dim V=n\geq1$} ויהי \L{$\varphi\in\mathcal{L}(V,\mathbb{F})$}.
+
+אז קיים \L{$v\in V$} יחיד )התלוי רק ב-\L{$\varphi$}( כך ש- \L{%
+\[
+(*)\quad\forall u\in V:\quad\varphi(u)=\langle u,v\rangle
+\]
+}%
+\end{thm*}
+\begin{rem*}
+זה למעשה אומר שכל פונקציונל לינארי על מרחב מכפלה פנימית נ\textquotedblright ס
+הוא מכפלה פנימית עם וקטור מסוים.
+
+כלומר, יש נוסחה מפורשת לכל פונקציונל לינארי.
+
+המשפט הזה מציג התאמה חח\textquotedblright ע בין פונקציונלים לינאריים
+על \L{$V$} לבין וקטורים ב-\L{$V$}.
+
+הוא גם נותן נוסחה מפורשת ל-\L{$v$}, נראה אותה בשלב {\beginL 3\endL}
+בהוכחה, ומשתמשים בה הרבה בתרגילים.
+
+הנוסחה היא כזו: לכל בסיס אורתונורמלי \L{$\left(e_{1},\dots,e_{n}\right)$}
+של \L{$V$},\L{%
+\[
+v=\overline{\varphi(e_{1})}\cdot e_{1}+\dots+\overline{\varphi(e_{n})}\cdot e_{n}
+\]
+}%
+
+במכניקת קוונטים משתמשים במשפט הזה כל הזמן )סימון דיראק(.
+\end{rem*}
+
+\subsection{הערה - כל וקטור מגדיר פונקציונל לינארי}
+
+בכיוון ההפוך, אם \L{$v\in V$} ו-\L{$\varphi$} מוגדר על ידי \L{$(*)$},
+אז \L{$\varphi$} לינארי )לפי ההערה על לינאריות ברכיב הראשון שראינו
+בהרצאה \L{$9$}(.
+
+לכל \L{$u_{1},u_{2},u\in V$} ולכל \L{$\alpha\in\mathbb{F}$}: \L{%
+\[
+\varphi(u_{1}+u_{2})=\langle u_{1}+u_{2},v\rangle=\langle u_{1},v\rangle+\langle u_{2},v\rangle=\varphi(u_{1})+\varphi(u_{2})
+\]
+}%
+\L{%
+\[
+\varphi(\alpha u)=\langle\alpha u,v\rangle=\alpha\langle u,v\rangle=\alpha\varphi(u)
+\]
+}%
+
+את זה רואים מיד. מה שלא רואים מיד, וזה התוכן של המשפט, הוא שכל פונקציונל
+לינארי הוא מהצורה הזו.
+
+מההערה הזו מקבלים שהמשפט הזה הוא דו-כיווני.
+
+\subsection{הוכחת המשפט}
+
+שלבים {\beginL \L{$1$}\endL} עד \L{$3$} זו הוכחת קיום ושלב {\beginL \L{$4$}\endL}
+זו הוכחת יחידות.
+\begin{proof}
+1. לפי המסקנה מתהליך גרם-שמידט, קיים בסיס אורתונורמלי \L{$(e_{1},\dots,e_{n})$}
+של \L{$V$}.
+
+2. יהי \L{$u\in V$}.
+
+\L{$(e_{1},\dots,e_{n})$} בסיס, לכן קיימים \L{$d_{1},\dots,d_{n}\in\mathbb{F}$}
+כך ש- \L{%
+\[
+u=d_{1}e_{1}+\dots+d_{n}e_{n}
+\]
+}%
+ומתקיים\L{%
+\begin{align*}
+\forall1 & \le j\le n:\left\langle u,e_{j}\right\rangle \\
+ & =\left\langle d_{1}e_{1}+\dots+d_{n}e_{n},e_{j}\right\rangle \\
+ & \underset{\left(1\right)}{=}\underset{i=1}{\overset{n}{\sum}}d_{i}\left\langle e_{i},e_{j}\right\rangle \underset{\left(2\right)}{=}d_{j}\cdot1=d_{j}
+\end{align*}
+}%
+\L{$\left(1\right)$} לפי אדיטיביות והומוגניות ברכיב הראשון
+
+\L{$\left(2\right)$} מכך שהרשימה אורתונורמלית
+
+מכאן ניתן לכתוב את \L{$u$} באופן הבא:\L{%
+\[
+u=\langle u,e_{1}\rangle e_{1}+\dots+\langle u,e_{n}\rangle e_{n}
+\]
+}%
+
+3. \L{$\varphi$} לינארי, לכן\L{%
+\begin{align*}
+\varphi\left(u\right) & =\varphi\left(\langle u,e_{1}\rangle e_{1}+\dots+\langle u,e_{n}\rangle e_{n}\right)\\
+ & \underset{\text{linearity}}{=}\langle u,e_{1}\rangle\cdot\varphi\left(e_{1}\right)+\dots+\left\langle u,e_{n}\right\rangle \cdot\varphi\left(e_{n}\right)
+\end{align*}
+}%
+מהגדרת פונקציונל לינארי, לכל \L{$1\le i\le n$}, \L{$\varphi\left(e_{i}\right)$}
+הוא סקלר, אז לפי הומוגניות-צמודה ברכיב השני \L{%
+\[
+\varphi\left(u\right)=\left\langle u,\overline{\varphi\left(e_{1}\right)}\cdot e_{1}\right\rangle +\dots+\left\langle u,\overline{\varphi\left(e_{n}\right)}\cdot e_{n}\right\rangle 
+\]
+}%
+
+ומאדיטיביות ברכיב השני\L{%
+\[
+\varphi\left(u\right)=\left\langle u,\overline{\varphi(e_{1})}e_{1}+\dots+\overline{\varphi(e_{n})}e_{n}\right\rangle 
+\]
+}%
+נגדיר\L{%
+\[
+v\overset{\text{def}}{=}\overline{\varphi(e_{1})}e_{1}+\dots+\overline{\varphi(e_{n})}e_{n}
+\]
+}%
+נשים לב: \L{$v$} אינו תלוי ב-\L{$u$}. אז\L{%
+\[
+\forall u\in V:\varphi\left(u\right)=\left\langle u,v\right\rangle 
+\]
+}%
+\rule[0.5ex]{1\columnwidth}{1pt}
+
+4. יהיו \L{$v_{1},v_{2}\in V$} כך ש- \L{%
+\[
+\forall u\in V:\quad\varphi(u)=\langle u,v_{1}\rangle=\langle u,v_{2}\rangle
+\]
+}%
+נרצה להוכיח ש- \L{$v_{1}=v_{2}$}.
+
+\L{%
+\[
+\therefore\quad\forall u\in V:\quad\left\langle u,v_{1}-v_{2}\right\rangle \underset{\left(1\right)}{=}\left\langle u,v_{1}\right\rangle -\left\langle u,v_{2}\right\rangle =\varphi\left(u\right)-\varphi\left(u\right)=0
+\]
+}%
+
+\L{$\left(1\right)$} אדיטיביות והומוגניות-צמודה ברכיב השני )הצמוד
+של \L{$-1$} זה \L{$-1$} כי \L{$-1\in\mathbb{R}$}(.
+
+בפרט, נובע מכך שעבור \L{$u'=v_{1}-v_{2}$} מתקיים\L{%
+\[
+\left\langle u',u'\right\rangle =0
+\]
+}%
+
+לפי אקסיומת הודאות \L{%
+\[
+u'=0_{V}
+\]
+}%
+ כלומר \L{$v_{1}=v_{2}$} כנדרש.
+\end{proof}
+\begin{rem*}
+מהיחידות נובע שלא משנה איזה בסיס אורתונורמלי נבחר, הנוסחה \L{$\overline{\varphi(e_{1})}e_{1}+\dots+\overline{\varphi(e_{n})}e_{n}$}
+תיתן את אותו הוקטור.
+\end{rem*}
+\begin{rem*}
+נראה עכשיו שתי דוגמאות לשאלות שיכולות להופיע במבחן על המשפט הזה.
+
+הסוג הקל, ששווה בערך חמש נקודות, הוא הדוגמה הבאה.
+
+הסוג הקשה, ששווה יותר נקודות, הוא הדוגמה שאחריה.
+\end{rem*}
+
+\section{שאלה - פונקציונל לינארי על \L{$\mathbb{C}^{3}$}}
+\begin{problem*}
+\L{%
+\[
+V=\mathbb{C}^{3}=\left\{ (z_{1},z_{2},z_{3})\ \middle|\ z_{1},z_{2},z_{3}\in\mathbb{C}\right\} 
+\]
+}%
+עם המכפלה הפנימית הסטנדרטית )הרצאה \L{$9$}(: \L{%
+\[
+\langle(\alpha_{1},\alpha_{2},\alpha_{3}),(\beta_{1},\beta_{2},\beta_{3})\rangle=\alpha_{1}\overline{\beta_{1}}+\alpha_{2}\overline{\beta_{2}}+\alpha_{3}\overline{\beta_{3}}
+\]
+}%
+נגדיר \L{%
+\[
+\varphi\left((z_{1},z_{2},z_{3})\right)=z_{1}-2iz_{2}+27z_{3}
+\]
+}%
+מצאו \L{$v\in V$} כך ש- \L{%
+\[
+\forall u\in V:\quad\varphi(u)=\langle u,v\rangle
+\]
+}%
+\end{problem*}
+\begin{sol*}
+1. \L{$\varphi\in\mathcal{L}(\mathbb{C}^{3},\mathbb{C})$}, לכן לפי
+משפט ההצגה של ריס קיים \L{$v$} כזה, והוא יחיד.
+
+\textcolor{teal}{יבגני: במבחן חייבים לכתוב שהקיום של \L{$v$} נובע
+ממשפט ההצגה של ריס.}
+
+2. נסתכל על הבסיס הסטנדרטי של \L{$\mathbb{C}^{3}$}.\L{%
+\[
+e_{1}=\left(1,0,0\right)\quad e_{2}=\left(0,1,0\right)\quad e_{3}=\left(0,0,1\right)
+\]
+}%
+ראינו בדוגמאות של הרצאה \L{$9$} שזו רשימה אורתונורמלית.
+
+נשתמש בנוסחה מהוכחת משפט ההצגה של ריס בשביל למצוא את ה-\L{$v$} הזה:\L{%
+\begin{align*}
+v & =\overline{\varphi\left(e_{1}\right)}\cdot e_{1}+\overline{\varphi\left(e_{2}\right)}\cdot e_{2}+\overline{\varphi\left(e_{3}\right)}\cdot e_{3}\\
+ & =\left(1,2i,27\right)
+\end{align*}
+}%
+יהי \L{$u=\left(z_{1},z_{2},z_{3}\right)\in\mathbb{C}^{3}$}. אז\L{%
+\begin{align*}
+\left\langle u,v\right\rangle  & =\left\langle \left(z_{1},z_{2},z_{3}\right),\left(1,2i,27\right)\right\rangle \\
+ & =z_{1}\cdot\overline{1}+z_{2}\cdot\overline{2i}+z_{3}\cdot\overline{27}\\
+ & =z_{1}\cdot1+z_{2}\cdot\left(-2i\right)+z_{3}\cdot27\\
+ & =z_{1}-2iz_{2}+27z_{3}=\varphi\left(u\right)
+\end{align*}
+}%
+כנדרש.
+\end{sol*}
+
+\section{שאלה - זיהוי הפונקציונל המתאים ומציאת הוקטור המייצג שלו ב-\L{$\mathcal{P}_{1}(\mathbb{R})$}}
+\begin{problem*}
+\L{%
+\[
+V=\mathcal{P}_{1}(\mathbb{R})=\left\{ a_{0}+a_{1}x\ \middle|\ a_{0},a_{1}\in\mathbb{R}\right\} 
+\]
+}%
+עם המכפלה הפנימית \L{%
+\[
+\langle p,q\rangle=\int_{0}^{1}p(t)q(t)dt
+\]
+}%
+
+\textcolor{teal}{יבגני: אם זו הייתה שאלה במבחן, אז הסעיף הראשון כאן
+היה \textquotedblleft הוכיחו שזו מכפלה פנימית\textquotedblright{} בשביל
+\L{$3$} עד \L{$5$} נקודות )צריך לבדוק את כל האקסיומות(.}
+
+האם קיים \L{$q\in\mathcal{P}_{1}(\mathbb{R})$} כך ש- \L{%
+\[
+\forall p\in\mathcal{P}_{1}(\mathbb{R}):\quad p(0)=\int_{0}^{1}p(t)q(t)dt
+\]
+}%
+אם לא, הוכיחו זאת.
+
+אם כן, חשבו אותו במפורש.
+\end{problem*}
+\begin{sol*}
+צריך למצוא פולינום \L{$q$} ממעלה \L{$1$} לכל היותר, כך שלכל פולינום
+\L{$p$} ממעלה {\beginL 1\endL} לכל היותר, כאשר מכפילים אותו ב-\L{$q$}
+ומחשבים את האינטגרל המסוים מאפס עד אחד מקבלים את הערך שלו בנקודה אפס
+- אם קיים פולינום \L{$q$} כזה.
+
+נוסח אחר: צריך למצוא פולינום \L{$q\in V$} כך שלכל \L{$p\in V$} מתקיים
+\L{$p\left(0\right)=\left\langle p,q\right\rangle $}, אם קיים פולינום
+כזה.
+
+מצד ימין יש מכפלה פנימית, מצד שמאל יש פונקציה שמקבלת וקטור )הפולינום
+\L{$p$}( ומחזירה סקלר )הערך שלו בנקודה \L{$0$}(.
+
+אם הפונקציה הזו לינארית, זה בדיוק משפט ההצגה של ריס.
+
+1. נגדיר את הפונקציונל \L{$\varphi:\mathcal{P}_{1}(\mathbb{R})\rightarrow\mathbb{R}$}
+על ידי \L{%
+\[
+\forall p\in\mathcal{P}_{1}(\mathbb{R}):\quad\varphi(p)\overset{\text{def}}{=}p(0)
+\]
+}%
+לכל \L{$p_{1},p_{2},p\in\mathcal{P}_{1}(\mathbb{R})$} ולכל \L{$\alpha\in\mathbb{R}$}
+מתקיים \L{%
+\[
+\varphi(p_{1}+p_{2})=(p_{1}+p_{2})(0)=p_{1}(0)+p_{2}(0)=\varphi(p_{1})+\varphi(p_{2})
+\]
+}%
+\L{%
+\[
+\varphi(\alpha\cdot p)=\alpha\cdot p(0)=\alpha\cdot\varphi(p)
+\]
+}%
+\L{%
+\[
+\therefore\quad\varphi\in\mathcal{L}(\mathcal{P}_{1}(\mathbb{R}),\mathbb{R})
+\]
+}%
+\textcolor{teal}{יבגני: זה הצעד הראשון בשאלות כאלה - לבנות את הפונקציונל
+הלינארי שמתאים לבעיה.}
+
+2. \L{$\dim\mathcal{P}_{1}(\mathbb{R})=2$}, לכן לפי משפט ההצגה של
+ריס קיים \L{$q\in\mathcal{P}_{1}(\mathbb{R})$} יחיד כך ש- \L{%
+\[
+\forall p\in\mathcal{P}_{1}(\mathbb{R}):\quad\varphi(p)=\langle p,q\rangle
+\]
+}%
+זה שקול ל-\L{%
+\[
+\forall p\in\mathcal{P}_{1}(\mathbb{R}):\quad p(0)=\int_{0}^{1}p(t)q(t)dt
+\]
+}%
+ולפי הנוסחה מהמשפט \L{%
+\[
+q=\overline{\varphi(e_{1})}e_{1}+\overline{\varphi(e_{2})}e_{2}
+\]
+}%
+כאשר \L{$(e_{1},e_{2})$} בסיס אורתונורמלי כלשהו של \L{$\mathcal{P}_{1}(\mathbb{R})$}.
+
+3. נמצא בסיס אורתונורמלי \L{$(e_{1},e_{2})$}, כלומר \L{%
+\[
+\langle e_{1},e_{1}\rangle=1,\quad\langle e_{2},e_{2}\rangle=1,\quad\langle e_{1},e_{2}\rangle=\left\langle e_{2},e_{1}\right\rangle =0
+\]
+}%
+נסתכל על הבסיס הסטנדרטי של \L{$\mathcal{P}_{1}(\mathbb{R})$}, \L{$(v_{1},v_{2})=(1,t)$}.
+
+\L{%
+\[
+\left\langle v_{1},v_{2}\right\rangle =\int_{0}^{1}tdt=\frac{1^{2}}{2}-\frac{0^{2}}{2}=\frac{1}{2}
+\]
+}%
+
+ולכן זה לא בסיס אורתונורמלי, אז נפעיל עליו את תהליך גרם-שמידט.\L{%
+\begin{align*}
+e_{1} & =\frac{v_{1}}{\|v_{1}\|}=\frac{1}{\|1\|}=\frac{1}{\sqrt[]{\left\langle 1,1\right\rangle }}\\
+ & =\frac{1}{\sqrt{\int_{0}^{1}1dt}}=\frac{1}{\sqrt{1}}=\frac{1}{1}=1
+\end{align*}
+}%
+\L{%
+\[
+e_{2}=\frac{v_{2}-\left\langle v_{2},e_{1}\right\rangle e_{1}}{\|v_{2}-\left\langle v_{2},e_{1}\right\rangle e_{1}\|}
+\]
+}%
+\L{%
+\begin{align*}
+v_{2}-\left\langle v_{2},e_{1}\right\rangle e_{1} & =t-\left\langle t,1\right\rangle \cdot1=t-\left\langle t,1\right\rangle \\
+ & =t-\int_{0}^{1}tdt=t-\frac{1}{2}
+\end{align*}
+}%
+\L{%
+\begin{align*}
+\|t-\frac{1}{2}\| & =\sqrt[]{\left\langle t-\frac{1}{2},t-\frac{1}{2}\right\rangle }=\sqrt[]{\int_{0}^{1}\left(t-\frac{1}{2}\right)^{2}dt}\\
+ & =\sqrt{\int_{0}^{1}\left(t^{2}-t+\frac{1}{4}\right)dt}=\sqrt[]{\left(\frac{t^{3}}{3}-\frac{t^{2}}{2}+\frac{t}{4}\right)|_{0}^{1}}\\
+ & =\sqrt[]{\frac{1^{3}}{3}-\frac{1^{2}}{2}+\frac{1}{4}}=\sqrt[]{\frac{1}{3}-\frac{1}{2}+\frac{1}{4}}\\
+ & =\sqrt[]{\frac{4}{12}-\frac{6}{12}+\frac{3}{12}}=\sqrt[]{\frac{1}{12}}
+\end{align*}
+}%
+\L{%
+\[
+\therefore\quad e_{2}=\frac{t-\frac{1}{2}}{\sqrt[]{\frac{1}{12}}}
+\]
+}%
+
+ולפי המשפט על תהליך גרם-שמידט, הרשימה \L{$\left(1,\frac{t-\frac{1}{2}}{\sqrt{\frac{1}{12}}}\right)$}
+היא בסיס אורתונורמלי של \L{$V$}.
+
+בשביל בדיקה חלקית כנגד טעויות, נבדוק שהם אכן מאונכים: \L{%
+\begin{align*}
+\langle e_{2},e_{1}\rangle & =\int_{0}^{1}\left(\frac{t-\frac{1}{2}}{\sqrt{\frac{1}{12}}}\cdot1\right)dt=\frac{1}{\sqrt[]{\frac{1}{12}}}\int_{0}^{1}\left(t-\frac{1}{2}\right)dt\\
+ & =\frac{1}{\sqrt[]{\frac{1}{12}}}\cdot\left(\frac{1^{2}-1}{2}\right)=0
+\end{align*}
+}%
+
+4. כעת נשתמש בחישוב של משפט ההצגה של ריס.
+
+\L{%
+\begin{align*}
+q & \left(t\right)=\overline{\varphi\left(e_{1}\right)}\cdot e_{1}+\overline{\varphi\left(e_{2}\right)}\cdot e_{2}\\
+ & \underset{\left(1\right)}{=}\varphi\left(e_{1}\right)\cdot e_{1}+\varphi\left(e_{2}\right)\cdot e_{2}\\
+ & =1\cdot1+\frac{0-\frac{1}{2}}{\sqrt{\frac{1}{12}}}\cdot\frac{t-\frac{1}{2}}{\sqrt{\frac{1}{12}}}\\
+ & =4-6t
+\end{align*}
+}%
+
+\L{$\left(1\right)$} השדה הוא \L{$\mathbb{R}$}, לכן הצמוד של כל
+סקלר הוא הסקלר עצמו.
+
+ולפי משפט ההצגה של ריס, זה הוקטור שחיפשנו והוא יחיד, כנדרש.
+
+בשביל בדיקה כנגד טעויות, נבדוק שהוא באמת מקיים מה שחיפשנו:
+
+יהי \L{%
+\[
+p\in\mathcal{P}_{1}(\mathbb{R}):p(t)=\alpha_{1}t+\alpha_{2}
+\]
+}%
+אז \L{%
+\begin{align*}
+\langle p,q\rangle & =\int_{0}^{1}\left(\alpha_{1}t+\alpha_{2}\right)\left(4-6t\right)dt\\
+ & =\int_{0}^{1}\left(4\alpha_{1}t+4\alpha_{2}-6\alpha_{1}t^{2}-6\alpha_{2}t\right)dt\\
+ & =\int_{0}^{1}\left(-6\alpha_{1}t^{2}+\left(4\alpha_{1}-6\alpha_{2}\right)t+4\alpha_{2}\right)dt\\
+ & =\int_{0}^{1}\left(-6\alpha_{1}t^{2}\right)dt+\int_{0}^{1}\left(\left(4\alpha_{1}-6\alpha_{2}\right)t\right)dt+\int_{0}^{1}\left(4\alpha_{2}\right)dt\\
+ & =\left(-6\alpha_{1}\right)\cdot\int_{0}^{1}t^{2}dt+\left(4\alpha_{1}-6\alpha_{2}\right)\cdot\int_{0}^{1}tdt+4\alpha_{2}\cdot\int_{0}^{1}1dt\\
+ & =\left(-6\alpha_{1}\right)\cdot\frac{1^{3}}{3}+\left(4\alpha_{1}-6\alpha_{2}\right)\cdot\frac{1^{2}}{2}+4\alpha_{2}\\
+ & =-2\alpha_{1}+2\alpha_{1}-3\alpha_{2}+4\alpha_{2}\\
+ & =\alpha_{2}=p\left(0\right)
+\end{align*}
+}%
+כנדרש.
+
+אפשר לפתור גם בלי המשפט )עם מקדמים לא ידועים(, לכן במבחן עשוי להיות
+כתוב במפורש להשתמש במשפט ריס.
+
+השיטה עובדת גם לפולינומים ממעלה גבוהה יותר, רק שהחישובים מסתבכים.
+
+יש תרגילים כאלה גם עם מכפלות פנימיות אחרות, והם קשים יותר.
+\end{sol*}
+\begin{center}
+\L{\includegraphics[scale=0.25]{pasted3}}
+\par\end{center}
+
+\part{משלים אורתוגונלי}
+
+\section{הגדרה - משלים אורתוגונלי}
+\begin{defn*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית ותהי \L{$U\subseteq V$}
+קבוצה כך ש- \L{%
+\[
+U\neq\emptyset\quad\wedge\quad U\neq\{0_{V}\}
+\]
+}%
+המשלים האורתוגונלי של \L{$U$} הוא \L{%
+\[
+U^{\perp}\overset{\text{def}}{=}\left\{ v\in V\ \middle|\ \forall u\in U:\ \langle v,u\rangle=0\right\} 
+\]
+}%
+\end{defn*}
+כלומר, זו קבוצת כל הוקטורים ב-\L{$V$}, שכל אחד מהם אורתוגונלי לכל
+הוקטורים ב-\L{$U$}. 
+
+כדאי לשים לב ש-\L{$V$} לא חייב להיות נ\textquotedblright ס, ו-\L{$U$}
+לא חייבת להיות אפילו תמ\textquotedblright ו.
+
+את הקבוצה הריקה והתמ\textquotedblright ו הטריוויאלי הוצאנו כמקרים
+לא מעניינים: המשלים האורתוגונלי שלהם זה כל המרחב.
+
+\section{דוגמה - המשלים האורתוגונלי של וקטור ב-\L{$\mathbb{R}^{3}$}}
+
+\L{%
+\[
+V=\mathbb{R}^{3}
+\]
+}%
+עם המכפלה הפנימית הסטנדרטית \L{%
+\[
+\langle(x_{1},x_{2},x_{3}),(y_{1},y_{2},y_{3})\rangle=x_{1}y_{1}+x_{2}y_{2}+x_{3}y_{3}
+\]
+}%
+\L{%
+\[
+\vec{a}=(0,0,3)
+\]
+}%
+\L{%
+\[
+U=\{\vec{a}\}
+\]
+}%
+אז \L{%
+\begin{align*}
+U^{\perp} & =\left\{ \left(x,y,z\right)\in\mathbb{R}^{3}\ \middle|\ \langle\left(x,y,z\right),(0,0,3)\rangle=0\right\} \\
+ & =\left\{ \left(x,y,z\right)\in\mathbb{R}^{3}\ \middle|\ x\cdot0+y\cdot0+3z=0\right\} \\
+ & =\left\{ \left(x,y,z\right)\in\mathbb{R}^{3}\ \middle|\ z=0\right\} \\
+ & =\left\{ (x,y,0)\ \middle|\ x,y\in\mathbb{R}\right\} 
+\end{align*}
+}%
+עבור וקטור בכיוון אחר היינו מקבלים את המישור שניצב לו.
+
+\L{$U$} כאן אינה תמ\textquotedblright ו, ובכל זאת \L{$U^{\perp}$}
+הוא תמ\textquotedblright ו.
+
+זה נכון תמיד - זו הטענה הבאה שנראה.\\
+
+\begin{center}
+\L{\includegraphics[scale=0.3]{pasted5}}
+\par\end{center}
+
+\section{טענה - המשלים האורתוגונלי הוא תמ\textquotedblright ו}
+\begin{claim*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}$},
+תהי \L{$U\subseteq V$} קבוצה ויהי \L{$U^{\perp}$} המשלים האורתוגונלי
+של \L{$U$}.
+
+אז \L{$U^{\perp}$} הוא תמ\textquotedblright ו של \L{$V$}.
+\end{claim*}
+\begin{proof}
+1. המשלים האורתוגונלי מכיל את וקטור האפס: \L{%
+\[
+\forall u\in U:\left\langle 0_{V},u\right\rangle \underset{\left(1\right)}{=}0_{\mathbb{F}}\cdot\left\langle 0_{V},u\right\rangle =0_{\mathbb{F}}
+\]
+}%
+\L{%
+\[
+\therefore\quad0_{V}\in U^{\bot}
+\]
+}%
+\L{$\left(1\right)$} הומוגניות ברכיב הראשון
+
+2. המשלים האורתוגונלי סגור לחיבור:
+
+יהיו \L{$u_{1},u_{2}\in U^{\perp}$}. אז\L{%
+\[
+\forall u\in U:\quad\langle u_{1},u\rangle=0\quad\wedge\quad\langle u_{2},u\rangle=0
+\]
+}%
+לפי אדיטיביות ברכיב הראשון\L{%
+\[
+\forall u\in U:\langle u_{1}+u_{2},u\rangle=\langle u_{1},u\rangle+\langle u_{2},u\rangle=0+0=0
+\]
+}%
+\L{%
+\[
+\therefore u_{1}+u_{2}\in U^{\bot}
+\]
+}%
+
+3. המשלים האורתוגונלי סגור לכפל בסקלר:
+
+יהיו \L{$v\in U^{\perp}$} ו-\L{$\alpha\in\mathbb{F}$}.
+
+לפי הומוגניות ברכיב הראשון,\L{%
+\[
+\forall u\in U:\langle\alpha v,u\rangle=\alpha\langle v,u\rangle=\alpha\cdot0=0
+\]
+}%
+\L{%
+\[
+\therefore\quad\alpha v\in U^{\perp}
+\]
+}%
+מ-\L{$1$}, \L{$2$} ו-\L{$3$}, \L{$U^{\perp}$} הוא תמ\textquotedblright ו
+של \L{$V$}, כנדרש. 
+\end{proof}
+
+\end{document}
