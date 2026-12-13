@@ -1,0 +1,1162 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\makeatletter
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{remark}
+\newtheorem*{claim*}{\protect\claimname}
+\theoremstyle{definition}
+\newtheorem*{defn*}{\protect\definitionname}
+\theoremstyle{definition}
+\newtheorem*{problem*}{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\claimname}{Claim}}
+\addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\claimname}{טענה}}
+\addto\captionshebrew{\renewcommand{\definitionname}{הגדרה}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\claimname}{טענה}
+\providecommand{\definitionname}{הגדרה}
+\providecommand{\problemname}{בעיה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{אלגברה ליניארית {\beginL 2\endL} - הרצאה {\beginL 12\endL}}
+\author{נעם לב}
+\date{\L{$22.11.2026$}}
+
+\maketitle
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\begin{center}
+האוניברסיטה העברית \textbar{} אלגברה ליניארית ){\beginL 2\endL}( -
+\L{$80135$} \textbar{} סמסטר{\small{} }{\beginL 2027\endL}{\small{} }א'
+)תשפ\textquotedblleft ז א'( \textbar{} מרצה: פרופסור יבגני סטרחוב
+\textbar{} מתרגל: מר לזר גוטרמן
+\par\end{center}%
+\end{minipage}}
+\begin{center}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\par\end{center}
+
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+
+\part{המרחב כסכום ישר של תמ\textquotedblright ו ושל המשלים האורתוגונלי
+שלו}
+
+\section{משפט: \L{$V=U\oplus U^{\perp}$}}
+\begin{thm*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}$}
+)כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}(
+ויהי \L{$U$} תמ\textquotedblright ו של \L{$V$} כך ש- \L{%
+\[
+1\leq m=\dim U<\dim V=n
+\]
+}%
+ אז\L{%
+\[
+V=U\oplus U^{\perp}
+\]
+}%
+\end{thm*}
+\begin{rem*}
+נזכיר: \L{%
+\[
+U^{\perp}=\left\{ v\in V\ \middle|\ \forall u\in U:\ \langle v,u\rangle=0\right\} 
+\]
+}%
+\end{rem*}
+\begin{rem*}
+המשפט עובד גם עם \L{$\dim U\le\dim V$}.
+
+זה מקרה טריוויאלי בו \L{$U=V$}, \L{$U^{\bot}=\left\{ 0_{V}\right\} $}.
+\end{rem*}
+\begin{rem*}
+המשפט אומר שאפשר להציג כל וקטור ב-\L{$V$} כסכום של שני וקטורים, אחד
+ב-\L{$U$} ואחד ב-\L{$U^{\bot}$}, וההצגה הזו יחידה.
+\end{rem*}
+\begin{proof}
+שלבים \L{$1$} עד \L{$3$} מוכיחים ש- \L{$V=U+U^{\perp}$} ושלב \L{$4$}
+מוכיח שהסכום ישר. 
+
+1. המכפלה הפנימית שמוגדרת על \L{$V$} מוגדרת גם בפרט על \L{$U$}.
+
+לכן, לפי המסקנה מתהליך גרם-שמידט )הרצאה \L{$10$}(, קיים בסיס אורתונורמלי
+במרחב \L{$U$}: \L{%
+\[
+\mathcal{B}_{U}=(e_{1},\dots,e_{m})
+\]
+}%
+
+2. יהי \L{$v\in V$}. אז \L{%
+\[
+v=\langle v,e_{1}\rangle e_{1}+\dots+\langle v,e_{m}\rangle e_{m}+v-\left(\langle v,e_{1}\rangle e_{1}+\dots+\langle v,e_{m}\rangle e_{m}\right)
+\]
+}%
+)הוספנו והחסרנו אותו ביטוי(
+
+נסמן \L{%
+\[
+u=\langle v,e_{1}\rangle e_{1}+\dots+\langle v,e_{m}\rangle e_{m}
+\]
+}%
+
+\L{$u\in U$} כי הוא צ\textquotedblright ל של וקטורי הבסיס של \L{$U$}.
+
+\textcolor{teal}{בהרצאה \L{$11$} )שלב \L{$2$} בהוכחת משפט ההצגה
+של ריס( ראינו שאם \L{$(e_{1},\dots,e_{n})$} בסיס אורתונורמלי של \L{$V$},
+אז \L{$v=\langle v,e_{1}\rangle e_{1}+\dots+\langle v,e_{n}\rangle e_{n}$}.}
+
+\textcolor{teal}{כאן הבסיס הוא רק של \L{$U$}, ולכן הסכום \L{$u$}
+הוא רק החלק של \L{$v$} שנמצא ב-\L{$U$}, ו-\L{$\omega$} יהיה מה
+שחסר כדי להגיע ל-\L{$v$}.}
+
+\L{%
+\[
+\omega=v-\left(\langle v,e_{1}\rangle e_{1}+\dots+\langle v,e_{m}\rangle e_{m}\right)
+\]
+}%
+אז \L{%
+\[
+v=u+\omega
+\]
+}%
+
+נרצה להוכיח כי \L{$\omega\in U^{\perp}$}.
+
+{\beginL 3.1\endL}. יהי \L{$\tilde{u}\in U$} כלשהו.
+
+\L{$\mathcal{B}_{U}$} בסיס של \L{$U$}, לכן קיימים \L{$\beta_{1},\dots,\beta_{m}\in\mathbb{F}$}
+כך ש- \L{%
+\[
+\tilde{u}=\beta_{1}e_{1}+\dots+\beta_{m}e_{m}
+\]
+}%
+אז\L{%
+\begin{align*}
+\left\langle \omega,\tilde{u}\right\rangle  & =\left\langle v-\left(\langle v,e_{1}\rangle e_{1}+\dots+\langle v,e_{m}\rangle e_{m}\right),\beta_{1}e_{1}+\dots+\beta_{m}e_{m}\right\rangle \\
+ & \underset{\left(1\right)}{=}\left\langle v,\beta_{1}e_{1}+\dots+\beta_{m}e_{m}\right\rangle -\left\langle \langle v,e_{1}\rangle e_{1},\tilde{u}\right\rangle -\dots-\left\langle \langle v,e_{m}\rangle e_{m},\tilde{u}\right\rangle \\
+ & \underset{\left(2\right)}{=}\underset{i=1}{\overset{m}{\sum}}\left\langle v,\beta_{i}e_{i}\right\rangle -\underset{j=1}{\overset{m}{\sum}}\underset{i=1}{\overset{m}{\sum}}\left\langle \langle v,e_{j}\rangle e_{j},\beta_{i}e_{i}\right\rangle \\
+ & \underset{\left(3\right)}{=}\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\left\langle v,e_{i}\right\rangle -\underset{j=1}{\overset{m}{\sum}}\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\left\langle \langle v,e_{j}\rangle e_{j},e_{i}\right\rangle \\
+ & \underset{\left(4\right)}{=}\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\left\langle v,e_{i}\right\rangle -\underset{j=1}{\overset{m}{\sum}}\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\cdot\langle v,e_{j}\rangle\cdot\left\langle e_{j},e_{i}\right\rangle \\
+ & \underset{\left(5\right)}{=}\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\left\langle v,e_{i}\right\rangle -\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\cdot\langle v,e_{i}\rangle=0
+\end{align*}
+}%
+\L{$\left(1\right)$} אדיטיביות והומוגניות ברכיב הראשון
+
+\L{$\left(2\right)$} אדיטיביות ברכיב השני
+
+\L{$\left(3\right)$} הומוגניות-צמודה ברכיב השני
+
+\L{$\left(4\right)$} הומוגניות ברכיב הראשון
+
+\L{$\left(5\right)$} זה בסיס אורתונורמלי, לכן כאשר \L{$j\ne i$}
+מתקיים \L{$\left\langle e_{j},e_{i}\right\rangle =0$} וכאשר \L{$j=i$}
+מתקיים \L{$\left\langle e_{j},e_{i}\right\rangle =1$}.
+
+קיבלנו:\L{%
+\[
+\forall\tilde{u}\in U:\left\langle \omega,\tilde{u}\right\rangle =0
+\]
+}%
+
+וזו בדיוק ההגדרה של איבר ב-\L{$U^{\perp}$}, אז \L{$\omega\in U^{\perp}$}.
+
+{\beginL 3.2\endL}. קיבלנו שלכל \L{$v\in V$} קיימים \L{$\omega\in U^{\bot},u\in U$}
+כך ש- \L{$v=u+\omega$}, לכן \L{$V=U+U^{\bot}$}.
+
+4. נרצה להוכיח שזה סכום ישר.
+
+בשביל לעשות זאת מספיק להראות ש-\L{%
+\[
+u+\omega=0_{V}\text{ s.t. }u\in U,\omega\in U^{\bot}\Rightarrow u=\omega=0_{V}
+\]
+}%
+
+\textcolor{teal}{זו טענה מלינארית 1: אם \L{$v=u_{1}+\omega_{1}=u_{2}+\omega_{2}$}
+כאשר \L{$u_{1},u_{2}\in U$} ו-\L{$\omega_{1},\omega_{2}\in U^{\perp}$},
+אז \L{$0_{V}=(u_{1}-u_{2})+(\omega_{1}-\omega_{2})$}, ו-\L{$u_{1}-u_{2}\in U$},
+\L{$\omega_{1}-\omega_{2}\in U^{\perp}$} כי שניהם תמ\textquotedblright וים.
+לכן מהטענה הזו נובע \L{$u_{1}=u_{2}$} ו-\L{$\omega_{1}=\omega_{2}$},
+כלומר ההצגה של כל \L{$v\in V$} יחידה.}
+
+יהיו \L{$u\in U$} ו-\L{$\omega\in U^{\perp}$} כך ש- \L{$0_{V}=u+\omega$}.
+
+\L{$\omega$} ו-\L{$u$} אורתוגונליים, כי \L{$\omega$} במשלים האורתוגונלי
+של \L{$U$}. לכן \L{%
+\[
+\left\langle \omega,u\right\rangle =0
+\]
+}%
+\L{%
+\[
+\therefore\quad\left\langle u,u\right\rangle =\left\langle u,u\right\rangle +\left\langle \omega,u\right\rangle =\left\langle u+\omega,u\right\rangle =\left\langle 0_{V},u\right\rangle =0
+\]
+}%
+ולפי אקסיומת הודאות\L{%
+\[
+u=0_{V}
+\]
+}%
+אז\L{%
+\[
+\left\langle \omega,\omega\right\rangle =\left\langle \omega+0_{V},\omega\right\rangle =\left\langle \omega+u,\omega\right\rangle =\left\langle 0_{V},\omega\right\rangle =0
+\]
+}%
+ולפי אקסיומת הודאות \L{%
+\[
+\omega=0_{V}
+\]
+}%
+לכן \L{%
+\[
+V=U\oplus U^{\perp}
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{המחשה}
+\begin{center}
+\L{\includegraphics[scale=0.25]{lecture12-fig1-decomposition}}
+\par\end{center}
+
+האיור הוא של \L{$\mathbb{R}^{3}$}, אבל הוא מתאר כל מרחב מכפלה פנימית
+נ\textquotedblright ס. 
+
+\L{$U$} הוא מישור ו-\L{$U^{\perp}$} הוא הישר שניצב לו. 
+
+הוקטורים \L{$v$}, \L{$u$} ו-\L{$\omega$} יוצרים משולש ישר זווית:
+\L{%
+\[
+u=\langle v,e_{1}\rangle e_{1}+\dots+\langle v,e_{m}\rangle e_{m}
+\]
+}%
+נמצא במישור \L{$U$}, ו- \L{%
+\[
+\omega=v-\langle v,e_{1}\rangle e_{1}-\dots-\langle v,e_{m}\rangle e_{m}
+\]
+}%
+מחבר את הקצה של \L{$u$} לקצה של \L{$v$}.
+
+הוכחנו הכללה לכך שהזווית בין \L{$u$} ל-\L{$\omega$} היא \L{$90^{\circ}$},
+כלומר שהמכפלה הפנימית שלהם שווה ל-\L{$0$}.
+
+\part{אופרטור ההטלה על תת-מרחב}
+
+\section{טענת עזר: \L{$\|v\|^{2}=\protect\underset{i=1}{\protect\overset{n}{\sum}}\left|\alpha_{i}\right|^{2}$}}
+\begin{rem*}
+זה לא היה בהרצאה, אבל יבגני השתמש בה בהוכחות בלי להצדיק אותה, וגם
+ראינו אותה בשלב \L{$2$} בהוכחה שכל רשימה אורתונורמלית היא בת\textquotedblright ל
+בהרצאה \L{$10$}.
+\end{rem*}
+\begin{claim*}
+יהי \L{$\left(V,\left\langle \cdot,\cdot\right\rangle \right)$} מרחב
+מכפלה פנימית ויהי \L{$\mathcal{B}_{V}=\left(e_{1},\dots,e_{n}\right)$}
+בסיס אורתונורמלי של \L{$V$}.
+
+לכל \L{$v\in V$} מתקיים \L{$\|v\|^{2}=\left\langle v,v\right\rangle =\underset{i=1}{\overset{n}{\sum}}\left|\alpha_{i}\right|^{2}$}
+כאשר \L{$v=\alpha_{1}e_{1}+\dots+\alpha_{n}e_{n}$}.
+\end{claim*}
+\begin{proof}
+יהי \L{$v\in V$}. \L{$\mathcal{B}_{V}$} בסיס של \L{$V$} לכן קיימים
+\L{$\alpha_{1},\dots,\alpha_{n}$} כך ש-\L{%
+\[
+v=\alpha_{1}e_{1}+\dots+\alpha_{n}e_{n}
+\]
+}%
+אז\L{%
+\begin{align*}
+\|v\|^{2} & =\left\langle v,v\right\rangle \\
+ & =\left\langle \alpha_{1}e_{1}+\dots+\alpha_{n}e_{n},\alpha_{1}e_{1}+\dots+\alpha_{n}e_{n}\right\rangle \\
+ & \underset{\left(1\right)}{=}\underset{i=1}{\overset{n}{\sum}}\underset{j=1}{\overset{n}{\sum}}\left\langle \alpha_{i}e_{i},\alpha_{j}e_{j}\right\rangle \\
+ & \underset{\left(2\right)}{=}\underset{i=1}{\overset{n}{\sum}}\underset{j=1}{\overset{n}{\sum}}\alpha_{i}\overline{\alpha_{j}}\left\langle e_{i},e_{j}\right\rangle \\
+ & \underset{\left(3\right)}{=}\underset{i=1}{\overset{n}{\sum}}\alpha_{i}\overline{\alpha_{i}}=\underset{i=1}{\overset{n}{\sum}}\left|\alpha_{i}\right|^{2}
+\end{align*}
+}%
+
+\L{$\left(1\right)$} אדיטיביות ברכיב הראשון והשני.
+
+\L{$\left(2\right)$} הומוגניות ברכיב הראשון והומוגניות-צמודה ברכיב
+השני.
+
+\L{$\left(3\right)$} הבסיס אורתונורמלי, לכן כאשר \L{$i\ne j$} מתקיים
+\L{$\left\langle e_{i},e_{j}\right\rangle =0$} והמחובר מתאפס, וכאשר
+\L{$i=j$} מתקיים \L{$\left\langle e_{i},e_{j}\right\rangle =1$}.
+\end{proof}
+
+\section{הגדרה - אופרטור ההטלה על תמ\textquotedblright ו \L{$(\text{Projection operator on a subspace})$}}
+\begin{defn*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית ויהי \L{$U$}
+תמ\textquotedblright ו של \L{$V$} כך ש- \L{%
+\[
+1\leq m=\dim U<\dim V=n
+\]
+}%
+ויהי \L{$\mathcal{B}_{U}=(e_{1},\dots,e_{m})$} בסיס אורתונורמלי של
+\L{$U$}.
+
+אופרטור ההטלה על \L{$U$} הוא הה\textquotedblright ל \L{%
+\begin{align*}
+P_{U} & :V\rightarrow U\\
+ & (P\text{ Stands for Projection})
+\end{align*}
+}%
+שמוגדרת באחת משתי הדרכים הבאות:
+
+)א( לכל \L{$v\in V$}: \L{%
+\[
+(*)\quad P_{U}(v)\overset{\text{def}}{=}\langle v,e_{1}\rangle e_{1}+\dots+\langle v,e_{m}\rangle e_{m}
+\]
+}%
+
+)ב( לכל \L{$v\in V$} נרשום \L{%
+\[
+v=u+\omega,\quad u\in U,\quad\omega\in U^{\perp}
+\]
+}%
+ואז \L{%
+\[
+P_{U}(v)\overset{\text{def}}{=}u
+\]
+}%
+
+\textbf{שתי הדרכים שקולות.}
+\end{defn*}
+\begin{rem*}
+אפשר גם לחשוב על \L{$P_{U}$} כעל אופרטור מ-\L{$V$} ל-\L{$V$} כי
+הרי \L{$U$} תמ\textquotedblright ו של \L{$V$}.
+\end{rem*}
+\begin{rem*}
+)ב( מוגדרת היטב כי הסכום \L{$V=U\oplus U^{\perp}$} ישר, ולכן ההצגה
+\L{$v=u+\omega$} קיימת ויחידה.
+
+בהוכחת המשפט ראינו שה-\L{$u$} בהצגה הזו הוא אגף ימין של \L{$(*)$},
+ולכן \L{$(*)$} לא תלויה בבחירת הבסיס האורתונורמלי.
+\end{rem*}
+\begin{rem*}
+בשפה פשוטה, מורידים את הוקטור \L{$v$} אל המישור \L{$U$}. 
+
+מומלץ לחשוב על זה גם בצורה גיאומטרית: כמעט כל תוצאה שנכונה ב-\L{$\mathbb{R}^{3}$}
+נכונה בכל מרחב מכפלה פנימית, אז כדאי לחשוב על \L{$\mathbb{R}^{3}$}.
+\end{rem*}
+
+\section{טענה - תכונות של \L{$P_{U}$}}
+
+באותם תנאים כמו בהגדרה\L{$;$}
+
+בפרט, \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית ו-\L{$U$}
+תמ\textquotedblright ו של \L{$V$} כך ש- \L{$1\leq m=\dim U<\dim V=n$}.\\
+
+\L{$(\text{I})$} \L{$P_{U}$} הוא אופרטור לינארי, כלומר \L{%
+\[
+P_{U}\in\mathcal{L}(V)
+\]
+}%
+
+\L{$(\text{II})$} \L{%
+\[
+\text{Null}(P_{U})=U^{\perp}
+\]
+}%
+
+\L{$(\text{III})$} \L{%
+\[
+\text{Range}(P_{U})=U
+\]
+}%
+ובנוסף \L{%
+\[
+\forall\tilde{u}\in U:\quad P_{U}(\tilde{u})=\tilde{u}
+\]
+}%
+
+\L{$(\text{IV})$} \L{%
+\[
+\forall v\in V:\quad\|P_{U}(v)\|\leq\|v\|
+\]
+}%
+
+\L{$(\text{V})$} יהי \L{$\widetilde{\mathcal{B}}_{U}=(u_{1},\dots,u_{m})$}
+בסיס כלשהו ב-\L{$U$}.
+
+נשלים אותו לבסיס של \L{$V$} בעזרת וקטורים מ-\L{$U^{\perp}$}: \L{%
+\[
+\widetilde{\mathcal{B}}_{V}=(\underbrace{u_{1},\dots,u_{m}}_{\in U},\underbrace{v_{1},\dots,v_{k}}_{\in U^{\perp}})
+\]
+}%
+אז \L{%
+\[
+M(P_{U},\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=\left(\begin{array}{c|c}
+I_{m} & 0\\
+\hline 0 & 0
+\end{array}\right)
+\]
+}%
+
+כלומר, יש \L{$m$} עמודות ראשונות עם \L{$1$} באלכסון ו-\L{$0$} בשאר
+המקומות - עבור \L{$m$} האיברים של \L{$\widetilde{\mathcal{B}}_{U}=(u_{1},\dots,u_{m})$}
+- זה נובע מתכונה שלוש, וב-\L{$n-m=k$} העמודות האחרונות יש רק אפסים
+- זה נובע מתכונה שתיים.
+
+\L{$(\text{VI})$} \L{%
+\[
+P_{U}^{2}=P_{U}
+\]
+}%
+
+\subsection{הוכחה של \L{$(\text{I})$}: \L{$P_{U}\in\mathcal{L}(V)$}}
+\begin{proof}
+לכל \L{$v\in V$} מתקיים \L{$P_{U}(v)\in U\subseteq V$}, ולכל \L{$v_{1},v_{2},v\in V$}
+ו-\L{$\alpha\in\mathbb{F}$}, לפי אדיטיביות והומוגניות ברכיב הראשון,
+\L{%
+\begin{align*}
+P_{U}(v_{1}+v_{2}) & =\sum_{j=1}^{m}\langle v_{1}+v_{2},e_{j}\rangle e_{j}=\sum_{j=1}^{m}\langle v_{1},e_{j}\rangle e_{j}+\sum_{j=1}^{m}\langle v_{2},e_{j}\rangle e_{j}=P_{U}(v_{1})+P_{U}(v_{2})\\
+P_{U}(\alpha v) & =\sum_{j=1}^{m}\langle\alpha v,e_{j}\rangle e_{j}=\alpha\sum_{j=1}^{m}\langle v,e_{j}\rangle e_{j}=\alpha P_{U}(v)
+\end{align*}
+}%
+כנדרש.
+
+)יבגני אמר כאן בקצרה: המכפלה הפנימית לינארית ברכיב הראשון, ולכן מ-\L{$(*)$}
+מקבלים מיד ש-\L{$P_{U}$} לינארי(.
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{II})$}: \L{$\text{Null}(P_{U})=U^{\perp}$}}
+\begin{proof}
+1. \L{$U^{\perp}\subseteq\text{Null}(P_{U})$}:
+
+יהי \L{$\omega\in U^{\perp}$}. 
+
+אז \L{$\omega=0_{V}+\omega$} כאשר \L{$0_{V}\in U$} ו-\L{$\omega\in U^{\perp}$},
+ולכן לפי )ב( \L{%
+\[
+P_{U}(\omega)=0_{V}
+\]
+}%
+
+2. \L{$\text{Null}(P_{U})\subseteq U^{\perp}$}:
+
+יהי \L{$v\in\text{Null}(P_{U})$}.
+
+אז \L{$P_{U}\left(v\right)=0_{V}$}.
+
+נרשום \L{$v=u+\omega$}, ונקבל \L{$P_{U}\left(v\right)=u=0_{V}$},
+כלומר \L{$v=\omega\in U^{\bot}$}, כנדרש. 
+
+)יבגני אמר כאן בקצרה: משתמשים ב-)ב(.
+
+כל וקטור מ-\L{$U^{\perp}$} נשלח ל-\L{$0_{V}$}, ו-וקטור שלא נמצא
+ב-\L{$U^{\perp}$} לא נשלח ל-\L{$0_{V}$}, בגלל הפירוק \L{$v=u+\omega$}(.
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{III})$}: \qquad{}\L{$\text{Range}(P_{U})=U\quad\wedge\quad\forall u\in U:P_{U}\left(u\right)=u$}}
+
+)כלומר, ההעתקה \L{$P_{U}:V\rightarrow U$} היא פונ' \textquotedblleft על\textquotedblright (
+\begin{proof}
+1. \L{$\text{Range}(P_{U})\subseteq U$} מההגדרה.
+
+2. \L{$U\subseteq\text{Range}(P_{U})$}: יהי \L{$\tilde{u}\in U$}.
+
+\L{$\tilde{u}=\tilde{u}+0_{V}$} כאשר \L{$\tilde{u}\in U$} ו-\L{$0_{V}\in U^{\perp}$},
+ולכן לפי )ב( \L{%
+\[
+\tilde{u}=P_{U}(\tilde{u})
+\]
+}%
+כלומר \L{$\tilde{u}\in\text{Range}(P_{U})$}, כנדרש. 
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{IV})$}: \L{$\|P_{U}(v)\|\protect\leq\|v\|$}}
+
+)בשביל להבין את התכונה, מומלץ להסתכל על האיור ולחשוב על משפט פיתגורס(.
+\begin{proof}
+1. נתון בסיס אורתונורמלי \L{$\mathcal{B}_{U}=(e_{1},\dots,e_{m})$}
+ב-\L{$U$}.
+
+נשלים אותו לבסיס כלשהו של \L{$V$} )משפט ההשלמה לבסיס מלינארית {\beginL 1\endL}(
+ונפעיל עליו את תהליך גרם-שמידט.
+
+הוקטורים הראשונים \L{$e_{1},\dots,e_{m}$} כבר אורתונורמליים, לכן
+התהליך לא משנה אותם: \L{%
+\begin{align*}
+\forall1 & \le j\le m:\frac{e_{j}-\langle e_{j},e_{1}\rangle e_{1}-\dots-\langle e_{j},e_{j-1}\rangle e_{j-1}}{\|e_{j}-\langle e_{j},e_{1}\rangle e_{1}-\dots-\langle e_{j},e_{j-1}\rangle e_{j-1}\|}\\
+ & =\frac{e_{j}-0-\dots-0}{\|e_{j}-0-\dots-0\|}=\frac{e_{j}}{\sqrt[]{\left\langle e_{j},e_{j}\right\rangle }}=\frac{e_{j}}{\sqrt[]{1}}=e_{j}
+\end{align*}
+}%
+
+קיבלנו בסיס אורתונורמלי ב-\L{$V$}: \L{%
+\[
+\mathcal{B}_{V}=(e_{1},\dots,e_{m},e_{m+1},\dots,e_{n})
+\]
+}%
+2. יהי \L{$v\in V$}.
+
+\L{$\mathcal{B}_{V}$} בסיס, לכן קיימים \L{$\alpha_{1},\dots,\alpha_{n}\in\mathbb{F}$}
+כך ש- \L{%
+\[
+v=\alpha_{1}e_{1}+\dots+\alpha_{m}e_{m}+\alpha_{m+1}e_{m+1}+\dots+\alpha_{n}e_{n}
+\]
+}%
+{\beginL 3\endL}. הבסיס אורתונורמלי, לכן )הרצאה \L{$11$}, שלב \L{$2$}
+בהוכחת משפט ההצגה של ריס( \L{%
+\[
+\forall1\leq j\leq n:\quad\alpha_{j}=\langle v,e_{j}\rangle
+\]
+}%
+ולפי \L{$\left(*\right)$},\L{%
+\[
+P_{U}(v)=\alpha_{1}e_{1}+\dots+\alpha_{m}e_{m}
+\]
+}%
+
+\textcolor{violet}{אפשר גם:}
+
+\textcolor{violet}{3. לכל \L{$j\in\{m+1,\dots,n\}$}, הוקטור \L{$e_{j}$}
+אורתוגונלי ל-\L{$e_{1},\dots,e_{m}$}.}
+
+\textcolor{violet}{זה בסיס של \L{$U$}, לכן \L{$e_{j}$} אורתוגונלי
+לכל וקטור ב-\L{$U$}, כלומר \L{$e_{j}\in U^{\bot}$}.}
+
+\textcolor{violet}{אבל \L{$U^{\bot}$} תמ\textquotedblright ו לכן\L{%
+\[
+v=\underbrace{\alpha_{1}e_{1}+\dots+\alpha_{m}e_{m}}_{\in U}+\underbrace{\alpha_{m+1}e_{m+1}+\dots+\alpha_{n}e_{n}}_{\in U^{\perp}}
+\]
+}%
+ולפי )ב( \L{%
+\[
+P_{U}(v)=\alpha_{1}e_{1}+\dots+\alpha_{m}e_{m}
+\]
+}%
+}
+
+4. מכך שהבסיס אורתונורמלי, לפי טענת עזר שראינו מתקיים\L{%
+\[
+\|P_{U}\left(v\right)\|^{2}=\underset{i=1}{\overset{m}{\sum}}|\alpha_{i}|^{2}
+\]
+}%
+וגם\L{%
+\[
+\|v\|^{2}=\underset{i=1}{\overset{n}{\sum}}|\alpha_{i}|^{2}
+\]
+}%
+
+היות וכל האיברים אי-שליליים,\L{%
+\[
+\underset{i=1}{\overset{n}{\sum}}|\alpha_{i}|^{2}\ge\underset{i=1}{\overset{m}{\sum}}|\alpha_{i}|^{2}
+\]
+}%
+\L{%
+\[
+\therefore\|P_{U}(v)\|^{2}\leq\|v\|^{2}
+\]
+}%
+שני האגפים הם ריבועים של מספרים אי-שליליים, לכן אפשר לקחת שורש: \L{%
+\[
+\|P_{U}(v)\|\leq\|v\|
+\]
+}%
+כנדרש.
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{IV})$} בעזרת משפט פיתגורס}
+
+אפשר להוכיח גם בעזרת )ב( ומשפט פיתגורס.
+
+נרשום \L{$v=u+\omega$} כאשר \L{$u=P_{U}(v)\in U$} ו-\L{$\omega\in U^{\perp}$}.
+
+אז \L{$\langle u,\omega\rangle=0$}, ולפי משפט פיתגורס במרחבי מכפלה
+פנימית )הרצאה \L{$9$}( \L{%
+\[
+\|v\|^{2}=\|u\|^{2}+\|\omega\|^{2}\geq\|u\|^{2}=\|P_{U}(v)\|^{2}
+\]
+}%
+
+יבגני אמר שההוכחה עם הבסיס נועדה להדגיש כמה קל לעבוד עם בסיסים אורתונורמליים:
+מיד אפשר לרשום את הנורמה )זו בעצם טענת העזר שרציתי להוכיח, יבגני השתמש
+בזה כעובדה(.
+
+\subsection{הוכחה של \L{$(\text{V})$}: המטריצה המייצגת של \L{$P_{U}$}}
+
+נניח כי \L{$\widetilde{\mathcal{B}}_{U}=(u_{1},\dots,u_{m})$} בסיס
+כלשהו של \L{$U$} )לא בהכרח אורתונורמלי(, וכי \L{$v_{1},\dots,v_{k}\in U^{\perp}$}
+הם וקטורים כך שהרשימה \L{%
+\[
+\widetilde{\mathcal{B}}_{V}=(u_{1},\dots,u_{m},v_{1},\dots,v_{k})
+\]
+}%
+היא בסיס של \L{$V$}.
+
+נרצה להוכיח ש- \L{%
+\[
+M(P_{U},\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=\left(\begin{array}{c|c}
+I_{m} & 0\\
+\hline 0 & 0
+\end{array}\right)
+\]
+}%
+
+\begin{rem*}
+תמיד קיימים וקטורים \L{$v_{1},\dots,v_{k}$} כאלה: למשל, אם \L{$(w_{1},\dots,w_{k})$}
+בסיס של \L{$U^{\perp}$} )שהוא תמ\textquotedblright ו לפי הרצאה \L{$11$}(,
+אז \L{$(u_{1},\dots,u_{m},w_{1},\dots,w_{k})$} בסיס של \L{$V$},
+כי \L{$V=U\oplus U^{\perp}$}. ההוכחה לא משתמשת בבחירה הזו: היא נכונה
+לכל \L{$v_{1},\dots,v_{k}$} שמקיימים את ההנחה.
+\end{rem*}
+\begin{proof}
+{\beginL 1\endL}. \L{%
+\[
+\forall1\le j\le m:u_{j}\in U
+\]
+}%
+
+לכן לפי תכונה \L{$(\text{III})$},\L{%
+\[
+\forall1\le j\le m:P_{U}(u_{j})=u_{j}
+\]
+}%
+\L{%
+\begin{align*}
+\therefore\\
+P_{U}\left(u_{1}\right)=u_{1} & =1\cdot u_{1}+0\cdot u_{2}+\dots+0\cdot u_{m}+0\cdot v_{1}+\dots+0\cdot v_{k}\\
+\vdots\\
+P_{U}\left(u_{m}\right)=u_{m} & =0\cdot u_{1}+0\cdot u_{2}+\dots+1\cdot u_{m}+0\cdot v_{1}+\dots+0\cdot v_{k}
+\end{align*}
+}%
+{\beginL \L{$2$}\endL}. \L{%
+\[
+\forall1\le j\le k:v_{j}\in U^{\bot}
+\]
+}%
+
+לכן לפי תכונה \L{$(\text{II})$},\L{%
+\[
+\forall1\le j\le k:P_{U}(v_{j})=0_{V}
+\]
+}%
+
+3. \L{$\dim V=n$} לכן בבסיס של \L{$V$} יש \L{$n$} וקטורים, לכן
+\L{$m+k=n$}, והמטריצה המייצגת היא מסדר \L{$n\times n$}. 
+
+העמודה ה-\L{$j$} שלה מורכבת מהמקדמים של התמונה של הוקטור ה-\L{$j$}
+בבסיס \L{$\widetilde{\mathcal{B}}_{V}$}.
+
+לפי שלב \L{$1$}, ב-\L{$m$} העמודות הראשונות יש \L{$1$} על האלכסון
+ו-\L{$0_{\mathbb{F}}$} בכל שאר המקומות.
+
+לפי שלב \L{$2$}, ב-\L{$k$} העמודות האחרונות יש רק \L{$0_{\mathbb{F}}$}.
+
+לכן \L{%
+\[
+M(P_{U},\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=\left(\begin{array}{ccc|ccc}
+1 &  & 0_{\mathbb{F}} & 0_{\mathbb{F}} & \cdots & 0_{\mathbb{F}}\\
+ & \ddots &  & \vdots &  & \vdots\\
+0_{\mathbb{F}} &  & 1 & 0_{\mathbb{F}} & \cdots & 0_{\mathbb{F}}\\
+\hline 0_{\mathbb{F}} & \cdots & 0_{\mathbb{F}} & 0_{\mathbb{F}} & \cdots & 0_{\mathbb{F}}\\
+\vdots &  & \vdots & \vdots &  & \vdots\\
+0_{\mathbb{F}} & \cdots & 0_{\mathbb{F}} & 0_{\mathbb{F}} & \cdots & 0_{\mathbb{F}}
+\end{array}\right)=\left(\begin{array}{c|c}
+I_{m} & 0\\
+\hline 0 & 0
+\end{array}\right)
+\]
+}%
+כנדרש.
+\end{proof}
+\begin{rem*}
+הבלוקים לא בהכרח באותו גודל: \L{$I_{m}$} מסדר \L{$m\times m$}, הבלוק
+שמימינו מסדר \L{$m\times k$}, הבלוק שמתחתיו מסדר \L{$k\times m$},
+והבלוק הימני התחתון מסדר \L{$k\times k$}.
+\end{rem*}
+
+\subsection{הוכחה של \L{$(\text{VI})$}: \L{$P_{U}^{2}=P_{U}$}}
+
+כלומר, \L{%
+\[
+\forall v\in V,\quad P_{U}\left(P_{U}\left(v\right)\right)=P_{U}\left(v\right)
+\]
+}%
+
+\begin{proof}
+1. יהי \L{$v\in V$}. 
+
+נרשום \L{$v=u+\omega$} כמו ב-)ב(. אז \L{%
+\[
+P_{U}(v)=P_{U}(u+\omega)\underset{\left(1\right),\left(2\right)}{=}P_{U}(u)\underset{(\text{III})}{=}u
+\]
+}%
+\L{$\left(1\right)$} לפי \L{$(\text{I})$} מתקיים \L{$P_{U}(u+\omega)=P_{U}\left(u\right)+P_{U}\left(\omega\right)$}.
+
+\L{$\left(2\right)$} לפי \L{$(\text{II})$} מתקיים \L{$P_{U}\left(\omega\right)=0_{V}$}.
+
+2. לכן \L{%
+\[
+P_{U}^{2}(v)=P_{U}^{2}(u)=P_{U}\left(P_{U}(u)\right)\underset{(\text{III})}{=}P_{U}(u)\underset{(\text{III})}{=}u=P_{U}(v)
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה נוספת של \L{$(\text{VI})$}, בעזרת המטריצה מ-\L{$(\text{V})$}}
+\begin{proof}
+המטריצה של הרכבה היא מכפלת המטריצות )לינארית \L{$1$}, הרצאה \L{$19$}(,
+לכן המטריצה המייצגת של \L{$P_{U}^{2}$} בבסיס \L{$\widetilde{\mathcal{B}}_{V}$}
+היא:
+
+\L{%
+\[
+\left(\begin{array}{c|c}
+I_{m} & 0\\
+\hline 0 & 0
+\end{array}\right)\left(\begin{array}{c|c}
+I_{m} & 0\\
+\hline 0 & 0
+\end{array}\right)=\left(\begin{array}{c|c}
+I_{m} & 0\\
+\hline 0 & 0
+\end{array}\right)
+\]
+}%
+
+קיבלנו שהמטריצה המייצגת של \L{$P_{U}^{2}$} בבסיס \L{$\widetilde{\mathcal{B}}_{V}$}
+שווה למטריצה המייצגת של \L{$P_{U}$} בבסיס \L{$\widetilde{\mathcal{B}}_{V}$},
+וה\textquotedblright ל נקבעת ע\textquotedblright י המטריצה המייצגת
+שלה, לכן \L{$P_{U}^{2}=P_{U}$} כנדרש.
+\end{proof}
+
+\part{בעיית המינימיזציה - \L{$\text{Minimizing the distance to a subspace}$}}
+
+יהיו
+\begin{itemize}
+\item \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית
+\item \L{$U$} תמ\textquotedblright ו של \L{$V$} כך ש- \L{$1\leq m=\dim U<\dim V=n$} 
+\item \L{$v'\in V$} כך ש- \L{$v'\notin U$}
+\end{itemize}
+כיצד מוצאים \L{$u_{0}\in U$} כך ש-\L{%
+\[
+\forall u\in U:\quad\|v'-u_{0}\|\leq\|v'-u\|
+\]
+}%
+
+כלומר, כיצד מוצאים וקטור ב-\L{$U$} שיהיה הכי קרוב שניתן ל-\L{$v'$}?
+\begin{rem*}
+הנורמה היא הכללה של אורך של וקטור )הרצאה \L{$9$}(, ולכן \L{$\|v-u\|$},
+האורך של ההפרש, הוא המרחק בין \L{$v$} ל-\L{$u$}.
+
+לכן הדרישה בעצם אומרת ש-\L{$u_{0}$} הוא הוקטור ב-\L{$U$} שהכי קרוב
+ל-\L{$v'$}.
+\end{rem*}
+
+\section{משפט - מבין כל הוקטורים ב-\L{$U$}, ההיטל \L{$P_{U}(v)$} הוא הקרוב
+ביותר ל-\L{$v$} )הפתרון לבעיית המינימיזציה(}
+\begin{thm*}
+יהיו
+
+\L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית
+
+\L{$U$} תמ\textquotedblright ו של \L{$V$} כך ש- \L{$1\leq m=\dim U<\dim V=n$}
+
+\L{$v'\in V$} כך ש- \L{$v'\notin U$}
+
+אז\\
+
+)א( \L{%
+\[
+\forall u\in U:\quad\|v'-P_{U}(v')\|\leq\|v'-u\|
+\]
+}%
+)ב( אם \L{$u\in U$} מקיים \L{%
+\[
+\|v'-P_{U}(v')\|=\|v'-u\|
+\]
+}%
+אז \L{%
+\[
+u=P_{U}(v')
+\]
+}%
+
+כלומר, מבין כל הוקטורים ב-\L{$U$}, ההיטל \L{$P_{U}(v')$} הוא הקרוב
+ביותר ל-\L{$v'$}, ואין עוד וקטור שקרוב כמוהו.\\
+\end{thm*}
+המחשה ב-\L{$\mathbb{R}^{3}$}: מורידים אנך מ-\L{$v$} אל המישור \L{$U$},
+והנקודה שמתקבלת היא \L{$u_{0}=P_{U}(v)$}.
+
+המרחק מ-\L{$v$} לכל נקודה אחרת ב-\L{$U$} גדול יותר.
+
+המשפט אומר שזה קורה בכל מרחב מכפלה פנימית נ\textquotedblright ס.
+
+\medskip{}
+
+\begin{center}
+\L{\includegraphics[scale=0.25]{lecture12-fig2-minimization}}
+\par\end{center}
+
+\medskip{}
+
+\begin{rem*}
+ברשומות של יבגני, בניגוד להרצאה, אין את ההנחה \L{$v'\notin U$}.
+
+ההנחה הזו לא נחוצה: אם \L{$v'\in U$}, אז \L{$P_{U}(v')=v'$}, והמשפט
+בודאי מתקיים.
+\end{rem*}
+\begin{proof}
+הוכחה של )א(: שלבים \L{$1$} עד \L{$3$}.
+
+הוכחה של )ב(: שלב \L{$4$}.
+
+{\beginL 1\endL}. לפי המסקנה מתהליך גרם-שמידט, קיים בסיס אורתונורמלי
+\L{$\mathcal{B}_{U}=(e_{1},\dots,e_{m})$} ב-\L{$U$}.
+
+יהי \L{$u\in U$}.\L{%
+\[
+\|v'-u\|^{2}=\|v'-u+\underset{0_{V}}{\underbrace{P_{U}\left(v'\right)-P_{U}\left(v'\right)}}\|^{2}=\|v'-P_{U}(v')+P_{U}(v')-u\|^{2}
+\]
+}%
+נשים לב: \L{$u\in U$} ו- \L{$P_{U}(v')\in U$} ו-\L{$U$} תמ\textquotedblright ו,
+לכן \L{$P_{U}(v')-u\in U$}.
+
+\L{$2$}. נרצה להוכיח כי \L{%
+\[
+\forall\tilde{u}\in U:\quad\langle v'-P_{U}(v'),\tilde{u}\rangle=0
+\]
+}%
+לפי \L{$(*)$} \L{%
+\[
+v'-P_{U}(v')=v'-\underbrace{\left(\langle v',e_{1}\rangle e_{1}+\dots+\langle v',e_{m}\rangle e_{m}\right)}_{P_{U}(v')}
+\]
+}%
+יהי \L{$\tilde{u}\in U$}.
+
+אז קיימים \L{$\beta_{1},\dots,\beta_{m}\in\mathbb{F}$} כך ש- \L{%
+\[
+\tilde{u}=\beta_{1}e_{1}+\dots+\beta_{m}e_{m}
+\]
+}%
+ומתקיים \L{%
+\begin{align*}
+\langle v'-P_{U}(v'),\tilde{u}\rangle & =\left\langle v'-\left(\langle v',e_{1}\rangle e_{1}+\dots+\langle v',e_{m}\rangle e_{m}\right),\beta_{1}e_{1}+\dots+\beta_{m}e_{m}\right\rangle \\
+ & =\left\langle v',\beta_{1}e_{1}+\dots+\beta_{m}e_{m}\right\rangle -\underset{i=1}{\overset{m}{\sum}}\underset{j=1}{\overset{m}{\sum}}\left\langle v',e_{i}\right\rangle \cdot\overline{\beta_{j}}\cdot\left\langle e_{i},e_{j}\right\rangle \\
+ & =\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\left\langle v',e_{i}\right\rangle -\underset{i=1}{\overset{m}{\sum}}\underset{j=1}{\overset{m}{\sum}}\left\langle v',e_{i}\right\rangle \cdot\overline{\beta_{j}}\cdot\left\langle e_{i},e_{j}\right\rangle \\
+ & =\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\left\langle v',e_{i}\right\rangle -\underset{i=1}{\overset{m}{\sum}}\overline{\beta_{i}}\left\langle v',e_{i}\right\rangle =0
+\end{align*}
+}%
+כלומר:
+
+\L{%
+\[
+\forall\tilde{u}\in U:\left\langle v'-P_{U}\left(v'\right),\tilde{u}\right\rangle =0
+\]
+}%
+\L{$3$}. בפרט, \L{$P_{U}(v')-u\in U$}, לכן \L{%
+\[
+\left\langle v'-P_{U}\left(v'\right),P_{U}(v')-u\right\rangle =0
+\]
+}%
+ולפי משפט פיתגורס במרחבי מכפלה פנימית )הרצאה \L{$9$}(\L{%
+\[
+\|v'-u\|^{2}=\|v'-P_{U}\left(v'\right)+P_{U}(v')-u\|^{2}=\|v'-P_{U}\left(v'\right)\|^{2}+\|P_{U}(v')-u\|^{2}
+\]
+}%
+\L{$\|P_{U}(v')-u\|^{2}\geq0$}, לכן \L{%
+\[
+\forall u\in U:\quad\|v'-u\|^{2}\geq\|v'-P_{U}(v')\|^{2}
+\]
+}%
+שני האגפים הם ריבועים של מספרים אי-שליליים, ולכן אפשר לקחת שורש: \L{%
+\[
+\|v'-P_{U}(v')\|\leq\|v'-u\|
+\]
+}%
+\L{$4$}. נניח כי \L{%
+\[
+\|v'-P_{U}(v')\|=\|v'-u\|
+\]
+}%
+אז מהשוויון הקודם\L{%
+\begin{align*}
+ & \|v'-u\|^{2}\\
+ & =\|v'-P_{U}\left(v'\right)\|^{2}+\|P_{U}(v')-u\|^{2}\\
+ & =\|v'-u\|^{2}+\|P_{U}(v')-u\|^{2}
+\end{align*}
+}%
+נחסר \L{$\|v'-u\|^{2}$} משני האגפים ונקבל\L{%
+\[
+\|P_{U}(v')-u\|^{2}=0
+\]
+}%
+\L{%
+\[
+\therefore\|P_{U}(v')-u\|=0
+\]
+}%
+
+ולפי טענת העזר מהרצאה \L{$10$} האומרת שנורמה של וקטור שווה לאפס אם\textquotedblright ם
+הוקטור הוא וקטור האפס\L{%
+\[
+P_{U}(v')-u=0
+\]
+}%
+\L{%
+\[
+\therefore P_{U}(v')=u
+\]
+}%
+\end{proof}
+\begin{rem*}
+מ-)ב( מקבלים שהפתרון יחיד, כלומר אין ב-\L{$U$} וקטורים נוספים שנותנים
+את המרחק המינימלי.
+\end{rem*}
+
+\section{דוגמה: בעית מינימום ב-\L{$\mathcal{P}_{3}(\mathbb{R})$}}
+\begin{problem*}
+נסמן \L{%
+\[
+U=\left\{ p\in\mathcal{P}_{3}(\mathbb{R})\ \middle|\ p(0)=p'(0)=0\right\} 
+\]
+}%
+
+הוכיחו כי קיים ערך מינימלי לביטוי\L{%
+\[
+\int_{0}^{1}\left(2+3t-p(t)\right)^{2}dt
+\]
+}%
+כאשר \L{$p\in U$} ומצאו את הפולינום \L{$p_{0}\in U$} עבורו הביטוי
+מחזיר ערך זה.
+\end{problem*}
+\begin{rem*}
+זו דוגמה לבעיה פרקטית שניתן לפתור באמצעות המשפט הזה.
+
+בעיות מסוג זה נקראות בעיות אופטימיזציה.
+
+במפתח לבעיות אלו יש שתי שיניים.
+
+הראשונה: לתרגם את הבעיה לצורה שמתאימה למשפט שלמדנו.
+
+השנייה: לפתור אותה.
+
+העצה של יבגני היא \textquotedblleft לרדד\textquotedblright{} תחילה
+את השאלה למרחב \L{$\mathbb{R}^{3}$}.
+\end{rem*}
+\begin{sol*}
+1. נגדיר \L{%
+\[
+V=\mathcal{P}_{3}(\mathbb{R}),\quad\tilde{v}=2+3t
+\]
+}%
+\L{%
+\[
+U=\left\{ p\in\mathcal{P}_{3}(\mathbb{R})\ \middle|\ p(0)=0,\ p'(0)=0\right\} 
+\]
+}%
+\L{$U$} הוא תמ\textquotedblright ו של \L{$\mathcal{P}_{3}(\mathbb{R})$}
+)למשל, אם לוקחים שני פולינומים מ-\L{$U$}, גם הסכום שלהם מתאפס ב-\L{$0$},
+וכך גם הנגזרת של הסכום(.
+
+נגדיר את המכפלה הפנימית הבאה \L{%
+\[
+\langle p,q\rangle\overset{\text{def}}{=}\int_{0}^{1}p(t)q(t)dt
+\]
+}%
+ונקבל מרחב מכפלה פנימית \L{$\left(\mathcal{P}_{3}(\mathbb{R}),\langle\cdot,\cdot\rangle\right)$}.
+
+\L{\includegraphics[scale=0.25]{lecture12-fig3-example}}
+
+לכן\L{%
+\begin{align*}
+\int_{0}^{1}\left(2+3t-p(t)\right)^{2}dt & =\int_{0}^{1}\left(\tilde{v}\left(t\right)-p(t)\right)^{2}dt\\
+ & =\int_{0}^{1}\left(\tilde{v}\left(t\right)-p(t)\right)\left(\tilde{v}\left(t\right)-p(t)\right)dt\\
+ & =\left\langle \tilde{v}-p,\tilde{v}-p\right\rangle \\
+ & =\|\tilde{v}-p\|^{2}
+\end{align*}
+}%
+נכתוב את השאלה מחדש: אנו מחפשים \L{$p_{0}\in U$} כך ש-\L{$\|\tilde{v}-p_{0}\|^{2}$}
+מינימלי, כלומר כך ש-\L{%
+\[
+\forall p\in U:\quad\|\tilde{v}-p_{0}\|^{2}\le\|\tilde{v}-p\|^{2}
+\]
+}%
+ואם נמצא פולינום \L{$p_{0}\in U$} כך ש-\L{%
+\[
+\forall p\in U:\quad\|\tilde{v}-p_{0}\|\le\|\tilde{v}-p\|
+\]
+}%
+
+נוכל להעלות את שני הצדדים בריבוע ולקבל את הנדרש.
+
+2. יהי \L{$p\in\mathcal{P}_{3}(\mathbb{R})$}. אז קיימים \L{$a_{0},\dots,a_{3}\in\mathbb{R}$}
+כך ש- \L{%
+\[
+p(t)=a_{3}t^{3}+a_{2}t^{2}+a_{1}t+a_{0}
+\]
+}%
+\L{%
+\[
+\therefore\quad\begin{cases}
+p(0)=0\iff a_{0}=0\\
+p'(0)=0\iff a_{1}=0
+\end{cases}
+\]
+}%
+\L{%
+\[
+\therefore\quad U=\left\{ at^{3}+bt^{2}\ \middle|\ a,b\in\mathbb{R}\right\} \subset\mathcal{P}_{3}(\mathbb{R})
+\]
+}%
+3. לפי משפט הפתרון לבעיית המינימיזציה, \L{%
+\[
+\forall p\in U:\|\tilde{v}-P_{U}(\tilde{v})\|^{2}\leq\|\tilde{v}-p\|^{2}
+\]
+}%
+כלומר, לפי משפט הפתרון לבעיית המינימיזציה קיים ערך מינימלי עבור הביטוי
+הזה, הפולינום בו הוא מתקבל יחיד והוא\L{%
+\[
+p_{0}=P_{U}\left(\tilde{v}\right)=\left\langle \tilde{v},e_{1}\right\rangle e_{1}+\left\langle \tilde{v},e_{2}\right\rangle e_{2}
+\]
+}%
+כאשר \L{$\left(e_{1},e_{2}\right)$} בסיס אורתונורמלי של \L{$U$}.
+
+4. נבנה בסיס אורתונורמלי ב-\L{$U$}.
+
+לפי שלב \L{$2$} הרשימה \L{%
+\[
+\widetilde{\mathcal{B}}_{U}=(v_{1},v_{2})=(t^{2},t^{3})
+\]
+}%
+פורשת את \L{$U$}, והיא בת\textquotedblright ל, לכן היא בסיס של \L{$U$}.
+
+נפעיל עליה את תהליך גרם-שמידט )הרצאה \L{$10$}(. \L{%
+\[
+e_{1}=\frac{v_{1}}{\|v_{1}\|}=\frac{t^{2}}{\|t^{2}\|}
+\]
+}%
+\L{%
+\[
+\|t^{2}\|=\sqrt[]{\int_{0}^{1}t^{4}dt}=\sqrt[]{\frac{1^{5}}{5}=}\frac{1}{\sqrt{5}}
+\]
+}%
+\L{%
+\[
+\therefore\quad e_{1}=\sqrt{5}t^{2}
+\]
+}%
+\L{%
+\[
+e_{2}=\frac{v_{2}-\langle v_{2},e_{1}\rangle e_{1}}{\|v_{2}-\langle v_{2},e_{1}\rangle e_{1}\|}
+\]
+}%
+\L{%
+\[
+\langle v_{2},e_{1}\rangle=\int_{0}^{1}t^{3}\left(\sqrt{5}t^{2}\right)dt=\sqrt[]{5}\int_{0}^{1}t^{5}dt=\sqrt[]{5}\cdot\frac{1^{6}}{6}=\frac{\sqrt{5}}{6}
+\]
+}%
+\L{%
+\[
+v_{2}-\langle v_{2},e_{1}\rangle e_{1}=t^{3}-\frac{\sqrt{5}}{6}\cdot\sqrt{5}t^{2}=t^{3}-\frac{5}{6}t^{2}
+\]
+}%
+\L{%
+\begin{align*}
+\|v_{2}-\langle v_{2},e_{1}\rangle e_{1}\| & =\|t^{3}-\frac{5}{6}t^{2}\|\\
+ & =\sqrt[]{\left\langle t^{3}-\frac{5}{6}t^{2},t^{3}-\frac{5}{6}t^{2}\right\rangle }\\
+ & =\sqrt[]{\int_{0}^{1}\left(t^{3}-\frac{5}{6}t^{2}\right)\left(t^{3}-\frac{5}{6}t^{2}\right)dt}\\
+ & =\sqrt[]{\int_{0}^{1}\left(t^{6}-\frac{10}{6}t^{5}+\frac{25}{36}t^{4}\right)dt}\\
+ & =\sqrt{\int_{0}^{1}t^{6}dt-\frac{10}{6}\int_{0}^{1}t^{5}dt+\frac{25}{36}\int_{0}^{1}t^{4}dt}\\
+ & =\sqrt{\frac{1}{7}-\frac{10}{36}+\frac{5}{36}}=\frac{\sqrt[]{7}}{42}
+\end{align*}
+}%
+\L{%
+\[
+\therefore\quad e_{2}=\frac{t^{3}-\frac{5}{6}t^{2}}{\frac{\sqrt{7}}{42}}=\sqrt{7}\left(6t^{3}-5t^{2}\right)
+\]
+}%
+5. נחשב את שתי המכפלות הפנימיות: \L{%
+\begin{align*}
+\langle\tilde{v},e_{1}\rangle & =\langle2+3t,\sqrt{5}t^{2}\rangle=\int_{0}^{1}(2+3t)\sqrt{5}t^{2}dt\\
+ & =\sqrt{5}\int_{0}^{1}\left(2t^{2}+3t^{3}\right)dt=\sqrt{5}\left(\frac{2}{3}+\frac{3}{4}\right)=\frac{\sqrt{5}\cdot17}{12}
+\end{align*}
+}%
+\L{%
+\begin{align*}
+\langle\tilde{v},e_{2}\rangle & =\langle2+3t,\sqrt{7}\left(6t^{3}-5t^{2}\right)\rangle=\sqrt{7}\int_{0}^{1}(2+3t)\left(6t^{3}-5t^{2}\right)dt\\
+ & =\sqrt{7}\left(12\int_{0}^{1}t^{3}dt+18\int_{0}^{1}t^{4}dt-15\int_{0}^{1}t^{3}dt-10\int_{0}^{1}t^{2}dt\right)\\
+ & =\sqrt{7}\left(3+\frac{18}{5}-\frac{15}{4}-\frac{10}{3}\right)=-\frac{29}{60}\sqrt{7}
+\end{align*}
+}%
+
+6. נציב בנוסחה משלב \L{$3$}: \L{%
+\begin{align*}
+p_{0}(t) & =\frac{\sqrt{5}\cdot17}{12}\cdot\sqrt{5}t^{2}-\frac{29}{60}\sqrt{7}\cdot\sqrt{7}\left(6t^{3}-5t^{2}\right)\\
+ & =\frac{5\cdot17}{12}t^{2}+\frac{5\cdot7\cdot29}{60}t^{2}-\frac{29\cdot7}{10}t^{3}\\
+ & =24t^{2}-\frac{203}{10}t^{3}
+\end{align*}
+}%
+\end{sol*}
+\begin{rem*}
+יבגני אמר שאין סיכוי שתרגיל עם חישוב כזה יופיע במבחן, כי קל מדי לטעות
+בו בחישוב.
+
+אבל עקרונית ייתכן שיופיע תרגיל בו צריך לתרגם בעיית אופטימיזציה )למשל
+אינטגרל שרוצים למצוא את המינימום שהוא יכול לתת( לאלגברה לינארית.
+\end{rem*}
+
+\section{סיום הפרק והמשך הקורס}
+
+בזה הסתיים הנושא של מבוא למרחבי מכפלה פנימית.
+
+מההרצאה הבאה מתחילים נושא חדש: העתקות לינאריות במרחבי מכפלה פנימית.
+
+נלמד דברים כמו מתי כל הערכים העצמיים של ה\textquotedblright ל ממשיים
+ומתי כולם נמצאים על מעגל היחידה.
+
+כשיש מבנה כמו מכפלה פנימית אפשר לאמר יותר על העתקות לינאריות, וזה
+הנושא המרכזי של החלק השני של הקורס.
+\end{document}
