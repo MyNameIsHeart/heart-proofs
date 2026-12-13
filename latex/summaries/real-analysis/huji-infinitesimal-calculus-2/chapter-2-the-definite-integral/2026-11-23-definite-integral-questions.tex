@@ -3,17 +3,17 @@
 \usepackage[utf8]{inputenc}
 \setcounter{secnumdepth}{-2}
 \setlength{\parindent}{0bp}
+\usepackage{xcolor}
+\usepackage{calc}
 \usepackage{amsmath}
 \usepackage{amsthm}
 \usepackage{amssymb}
-\PassOptionsToPackage{normalem}{ulem}
-\usepackage{ulem}
 
 \makeatletter
 \theoremstyle{plain}
 \newtheorem{thm}{\protect\theoremname}
 \theoremstyle{definition}
-\newtheorem{xca}[thm]{\protect\exercisename}
+\newtheorem{problem}[thm]{\protect\problemname}
 \theoremstyle{definition}
 \newtheorem*{sol*}{\protect\solutionname}
 
@@ -37,19 +37,19 @@
 \makeatother
 
 \usepackage{babel}
-\addto\captionsenglish{\renewcommand{\exercisename}{Exercise}}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
 \addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
 \addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
-\addto\captionshebrew{\renewcommand{\exercisename}{תרגיל}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
 \addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
 \addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
-\providecommand{\exercisename}{תרגיל}
+\providecommand{\problemname}{בעיה}
 \providecommand{\solutionname}{פתרון}
 \providecommand{\theoremname}{משפט}
 
 \begin{document}
 \newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
-\title{לקט שאלות - האינטגרל המסוים}
+\title{לקט שאלות - האינטגרל המסוים ורציפות במ\textquotedblright ש}
 \author{נעם לב}
 \maketitle
 \begin{abstract}
@@ -61,134 +61,11 @@
 \tableofcontents{}
 
 \newpage{}
-\begin{xca}
-)שאלה מתרגול פעיל(
 
-תהי \L{$f:[0,1]\to\mathbb{R}$} פונקציה רציפה כך ש-\L{$\int_{0}^{1}f(x)dx=0$}. 
+\section{סכומי דרבו וסכומי רימן}
 
-הוכיחו שקיים \L{$c\in[0,1]$} כך ש-\L{$f(c)=0$}. 
-\end{xca}
-
-\begin{sol*}
-נניח בשלילה כי \L{%
-\[
-\forall x\in\left[0,1\right]:f(x)>0
-\]
-}%
-
-לפי טענה שראינו, היות והפונקציה רציפה, היא אינטגרבילית.
-
-אז בפרט האינטגרל שלה שווה לאינטגרל התחתון שלה, שהוא הסופרמום של קבוצת
-סכומי הדארבו התחתונים שלה.
-
-נבחר חלוקה \L{$P$} ונסתכל על תת-קטע כלשהו \L{$\left[x_{i-1},x_{i}\right]$}. 
-
-זהו תת-קטע לא מנוון וכל ערכי הפונקציה בו גדולים ממש מאפס.
-
-בנוסף, זהו קטע סגור וחסום והפונ' רציפה, לכן לפי המשפט השני של ויירשטראס
-האינפימום של ערכי הפונקציה בו שווה למינימום של ערכי הפונקציה בו, מכאן
-האינפימום גם הוא גדול ממש מאפס.
-
-נקבל \L{%
-\[
-m_{i}\left(x_{i}-x_{i-1}\right)>0
-\]
-}%
-
-היות והפונקציה חיובית בכל הקטע, אין איבר בסכום \L{$L\left(f,P\right)$}
-בעל סימן שלילי.
-
-מכאן, \L{$L\left(f,P\right)>0$} ולכן \L{%
-\[
-\int_{0}^{1}f(x)\ dx=\underline{\int_{0}^{1}}f(x)\ dx\ge L\left(f,P\right)>0
-\]
-}%
-
-בסתירה לנתון.
-
-באופן דומה, נניח בשלילה כי \L{%
-\[
-\forall x\in\left[0,1\right]:f(x)<0
-\]
-}%
-
-נגדיר את הפונקציה \L{$g(x)=-f(x)$} ונקבל לפי מה שהוכחנו \L{%
-\[
-\int_{0}^{1}g(x)\ dx>0
-\]
-}%
-
-אז לפי הומוגניות\L{%
-\[
-\int_{0}^{1}f(x)\ dx=-\int_{0}^{1}g(x)\ dx<0
-\]
-}%
-
-בסתירה לנתון.
-
-משתי הסתירות נקבל שקיים \L{$x_{1}$} עבורו \L{$f\left(x_{1}\right)\le0$}
-וקיים \L{$x_{2}$} עבורו \L{$f\left(x_{2}\right)\ge0$}.
-
-לכן, לפי משפט ערך הביניים, קיים \L{$c\in\left[0,1\right]$} עבורו
-\L{$f\left(c\right)=0$} כנדרש.
-\end{sol*}
-\begin{xca}
-)שאלה מתרגול פעיל(
-
-בכל סעיף נתונה \L{$f:[0,6]\to\mathbb{R}$}.
-
-וודאו ש-\L{$f$} אינטגרבילית ב-\L{$[0,6]$} וקבלו ביטוי מפורש )ללא
-סימן האינטגרל( לפונקציה \L{$\tilde{F}:[0,6]\to\mathbb{R}$} המוגדרת
-על ידי \L{$\tilde{F}(x)=\int_{0}^{x}f(t)dt$}.
-
-מצאו את תחום הגזירות של \L{$\tilde{F}$} וחשבו את \L{$\tilde{F}'$}.
-\L{%
-\[
-(i)\ \forall t\in[0,6]\quad f(t)=1\qquad\qquad(ii)\ f(t)=\begin{cases}
-0 & 0\le t<4\\
-1 & t=4\\
-0 & 4<t\le6
-\end{cases}
-\]
-}%
-\end{xca}
-
-\begin{sol*}
-\L{$\left(i\right)$} לפי תכונות האינטגרל המסוים )תכונה: יחידה(, הפונקציה
-\L{$1$} אינטגרבילית ב-\L{$\left[0,6\right]$} ומתקיים\L{%
-\[
-\int_{0}^{x_{0}}f(x)\ dx=\int_{0}^{x_{0}}1(x)\ dx=x_{0}-0=x_{0}
-\]
-}%
-
-כלומר \L{$\tilde{F}:\left[0,6\right]\rightarrow\mathbb{R}$} זו הפונקציה
-\L{$\tilde{F}\left(x\right)=x$}.
-
-היא גזירה בכל התחום )עם גזירה חד-צדדית בקצוות( ונגזרתה שווה לאחד.
-
-\L{$\left(ii\right)$} נסתכל על הפונקציה \L{$g(t)=0$} בקטע \L{$\left[0,6\right]$}.
-
-אז לפי תכונת ההומוגניות של האינטגרל המסוים\L{%
-\[
-\int_{0}^{x_{0}}0(x)\ dx=\int_{0}^{x_{0}}0\cdot1(x)\ dx=0\cdot\int_{0}^{x_{0}}1(x)\ dx=0
-\]
-}%
-
-ניזכר בטענה: שינוי ערכי פונקציה אינטגרבילית במספר סופי של נקודות לא
-משנה את האינטגרביליות ולא את האינטגרל.
-
-מכאן, גם הפונקציה \L{$f(t)$} אינטגרבילית ומתקיים\L{%
-\[
-\int_{0}^{x_{0}}f(x)\ dx=0
-\]
-}%
-
-כלומר \L{$\tilde{F}:\left[0,6\right]\rightarrow\mathbb{R}$} זו הפונקציה
-\L{$\tilde{F}\left(x\right)=0$}.
-
-היא גזירה בכל התחום )עם גזירה חד-צדדית בקצוות( ונגזרתה שווה לאפס.
-\end{sol*}
-\begin{xca}
+\newpage{}
+\begin{problem}
 )שאלה מתרגול פעיל(
 
 יהיו \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$} ו-\L{$f,g:[a,b]\to\mathbb{R}$}
@@ -207,7 +84,7 @@ m_{i}\left(x_{i}-x_{i-1}\right)>0
 \overline{\int_{a}^{b}}f(x)dx\le\overline{\int_{a}^{b}}g(x)dx
 \]
 }%
-\end{xca}
+\end{problem}
 
 \begin{sol*}
 )א( תהי \L{$P$} חלוקה של הקטע \L{$\left[a,b\right]$}.
@@ -250,7 +127,7 @@ L\left(f,P\right)\le L\left(g,P\right)\le\underline{\int_{a}^{b}}g(x)dx
 קיבלנו ש-\L{$\underline{\int_{a}^{b}}g(x)dx$} הוא חסם מלעיל של הקבוצה
 \L{$\left\{ L\left(f,P\right)\text{ s.t P is a partition}\right\} $}.
 
-לכן, מהגדרת הסופרמום, הסופרמום של הקבוצה קטן או שווה אליו. 
+לכן, מהגדרת הסופרמום, הסופרמום של הקבוצה קטן או שווה אליו.
 
 בסך הכל, זה יוצא בדיוק\L{%
 \[
@@ -368,8 +245,797 @@ I_{f}\le U\left(f,P'\right)
 \underset{i=1}{\overset{n}{\sum}}M_{f,i}\left(x_{i}-x_{i-1}\right)\le\underset{i=1}{\overset{n}{\sum}}M_{g,i}\left(x_{i}-x_{i-1}\right)
 \]
 }%
+
+\newpage{}
 \end{sol*}
-\begin{xca}
+\begin{problem}
+יהיו \L{$a,b\in\mathbb{R}$} כך ש-\L{$a<b$} ותהי \L{$f:[a,b]\to\mathbb{R}$}
+פונקציה חסומה.
+
+הוכיחו או הפריכו כל אחת מהטענות הבאות.
+
+\noindent\textbf{א. }אם לכל חלוקה \L{$P$} של \L{$[a,b]$} מתקיים
+\L{$L(f,P)=0$} ו-\L{$U(f,P)>0$}, אז \L{$f$} אינה אינטגרבילית ב-\L{$[a,b]$}.
+
+\noindent\textbf{ב. }אם לכל חלוקה \L{$P$} של \L{$[a,b]$} מתקיים
+\L{$L(f,P)=0$} ו-\L{$U(f,P)\ge1$}, אז \L{$f$} אינה אינטגרבילית
+ב-\L{$[a,b]$}. 
+\end{problem}
+
+\begin{sol*}
+א. 
+
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\textbf{טיוטה לסעיף א':}
+
+בשביל שהפונקציה תהיה אינטגרבילית, צריך שהאינטגרל העליון יהיה שווה
+לאינטגרל התחתון.
+
+האינטגרל התחתון הוא הסופרמום של סכומי הדרבו התחתונים, ומהנתון הוא
+הסופרמום של הקבוצה עם אפס, לכן הוא אפס.
+
+האינטגרל העליון הוא האינפימום של סכומי הדרבו העליונים.
+
+למרות שכל אחד מהם גדול ממש מאפס, נחפש מצב שבו ככל שקוטר החלוקה קטן
+כך סכום דרבו עליון מתקרב לאפס, ובאופן זה האינפימום יהיה אפס )האינפימום
+לא חייב להיות איבר בקבוצה(.
+
+משהו בסגנון:\L{%
+\[
+0<U\left(f,P\right)\le\Delta\left(P\right)
+\]
+}%
+\L{%
+\[
+\underset{i=1}{\overset{n}{\sum}}M_{i}\left(x_{i}-x_{i-1}\right)\le\Delta\left(P\right)=\underset{1\le i\le n}{\max}\left(x_{i}-x_{i-1}\right)
+\]
+}%
+
+למעשה, גם זו רק אינטואיציה, כי מספיק תנאי עוד פחות חזק - לכל \L{$\varepsilon>0$}
+קיים קוטר שכל חלוקה עם קוטר קטן או שווה אליו מקיימת\L{%
+\[
+\underset{i=1}{\overset{n}{\sum}}M_{i}\left(x_{i}-x_{i-1}\right)<\varepsilon
+\]
+}%
+
+ננסה את פונקציית הפופקורן של רימן:\L{%
+\[
+\mathfrak{R}\left(x\right)=\begin{cases}
+0 & x\notin\mathbb{Q}\\
+\frac{1}{q} & x\in\mathbb{Q}
+\end{cases}
+\]
+}%
+\end{minipage}}\medskip{}
+
+נפריך את הטענה בעזרת דוגמה נגדית.
+
+נסתכל על פונקציית הפופקורן של רימן:\L{%
+\[
+\mathfrak{R}\left(x\right)=\begin{cases}
+0 & x\notin\mathbb{Q}\\
+\frac{1}{q} & x\in\mathbb{Q}:x=\frac{p}{q}
+\end{cases}
+\]
+}%
+
+)כאשר \L{$\frac{p}{q}$} זו הצגה מצומצמת של \L{$x$}, עם \L{$p\in\mathbb{Z}$}
+ו- \L{$q\in\mathbb{N}$}(
+
+תהא \L{$P$} חלוקה של \L{$\left[a,b\right]$}. אז\L{%
+\[
+L\left(\mathfrak{R},P\right)=\underset{i=1}{\overset{n}{\sum}}m_{i}\left(x_{i}-x_{i-1}\right)
+\]
+}%
+מצפיפות האי-רציונליים קיים איבר אי-רציונלי בכל תת-קטע של החלוקה וערך
+הפונ' עליו הוא אפס.
+
+היא מחזירה את אותו הערך על כל איבר אי-רציונלי, והיא מחזירה את אחד
+חלקי המכנה של כל איבר רציונלי בצורה המצומצמת שלו, לכן המכנה שייך ל-\L{$\mathbb{N}$}
+דהיינו גדול ממש מ-\L{$0$} וגם אחד חלקי המכנה גדול ממש מאפס. קיבלנו
+שהאינפימום בכל תת-קטע הוא אפס:\L{%
+\[
+L\left(\mathfrak{R},P\right)=\underset{i=1}{\overset{n}{\sum}}0\cdot\left(x_{i}-x_{i-1}\right)=0
+\]
+}%
+
+בנוסף,\L{%
+\[
+U\left(\mathfrak{R},P\right)=\underset{i=1}{\overset{n}{\sum}}M_{i}\left(x_{i}-x_{i-1}\right)
+\]
+}%
+
+מצפיפות הרציונליים, קיים איבר רציונלי בכל תת-קטע של החלוקה, וערך הפונ'
+עליו הוא אחד חלקי המכנה שלו בצורה המצומצמת שלו, כלומר מספר הגדול ממש
+מאפס. 
+
+לכן בכל תת-קטע הסופרמום גדול או שווה למספר הגדול ממש מאפס, ובסה\textquotedblright כ
+נקבל\L{%
+\[
+U\left(\mathfrak{R},P\right)>0
+\]
+}%
+
+כלומר, הפונקציה מקיימת את תנאי השאלה.
+
+הוכחנו בכיתה כי זו פונקציה אינטגרבילית ושהאינטגרל שלה בכל קטע סגור
+וחסום הוא אפס.
+
+מכאן, \L{%
+\[
+\int_{a}^{b}\mathfrak{R}\left(x\right)dx=0
+\]
+}%
+
+ולכן הטענה אינה נכונה.
+
+ב. נניח כי לכל חלוקה \L{$P$} של \L{$[a,b]$} מתקיים \L{$L(f,P)=0$}
+ו-\L{$U(f,P)\ge1$}.
+
+נוכיח כי \L{$f$} אינה אינטגרבילית ב-\L{$[a,b]$}.
+
+ראשית, נשים לב שהאינטגרל התחתון של הפונקציה בקטע גם הוא שווה לאפס:\L{%
+\[
+\underline{\int_{a}^{b}}f(x)dx=\sup\left\{ L\left(f,P\right):\text{P is a partition of \ensuremath{\left[a,b\right]}}\right\} =\sup\left\{ 0\right\} =0
+\]
+}%
+
+נניח בשלילה כי הפונקציה אינטגרבילית בקטע.
+
+אז לפי הגדרת דארבו לאינטגרביליות, האינטגרל העליון שווה לאינטגרל התחתון,
+כלומר\L{%
+\[
+\overline{\int_{a}^{b}}f\left(x\right)dx=0
+\]
+}%
+\L{%
+\[
+\therefore\inf\left\{ U\left(f,P\right):\text{P is a partition of \ensuremath{\left[a,b\right]}}\right\} =0
+\]
+}%
+
+מהנתון נקבל ש-\L{$1$} הוא חסם מלרע של הקבוצה הזו.
+
+האינפימום גדול או שווה מכל חסם מלרע ולכן\L{%
+\[
+0=\overline{\int_{a}^{b}}f\left(x\right)dx\ge1
+\]
+}%
+וזו כמובן סתירה.
+
+\newpage{}
+\end{sol*}
+\begin{problem}
+תהי \L{$f:[0,1]\to\mathbb{R}$} הפונקציה המוגדרת על ידי \L{$f(x)=x^{2}$}.
+
+הוכיחו ישירות בעזרת סכומי דרבו ש-\L{$f$} אינטגרבילית ב-\L{$[0,1]$}
+וחשבו את \L{$\int_{0}^{1}f(x)\,dx$}.
+
+מותר להשתמש בנוסחה הבאה, הנכונה לכל \L{$n\in\mathbb{N}$}: \L{%
+\[
+\sum_{k=1}^{n}k^{2}=\frac{n(n+1)(2n+1)}{6}
+\]
+}%
+\end{problem}
+
+\begin{sol*}
+נשים לב שהפונקציה \L{$x^{2}$} היא פונקציה חסומה בקטע \L{$\left[0,1\right]$}.
+
+נסתכל על האינטגרלים העליון והתחתון.\L{%
+\[
+\overline{\int_{0}^{1}}f(x)dx=\inf\left\{ U\left(f,P\right):P\text{ is a partition of \ensuremath{\left[0,1\right]}}\right\} 
+\]
+}%
+\L{%
+\[
+\underline{\int_{0}^{1}}f(x)dx=\sup\left\{ L\left(f,P\right):P\text{ is a partition of \ensuremath{\left[0,1\right]}}\right\} 
+\]
+}%
+תהא \L{$P$} חלוקה של הקטע \L{$\left[0,1\right]$}. 
+
+הפונקציה \L{$x^{2}$} היא פונקציה מונוטונית עולה בקטע, לכן\L{%
+\[
+U\left(f,P\right)=\underset{i=1}{\overset{n}{\sum}}M_{i}\left(x_{i}-x_{i-1}\right)=\underset{i=1}{\overset{n}{\sum}}x_{i}^{2}\left(x_{i}-x_{i-1}\right)
+\]
+}%
+\L{%
+\[
+L\left(f,P\right)=\underset{i=1}{\overset{n}{\sum}}m_{i}\left(x_{i}-x_{i-1}\right)=\underset{i=1}{\overset{n}{\sum}}x_{i-1}^{2}\left(x_{i}-x_{i-1}\right)
+\]
+}%
+
+יהי \L{$n\in\mathbb{N}$}. נגדיר את החלוקה \L{$P_{n}$} באופן הבא:\L{%
+\[
+P_{n}=\left\{ 0,\frac{1}{n},\frac{2}{n},\dots,\frac{n}{n}\right\} 
+\]
+}%
+ נחשב את סכום הדארבו העליון והתחתון של הפונקציה בחלוקה כזו:\L{%
+\begin{align*}
+U\left(f,P_{n}\right) & =\underset{i=1}{\overset{n}{\sum}}\left(\frac{i}{n}\right)^{2}\cdot\frac{1}{n}\\
+ & =\frac{1}{n}\cdot\underset{i=1}{\overset{n}{\sum}}\frac{i^{2}}{n^{2}}=\frac{1}{n^{3}}\cdot\underset{i=1}{\overset{n}{\sum}}i^{2}\\
+ & =\frac{1}{n^{3}}\cdot\frac{n(n+1)(2n+1)}{6}\\
+ & =\frac{2n^{3}+3n^{2}+n}{6n^{3}}=\frac{1}{3}+\frac{1}{2n}+\frac{1}{6n^{2}}
+\end{align*}
+}%
+\L{%
+\begin{align*}
+L\left(f,P_{n}\right) & =\underset{i=1}{\overset{n}{\sum}}\left(\frac{i-1}{n}\right)^{2}\cdot\frac{1}{n}\\
+ & =\frac{1}{n}\cdot\underset{i=1}{\overset{n}{\sum}}\frac{\left(i-1\right)^{2}}{n^{2}}=\frac{1}{n^{3}}\cdot\underset{i=1}{\overset{n}{\sum}}\left(i-1\right)^{2}\\
+ & =\frac{1}{n^{3}}\cdot\underset{i=1}{\overset{n}{\sum}}\left(i^{2}-2i+1\right)\\
+ & =\frac{1}{n^{3}}\cdot\left(\underset{i=1}{\overset{n}{\sum}}i^{2}-2\underset{i=1}{\overset{n}{\sum}}i+\underset{i=1}{\overset{n}{\sum}}1\right)\\
+ & =\frac{1}{n^{3}}\cdot\left(\frac{n(n+1)(2n+1)}{6}-n^{2}\right)\\
+ & =\frac{2n^{3}-3n^{2}+n}{6n^{3}}=\frac{1}{3}-\frac{1}{2n}+\frac{1}{6n^{2}}
+\end{align*}
+}%
+\textcolor{teal}{דרך יותר קצרה לחישוב:\L{%
+\begin{align*}
+L\left(f,P_{n}\right) & =\underset{i=1}{\overset{n}{\sum}}\left(\frac{i-1}{n}\right)^{2}\cdot\frac{1}{n}\\
+ & =\underset{i=0}{\overset{n-1}{\sum}}\left(\frac{i}{n}\right)^{2}\cdot\frac{1}{n}=\underset{i=1}{\overset{n-1}{\sum}}\left(\frac{i}{n}\right)^{2}\cdot\frac{1}{n}\\
+ & =U\left(f,P_{n}\right)-\frac{1}{n}=\frac{1}{3}-\frac{1}{2n}+\frac{1}{6n^{2}}
+\end{align*}
+}%
+}
+
+לפי טענה שלמדנו בכיתה, לכל \L{$n\in\mathbb{N}$} מתקיים\L{%
+\[
+L\left(f,P_{n}\right)\le\underline{\int_{0}^{1}}f(x)dx\le\overline{\int_{0}^{1}}f(x)dx\le U\left(f,P_{n}\right)
+\]
+}%
+
+נשים לב:\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}\left(L\left(f,P_{n}\right)\right)=\underset{n\rightarrow\infty}{\lim}\left(\frac{1}{3}-\frac{1}{2n}+\frac{1}{6n^{2}}\right)=\frac{1}{3}
+\]
+}%
+\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}\left(U\left(f,P_{n}\right)\right)=\underset{n\rightarrow\infty}{\lim}\left(\frac{1}{3}+\frac{1}{2n}+\frac{1}{6n^{2}}\right)=\frac{1}{3}
+\]
+}%
+
+נתייחס לאינטגרל העליון והאינטגרל התחתון בתור סדרות של מספר קבוע.
+
+אז לפי משפט הסנדוויץ' נקבל שהן מתכנסות לשליש, והיות ואלו סדרות של
+מספר קבוע נקבל שהאינטגרל התחתון והאינטגרל העליון שניהם שווים לשליש,
+מכאן לפי הגדרת דארבו לאינטגרביליות הפונקציה אינטגרבילית בקטע והאינטגרל
+שלה בקטע הוא שליש.
+
+\newpage{}
+\end{sol*}
+\begin{problem}
+תהי \L{$f:[0,1]\to\mathbb{R}$} הפונקציה \L{%
+\[
+f(x)=\begin{cases}
+x & x\in\mathbb{Q}\\
+0 & x\notin\mathbb{Q}
+\end{cases}
+\]
+}%
+
+חשבו את האינטגרל העליון ואת האינטגרל התחתון של \L{$f$} ב-\L{$[0,1]$},
+והסיקו ש-\L{$f$} אינה אינטגרבילית ב-\L{$[0,1]$}.
+\end{problem}
+
+\begin{sol*}
+נשים לב שהפונקציה חסומה בקטע \L{$\left[0,1\right]$}: \L{%
+\[
+\forall x\in\left[0,1\right]:0\le f(x)\le1
+\]
+}%
+
+נחשב את האינטגרלים העליון והתחתון.
+
+תהא \L{$P$} חלוקה של הקטע \L{$\left[0,1\right]$}. 
+
+{\beginL 1\endL}. לכל \L{$x\in\left[0,1\right]$} מתקיים \L{$0\le f\left(x\right)$}
+וגם מצפיפות האי-רציונליים ב-\L{$\mathbb{R}$}, בכל תת-קטע של \L{$P$}
+קיים \L{$a\notin\mathbb{Q}$}, כלומר בכל תת-קטע של \L{$P$} קיימת
+נקודה שערך הפונקציה בה הוא \L{$0$}.
+
+{\beginL 2\endL}. מכאן, \L{$0$} הוא המינימום של ערכי הפונקציה בכל
+תת-קטע ומכאן גם האינפימום של ערכי הפונקציה בכל תת-קטע. אז
+
+\L{%
+\[
+L\left(f,P\right)=\underset{i=1}{\overset{n}{\sum}}m_{i}\left(x_{i}-x_{i-1}\right)=\underset{i=1}{\overset{n}{\sum}}0\cdot\left(x_{i}-x_{i-1}\right)=0
+\]
+}%
+ונקבל\L{%
+\begin{align*}
+\underline{\int_{0}^{1}}f(x)dx & =\sup\left\{ L\left(f,P\right):P\text{ is a partition of \ensuremath{\left[0,1\right]}}\right\} \\
+ & =\sup\left\{ 0\right\} =0
+\end{align*}
+}%
+
+{\beginL 3\endL}. יהי \L{$n\in\mathbb{N}$}. נגדיר את החלוקה \L{$P_{n}$}
+באופן הבא:\L{%
+\[
+P_{n}=\left\{ 0,\frac{1}{n},\frac{2}{n},\dots,\frac{n}{n}\right\} 
+\]
+}%
+
+{\beginL 4\endL}. נסתכל על תת-קטע \L{$\left[x_{i-1},x_{i}\right]$}
+של החלוקה.
+
+מהגדרת החלוקה, זה תת-קטע מהצורה \L{$\left[\frac{i-1}{n},\frac{i}{n}\right]$}
+כאשר \L{$1\le i\le n$}, ואורכו \L{$\frac{1}{n}$}.
+
+\L{$\frac{i}{n}\in\mathbb{Q}$} לכן \L{$f\left(\frac{i}{n}\right)=\frac{i}{n}$}.
+
+פונ' הזהות \L{$x$} היא פונקציה מונוטונית עולה, לכן \L{$\forall x\in\mathbb{Q}\cap\left[\frac{i-1}{n},\frac{i}{n}\right]:f\left(x\right)\le f\left(\frac{i}{n}\right)$}.
+
+\L{$i,n\in\mathbb{N}$} לכן \L{$\frac{i}{n}>0$}, לכן \L{$\forall x\in\left(\mathbb{R}\setminus\mathbb{Q}\right)\cap\left[\frac{i-1}{n},\frac{i}{n}\right]:f\left(x\right)\le f\left(\frac{i}{n}\right)$}
+
+קיבלנו שהמקסימום של ערכי הפונקציה בתת-הקטע הזה הוא \L{$\frac{i}{n}$},
+לכן הוא גם הסופרמום של ערכי הפונקציה בתת-הקטע.
+
+{\beginL 5\endL}. אז\L{%
+\begin{align*}
+U\left(f,P_{n}\right) & =\underset{i=1}{\overset{n}{\sum}}M_{i}\left(x_{i}-x_{i-1}\right)=\underset{i=1}{\overset{n}{\sum}}\frac{i}{n^{2}}=\frac{1}{n^{2}}\cdot\underset{i=1}{\overset{n}{\sum}}i\\
+ & =\frac{1}{n^{2}}\cdot\left(\frac{n+n^{2}}{2}\right)=\frac{n+n^{2}}{2n^{2}}=\frac{1}{2n}+\frac{1}{2}
+\end{align*}
+}%
+
+{\beginL 6\endL}. \L{%
+\[
+\underset{n\rightarrow\infty}{\lim}\Delta\left(P_{n}\right)=\underset{n\rightarrow\infty}{\lim}\frac{1}{n}=0
+\]
+}%
+
+ולכן לפי המסקנה שלמדנו הנובעת ממשפט דארבו,\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}U\left(f,P_{n}\right)=\overline{\int_{0}^{1}}f(x)dx
+\]
+}%
+
+כלומר\L{%
+\[
+\overline{\int_{0}^{1}}f(x)dx=\underset{n\rightarrow\infty}{\lim}\left(\frac{1}{2n}+\frac{1}{2}\right)=\frac{1}{2}
+\]
+}%
+
+{\beginL 7\endL}. האינטגרל העליון לא שווה לאינטגרל התחתון, לכן לפי
+הגדרת דארבו לאינטגרביליות, הפונקציה אינה אינטגרבילית בקטע.
+\end{sol*}
+\newpage{}
+\begin{problem}
+יהיו \L{$a,b\in\mathbb{R}$} כך ש-\L{$a<b$} ותהיינה \L{$f,g,h:[a,b]\to\mathbb{R}$}
+פונקציות כך ש-\L{$f$} ו-\L{$h$} אינטגרביליות ב-\L{$[a,b]$}.
+
+נתון ש-\L{$f(x)\le g(x)\le h(x)$} לכל \L{$x\in[a,b]$} ושמתקיים \L{%
+\[
+\int_{a}^{b}f(x)\,dx=\int_{a}^{b}h(x)\,dx
+\]
+}%
+
+הוכיחו ש-\L{$g$} אינטגרבילית ב-\L{$[a,b]$} ושמתקיים \L{%
+\[
+\int_{a}^{b}g(x)\,dx=\int_{a}^{b}h(x)\,dx
+\]
+}%
+\end{problem}
+
+\begin{sol*}
+\L{$f$} ו-\L{$h$} אינטגרביליות בקטע ולכן חסומות בקטע.
+
+מכאן ומהנתון, גם הפונקציה \L{$g$} חסומה בקטע.
+
+לפי תנאי דארבו לאינטגרביליות קיימת סדרה של חלוקות \L{$\left(P_{n}\right)_{n=1}^{\infty}$}
+כך ש-\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}\left(U\left(f,P_{n}\right)-L\left(f,P_{n}\right)\right)=0
+\]
+}%
+
+וגם\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}U\left(f,P_{n}\right)=\underset{n\rightarrow\infty}{\lim}L\left(f,P_{n}\right)=\int_{a}^{b}f(x)\,dx
+\]
+}%
+
+וקיימת סדרה של חלוקות \L{$\left(Q_{n}\right)_{n=1}^{\infty}$} כך
+ש-\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}\left(U\left(h,Q_{n}\right)-L\left(h,Q_{n}\right)\right)=0
+\]
+}%
+
+וגם\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}U\left(h,Q_{n}\right)=\underset{n\rightarrow\infty}{\lim}L\left(h,Q_{n}\right)=\int_{a}^{b}h(x)\,dx
+\]
+}%
+
+עבור כל \L{$n\in\mathbb{N}$} נגדיר את החלוקה \L{$S_{n}$} על ידי
+העידון המשותף של \L{$P_{n}$} ושל \L{$Q_{n}$}.
+
+אז לפי טענה שראינו בכיתה\L{%
+\[
+L\left(f,P_{n}\right)\le L\left(f,S_{n}\right)\le U\left(f,S_{n}\right)\le U\left(f,P_{n}\right)
+\]
+}%
+
+וגם\L{%
+\[
+L\left(h,Q_{n}\right)\le L\left(h,S_{n}\right)\le U\left(h,S_{n}\right)\le U\left(h,Q_{n}\right)
+\]
+}%
+
+לכן לפי משפט הסנדוויץ' \L{%
+\[
+\underset{n\rightarrow\infty}{\lim}U\left(f,S_{n}\right)=\underset{n\rightarrow\infty}{\lim}L\left(f,S_{n}\right)=\int_{a}^{b}f(x)\,dx
+\]
+}%
+וגם
+
+\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}U\left(h,S_{n}\right)=\underset{n\rightarrow\infty}{\lim}L\left(h,S_{n}\right)=\int_{a}^{b}h(x)\,dx
+\]
+}%
+
+ובסה\textquotedblright כ מכאן ומהנתון\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}U\left(f,S_{n}\right)=\underset{n\rightarrow\infty}{\lim}L\left(f,S_{n}\right)=\underset{n\rightarrow\infty}{\lim}U\left(h,S_{n}\right)=\underset{n\rightarrow\infty}{\lim}L\left(h,S_{n}\right)=\int_{a}^{b}f(x)\,dx=\int_{a}^{b}h(x)\,dx
+\]
+}%
+
+מהנתון ש-\L{%
+\[
+\forall x\in\left[a,b\right]:f(x)\le g(x)\le h(x)
+\]
+}%
+ לכל \L{$n\in\mathbb{N}$} מתקיים\L{%
+\[
+U\left(f,S_{n}\right)\le U\left(g,S_{n}\right)\le U\left(h,S_{n}\right)
+\]
+}%
+\L{%
+\[
+L\left(f,S_{n}\right)\le L\left(g,S_{n}\right)\le L\left(h,S_{n}\right)
+\]
+}%
+
+מכאן לפי משפט הסנדוויץ' \L{%
+\[
+\underset{n\rightarrow\infty}{\lim}U\left(g,S_{n}\right)=\int_{a}^{b}h(x)\,dx=\underset{n\rightarrow\infty}{\lim}L\left(g,S_{n}\right)
+\]
+}%
+
+ובפרט מכיוון ששני הגבולות שווים, \L{%
+\[
+\underset{n\rightarrow\infty}{\lim}U\left(g,S_{n}\right)-L\left(g,S_{n}\right)=0
+\]
+}%
+
+לכן לפי תנאי דארבו הפונקציה אינטגרבילית והאינטגרל שלה הוא \L{$\int_{a}^{b}h(x)\,dx$}
+כנדרש.
+\end{sol*}
+\newpage{}
+\begin{problem}
+תהי \L{$f:[0,1]\to\mathbb{R}$} פונקציה חסומה.
+
+לכל \L{$n\in\mathbb{N}$} נסמן \L{%
+\[
+S_{n}=\frac{1}{n}\sum_{k=1}^{n}f\left(\frac{k}{n}\right)
+\]
+}%
+
+\noindent\textbf{א. }הוכיחו שאם \L{$f$} אינטגרבילית ב-\L{$[0,1]$},
+אז \L{$\underset{n\rightarrow\infty}{\lim}S_{n}=\int_{0}^{1}f(x)\,dx$}.
+
+\noindent\textbf{ב.} הוכיחו או הפריכו: אם הסדרה \L{$(S_{n})_{n=1}^{\infty}$}
+מתכנסת, אז \L{$f$} אינטגרבילית ב-\L{$[0,1]$}.
+
+\noindent\textbf{ג.} חשבו בעזרת סכומי רימן את הגבול \L{%
+\[
+\lim_{n\to\infty}\sum_{k=1}^{n}\frac{2k+3n}{n^{2}}
+\]
+}%
+\end{problem}
+
+\begin{sol*}
+א. נניח כי \L{$f$} אינטגרבילית ב-\L{$\left[0,1\right]$}.
+
+יהי \L{$\varepsilon>0$}.
+
+מכך שהפונקציה אינטגרבילית בקטע, קיימת \L{$\delta>0$} כך שלכל חלוקה
+\L{$P$} עם קוטר המקיים \L{$\Delta\left(P\right)<\delta$}, לכל קבוצה
+של נקודות ביניים של החלוקה \L{$P^{*}$}, מתקיים\L{%
+\[
+\left|S\left(f,P,P^{*}\right)-\int_{0}^{1}f(x)\,dx\right|<\varepsilon
+\]
+}%
+
+לפי תכונת ארכימדס קיים \L{$N\in\mathbb{N}$} כך ש-\L{$\frac{1}{N}<\delta$}.
+
+יהי \L{$n>N$}. נסתכל על החלוקה \L{$P_{n}=\left\{ 0,\frac{1}{n},\dots,\frac{n}{n}\right\} $}
+ועל קבוצת נקודות הביניים \L{$P_{n}^{*}=\left\{ \frac{1}{n},\dots,\frac{n}{n}\right\} $}.
+
+נשים לב שאורך כל תת-קטע בחלוקה הוא \L{$\frac{1}{n}$}, וש- \L{$\Delta\left(P_{n}\right)=\frac{1}{n}<\frac{1}{N}<\delta$}.
+
+אז\L{%
+\[
+\left|S\left(f,P_{n},P_{n}^{*}\right)-\int_{0}^{1}f(x)\,dx\right|<\varepsilon
+\]
+}%
+כלומר\L{%
+\[
+\left|\underset{k=1}{\overset{n}{\sum}}f\left(\frac{k}{n}\right)\cdot\frac{1}{n}-\int_{0}^{1}f(x)\,dx\right|<\varepsilon
+\]
+}%
+
+ולפי הגדרת הגבול\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}S_{n}=\underset{n\rightarrow\infty}{\lim}\left(\underset{k=1}{\overset{n}{\sum}}f\left(\frac{k}{n}\right)\cdot\frac{1}{n}\right)=\int_{0}^{1}f(x)\,dx
+\]
+}%
+
+כנדרש.
+
+ב. 
+
+\textcolor{blue}{טיוטה: נניח כי \L{$S_{n}$} מתכנסת. }
+
+\textcolor{blue}{נרצה להוכיח ש-\L{$f$} אינטגרבילית בקטע \L{$\left[0,1\right]$}
+לפי אפיון אינטגרביליות לפי רימן בעזרת סדרות של סכומי רימן.}
+
+\textcolor{blue}{כלומר, נרצה להוכיח שקיימת סדרה של חלוקות \L{$\left(P_{n}\right)_{n=1}^{\infty}$}
+שמקיימת \L{$\underset{n\rightarrow\infty}{\lim}\Delta\left(P_{n}\right)=0$}
+וגם לכל קבוצת נקודות ביניים \L{$P_{n}^{*}$}, \L{%
+\[
+\underset{n\rightarrow\infty}{\lim}S\left(f,P_{n},P_{n}^{*}\right)=\underset{n\rightarrow\infty}{\lim}S_{n}
+\]
+}%
+}
+
+\textcolor{blue}{)אנו מנחשים כי \L{$I=\underset{n\rightarrow\infty}{\lim}S_{n}$}(.}
+
+\textcolor{blue}{לכל \L{$n\in\mathbb{N}$} נגדיר את \L{$P_{n}=\left\{ 0,\frac{1}{n},\dots,\frac{n}{n}\right\} $}.}
+
+\textcolor{blue}{קוטר \L{$P_{n}$} הוא \L{$\frac{1}{n}$} ולכן \L{$\underset{n\rightarrow\infty}{\lim}\Delta\left(P_{n}\right)=\underset{n\rightarrow\infty}{\lim}\frac{1}{n}=0$}.}
+
+\textcolor{blue}{תהא \L{$P_{n}^{*}=\left\{ x_{1},\dots,x_{n}\right\} $}
+קבוצת נקודות ביניים של \L{$P_{n}$}, כאשר לכל \L{$1\le i\le n$} מתקיים
+\L{$\frac{i-1}{n}\le x_{i}\le\frac{i}{n}$}.}
+
+\textcolor{blue}{יהי \L{$\varepsilon>0$}. נרצה למצוא \L{$N\in\mathbb{N}$}
+כך שלכל \L{$n>N$} מתקיים\L{%
+\[
+\left|S\left(f,P_{n},P_{n}^{*}\right)-S_{n}\right|<\varepsilon
+\]
+}%
+\L{%
+\[
+\iff\left|\frac{1}{n}\underset{i=1}{\overset{n}{\sum}}f\left(x_{i}\right)-\frac{1}{n}\underset{i=1}{\overset{n}{\sum}}f\left(\frac{i}{n}\right)\right|<\varepsilon
+\]
+}%
+\L{%
+\[
+\iff\frac{1}{n}\left|\underset{i=1}{\overset{n}{\sum}}f\left(x_{i}\right)-\underset{i=1}{\overset{n}{\sum}}f\left(\frac{i}{n}\right)\right|<\varepsilon
+\]
+}%
+\L{%
+\[
+\iff\frac{1}{n}\left|\underset{i=1}{\overset{n}{\sum}}\left(f\left(x_{i}\right)-f\left(\frac{i}{n}\right)\right)\right|<\varepsilon
+\]
+}%
+}
+
+\textcolor{blue}{אך למעשה זה לא בהכרח מתקיים.}
+
+נפריך את הטענה בעזרת דוגמה נגדית.
+
+נסתכל פונ' דיריכלה בקטע \L{$\left[0,1\right]$}\L{%
+\[
+\mathfrak{R}\left(x\right)=\begin{cases}
+1 & x\in\mathbb{Q}\\
+0 & x\not\in\mathbb{Q}
+\end{cases}
+\]
+}%
+
+זו פונקציה חסומה בקטע )כל ערך שלה בערך מוחלט קטן או שווה לאחד(.
+
+\L{%
+\[
+S_{n}=\frac{1}{n}\sum_{k=1}^{n}\mathfrak{R}\left(\frac{k}{n}\right)\underset{\frac{k}{n}\in\mathbb{Q}}{=}\frac{1}{n}\sum_{k=1}^{n}1=\frac{n}{n}=1
+\]
+}%
+לכן\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}S_{n}=\underset{n\rightarrow\infty}{\lim}1=1
+\]
+}%
+ והסדרה אכן מתכנסת.
+
+עם זאת, למדנו בכיתה שפונקציית דיריכלה אינה אינטגרבילית באף קטע, לכן
+הטענה לא נכונה )הבאנו דוגמה נגדית(.
+
+ג. נסתכל על הפונקציה \L{$f\left(x\right)=2x+3$} בקטע \L{$\left[0,1\right]$}.
+
+הפונ' היא פולינום ולכן רציפה בקטע.
+
+למדנו שכל פונ' רציפה בקטע היא אינטגרבילית בקטע, לכן הפונ' אינטגרבילית
+בקטע ולפי סעיף א' \L{%
+\[
+\underset{n\rightarrow\infty}{\lim}S_{n}=\int_{0}^{1}f(x)\,dx
+\]
+}%
+כלומר\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}\frac{1}{n}\sum_{k=1}^{n}f\left(\frac{k}{n}\right)=\int_{0}^{1}f(x)\,dx
+\]
+}%
+לפי הנוסחה היסודית של החדו\textquotedblright א\L{%
+\[
+\int_{0}^{1}f(x)\,dx=x^{2}+3x|_{0}^{1}=1^{2}+3=4
+\]
+}%
+ מצד שני\L{%
+\[
+\frac{1}{n}\sum_{k=1}^{n}f\left(\frac{k}{n}\right)=\frac{1}{n}\cdot\sum_{k=1}^{n}\left(\frac{2k}{n}+3\right)=\sum_{k=1}^{n}\left(\frac{2k+3n}{n^{2}}\right)
+\]
+}%
+ לכן בסה\textquotedblright כ\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}\sum_{k=1}^{n}\left(\frac{2k+3n}{n^{2}}\right)=4
+\]
+}%
+\end{sol*}
+\newpage{}
+
+\section{פונקציות אינטגרביליות}
+
+\newpage{}
+
+\section{תכונות האינטגרל המסוים}
+
+\newpage{}
+\begin{problem}
+)שאלה מתרגול פעיל(
+
+תהי \L{$f:[0,1]\to\mathbb{R}$} פונקציה רציפה כך ש-\L{$\int_{0}^{1}f(x)dx=0$}.
+
+הוכיחו שקיים \L{$c\in[0,1]$} כך ש-\L{$f(c)=0$}. 
+\end{problem}
+
+\begin{sol*}
+נניח בשלילה כי \L{%
+\[
+\forall x\in\left[0,1\right]:f(x)>0
+\]
+}%
+
+לפי טענה שראינו, היות והפונקציה רציפה, היא אינטגרבילית.
+
+אז בפרט האינטגרל שלה שווה לאינטגרל התחתון שלה, שהוא הסופרמום של קבוצת
+סכומי הדארבו התחתונים שלה.
+
+נבחר חלוקה \L{$P$} ונסתכל על תת-קטע כלשהו \L{$\left[x_{i-1},x_{i}\right]$}.
+
+זהו תת-קטע לא מנוון וכל ערכי הפונקציה בו גדולים ממש מאפס.
+
+בנוסף, זהו קטע סגור וחסום והפונ' רציפה, לכן לפי המשפט השני של ויירשטראס
+האינפימום של ערכי הפונקציה בו שווה למינימום של ערכי הפונקציה בו, מכאן
+האינפימום גם הוא גדול ממש מאפס.
+
+נקבל \L{%
+\[
+m_{i}\left(x_{i}-x_{i-1}\right)>0
+\]
+}%
+
+היות והפונקציה חיובית בכל הקטע, אין איבר בסכום \L{$L\left(f,P\right)$}
+בעל סימן שלילי.
+
+מכאן, \L{$L\left(f,P\right)>0$} ולכן \L{%
+\[
+\int_{0}^{1}f(x)\ dx=\underline{\int_{0}^{1}}f(x)\ dx\ge L\left(f,P\right)>0
+\]
+}%
+
+בסתירה לנתון.
+
+באופן דומה, נניח בשלילה כי \L{%
+\[
+\forall x\in\left[0,1\right]:f(x)<0
+\]
+}%
+
+נגדיר את הפונקציה \L{$g(x)=-f(x)$} ונקבל לפי מה שהוכחנו \L{%
+\[
+\int_{0}^{1}g(x)\ dx>0
+\]
+}%
+
+אז לפי הומוגניות\L{%
+\[
+\int_{0}^{1}f(x)\ dx=-\int_{0}^{1}g(x)\ dx<0
+\]
+}%
+
+בסתירה לנתון.
+
+משתי הסתירות נקבל שקיים \L{$x_{1}$} עבורו \L{$f\left(x_{1}\right)\le0$}
+וקיים \L{$x_{2}$} עבורו \L{$f\left(x_{2}\right)\ge0$}.
+
+לכן, לפי משפט ערך הביניים, קיים \L{$c\in\left[0,1\right]$} עבורו
+\L{$f\left(c\right)=0$} כנדרש.
+
+\newpage{}
+\end{sol*}
+
+\section{הפונקציה הצוברת והמשפט היסודי}
+
+\newpage{}
+\begin{problem}
+)שאלה מתרגול פעיל(
+
+בכל סעיף נתונה \L{$f:[0,6]\to\mathbb{R}$}.
+
+וודאו ש-\L{$f$} אינטגרבילית ב-\L{$[0,6]$} וקבלו ביטוי מפורש )ללא
+סימן האינטגרל( לפונקציה \L{$\tilde{F}:[0,6]\to\mathbb{R}$} המוגדרת
+על ידי \L{$\tilde{F}(x)=\int_{0}^{x}f(t)dt$}.
+
+מצאו את תחום הגזירות של \L{$\tilde{F}$} וחשבו את \L{$\tilde{F}'$}.
+\L{%
+\[
+(i)\ \forall t\in[0,6]\quad f(t)=1\qquad\qquad(ii)\ f(t)=\begin{cases}
+0 & 0\le t<4\\
+1 & t=4\\
+0 & 4<t\le6
+\end{cases}
+\]
+}%
+\end{problem}
+
+\begin{sol*}
+\L{$\left(i\right)$} לפי תכונות האינטגרל המסוים )תכונה: יחידה(, הפונקציה
+\L{$1$} אינטגרבילית ב-\L{$\left[0,6\right]$} ומתקיים\L{%
+\[
+\int_{0}^{x_{0}}f(x)\ dx=\int_{0}^{x_{0}}1(x)\ dx=x_{0}-0=x_{0}
+\]
+}%
+
+כלומר \L{$\tilde{F}:\left[0,6\right]\rightarrow\mathbb{R}$} זו הפונקציה
+\L{$\tilde{F}\left(x\right)=x$}.
+
+היא גזירה בכל התחום )עם גזירה חד-צדדית בקצוות( ונגזרתה שווה לאחד.
+
+\L{$\left(ii\right)$} נסתכל על הפונקציה \L{$g(t)=0$} בקטע \L{$\left[0,6\right]$}.
+
+אז לפי תכונת ההומוגניות של האינטגרל המסוים\L{%
+\[
+\int_{0}^{x_{0}}0(x)\ dx=\int_{0}^{x_{0}}0\cdot1(x)\ dx=0\cdot\int_{0}^{x_{0}}1(x)\ dx=0
+\]
+}%
+
+ניזכר בטענה: שינוי ערכי פונקציה אינטגרבילית במספר סופי של נקודות לא
+משנה את האינטגרביליות ולא את האינטגרל.
+
+מכאן, גם הפונקציה \L{$f(t)$} אינטגרבילית ומתקיים\L{%
+\[
+\int_{0}^{x_{0}}f(x)\ dx=0
+\]
+}%
+
+כלומר \L{$\tilde{F}:\left[0,6\right]\rightarrow\mathbb{R}$} זו הפונקציה
+\L{$\tilde{F}\left(x\right)=0$}.
+
+היא גזירה בכל התחום )עם גזירה חד-צדדית בקצוות( ונגזרתה שווה לאפס. 
+
+\newpage{}
+\end{sol*}
+
+\section{חישוב אינטגרלים מסוימים}
+
+\newpage{}
+
+\section{רציפות במידה שווה}
+
+\newpage{}
+\begin{problem}
 )שאלה מתרגול פעיל(
 
 יהיו \L{$\alpha,\beta\in\mathbb{R}$} ויהי \L{$D\subseteq\mathbb{R}$}
@@ -382,10 +1048,10 @@ I_{f}\le U\left(f,P'\right)
 
 )ב( אם פונקציה \L{$f$} רציפה במידה שווה ב-\L{$D$}, אז הפונקציה \L{$|f|$}
 גם היא רציפה במידה שווה ב-\L{$D$}. 
-\end{xca}
+\end{problem}
 
 \begin{sol*}
-)א( יהי \L{$f$} ו-\L{$g$} פונ' רציפות במידה שווה. 
+)א( יהי \L{$f$} ו-\L{$g$} פונ' רציפות במידה שווה.
 
 יהי \L{$\varepsilon>0$}. נרצה להוכיח כי קיימת \L{$\delta>0$} עבורה\L{%
 \[
@@ -480,102 +1146,9 @@ I_{f}\le U\left(f,P'\right)
 \]
 }%
 
-כנדרש.
+כנדרש. 
+
+\newpage{}
 \end{sol*}
-\begin{xca}
-תהא \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$} פונקציה מונוטונית. 
-
-הוכיחו כי \L{$f$} אינטגרבילית לפי רימן.
-\end{xca}
-
-\begin{proof}
-כרגע לא בעמוד.
-\end{proof}
-\begin{xca}
-תהא \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$} פונקציה רציפה. 
-
-הוכיחו כי \L{$f$} אינטגרבילית לפי רימן.
-\end{xca}
-
-\begin{proof}
-כרגע לא בעמוד.
-\end{proof}
-\begin{xca}
-)שאלה מתרגול פעיל(
-
-)א( חשבו את האינטגרל \L{$\int_{0}^{\pi}\sin^{2}(x)dx$} בשתי דרכים:
-
-)i( ישירות, באמצעות הזהות \L{$\cos(2x)=\cos^{2}(x)-\sin^{2}(x)=1-2\sin^{2}(x)$}.
-
-)ii( באמצעות אינטגרציה בחלקים ושימוש בזהות \L{$\cos^{2}(x)+\sin^{2}(x)=1$}.
-
-)ב( מהו הערך הממוצע של \L{$f(x)=\sin^{2}(x)$} בקטע \L{$[-\pi,\pi]$}? 
-\end{xca}
-
-\begin{sol*}
-כרגע לא בעמוד.
-\end{sol*}
-\begin{xca}
-)שאלה מתרגול פעיל(
-
-יהיו \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$} ותהי \L{$f:[a,b]\to\mathbb{R}$}
-פונקציה רציפה.
-
-נתון כי \L{$\int_{a}^{b}f(x)g(x)dx=0$} עבור כל פונקציה אינטגרבילית
-\L{$g:[a,b]\to\mathbb{R}$}.
-
-הוכיחו כי \L{$f(x)=0$} לכל \L{$x\in[a,b]$}.
-\end{xca}
-
-\begin{proof}
-כרגע לא בעמוד.
-\end{proof}
-\begin{xca}
-)שאלה מתרגול פעיל(
-
-)א( הוכיחו \textbackslash{} הפריכו: אם \L{$f:[1,\infty)\to\mathbb{R}$}
-אינטגרבילית ב-\L{$[a,b]$} עבור \uline{כל} \L{$a,b\in\mathbb{R}$}
-המקיימים \L{$1\leq a<b$}, אזי \L{$f$} חסומה.
-
-)ב( הוכיחו \textbackslash{} הפריכו: אם \L{$f$} ו-\L{$g$} רציפות
-במידה שווה ב-\L{$\mathbb{R}$}, אז גם פונקציית ההרכבה \L{$g\circ f$}
-רציפה במידה שווה ב-\L{$\mathbb{R}$}.
-
-)ג( הוכיחו \textbackslash{} הפריכו: אם \L{$f$} פונקציה חיובית )דהיינו
-\L{$0<f(x)$} לכל \L{$x$} בקטע \L{$[a,b]$}(, אז \L{$\ln(f)$} אינטגרבילית
-בקטע \L{$[a,b]$}. 
-\end{xca}
-
-\begin{sol*}
-כרגע לא בעמוד.
-\end{sol*}
-\begin{xca}
-)שאלה מתרגול פעיל(
-
-חשבו את ערכו של הגבול \L{%
-\[
-\lim_{x\to1}\frac{\int_{1}^{x}e^{t^{2}}dt}{\sin(x-1)}
-\]
-}%
-)אל תנסו למצוא ביטוי מפורש ללא סימן האינטגרל עבור המונה(
-\end{xca}
-
-\begin{sol*}
-כרגע לא בעמוד.
-\end{sol*}
-\begin{xca}
-הוכיחו את המשפט היסודי של החדו\textquotedblright א.
-\end{xca}
-
-\begin{proof}
-כרגע לא בעמוד.
-\end{proof}
-\begin{xca}
-הוכיחו כי פונקציית רימן רציפה בכל נקודה אי-רציונלית.
-\end{xca}
-
-\begin{proof}
-כרגע לא בעמוד.
-\end{proof}
 
 \end{document}
