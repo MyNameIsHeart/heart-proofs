@@ -73,20 +73,19 @@
 \newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
 \title{האינטגרל המסוים א' - יסודות}
 \author{נעם לב}
-
 \maketitle
-\tableofcontents{}
-
-\newpage{}
-\begin{rem*}
-הנחה לכל הסיכום: \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$}.
-\end{rem*}
 \begin{rem*}
 העמוד יכול להוות סיכום נחמד עבור מי שלוקח את הקורס באוניברסיטה העברית
 בפרט, אבל כדאי לשים לב שהנושאים: הצצה לתורת המידה )למעט פונ' דיריכלה,
 שהיא דוגמה נגדית מוכרת במקומות רבים נוספים(, הסקירה ההיסטורית ופונקציית
 וולטרה לא נלמדים בקורס )לפחות נכון לשנה בה אני למדתי אותו(. גם ללא
 נושאים אלו, זה אינו סיכום רשמי ואם ישנן טעויות הן שלי בלבד.
+\end{rem*}
+\tableofcontents{}
+
+\newpage{}
+\begin{rem*}
+הנחה לכל הסיכום: \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$}.
 \end{rem*}
 
 \part{אינטגרל דארבו}
@@ -855,6 +854,25 @@ f(t)=1,\quad z_{1}=2,\quad z_{2}=0
 \]
 }%
 \end{minipage}}
+\begin{claim}
+\textbf{תת-אדיטיביות ועל-אדיטיביות של אינטגרלי דארבו:}
+
+יהיו \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$} ויהיו \L{$f$} ו- \L{$g$}
+שתי פונקציות חסומות המוגדרות בקטע \L{$\left[a,b\right]$}.
+
+אזי, הפונקציה \L{$f+g$} גם היא חסומה בקטע \L{$\left[a,b\right]$}
+ומתקיים\L{%
+\[
+\underline{\int_{a}^{b}}f\left(x\right)dx+\underline{\int_{a}^{b}}g\left(x\right)dx\le\underline{\int_{a}^{b}}\left(f\left(x\right)+g\left(x\right)\right)dx
+\]
+}%
+\L{%
+\[
+\overline{\int_{a}^{b}}f\left(x\right)dx+\overline{\int_{a}^{b}}g\left(x\right)dx\ge\overline{\int_{a}^{b}}\left(f\left(x\right)+g\left(x\right)\right)dx
+\]
+}%
+\end{claim}
+
 \begin{thm}
 לכל פונקציה אינטגרבילית יש נקודת רציפות
 
@@ -1101,7 +1119,7 @@ G(x)=\int_{\varphi\left(x\right)}^{\psi\left(x\right)}f(t)dt
 
 בתמונה: עץ התפוח של ניוטון ששיבטו מול טריניטי קולג'.
 
-\part{האינטגרל המסוים מול האינטגרל הלא מסוים ושלוש פונ' מפורסמות}
+\part{האינטגרל המסוים מול האינטגרל הלא מסוים, פונ' רימן ופונ' וולטרה}
 
 \section{הגדרת האינטגרל הלא מסוים}
 \begin{defn}
@@ -1146,10 +1164,10 @@ G(x)=\int_{\varphi\left(x\right)}^{\psi\left(x\right)}f(t)dt
 \]
 }%
 
-כאשר \L{$\frac{p}{q}$} הוא ההצגה המצומצמת של \L{$x$}.
+כאשר \L{$\frac{p}{q}$} הוא ההצגה המצומצמת של \L{$x$} ו- \L{$q\in\mathbb{N}$}.
 \end{defn*}
 \begin{center}
-\L{\includegraphics[scale=0.5]{popcorn_func}}
+\L{\includegraphics[scale=0.5]{riemann_function}}
 \par\end{center}
 
 בתמונה: פונקציית רימן בקטע \L{$\left(0,1\right)$}.
@@ -1160,7 +1178,7 @@ G(x)=\int_{\varphi\left(x\right)}^{\psi\left(x\right)}f(t)dt
 \begin{claim}
 פונקציית רימן רציפה בכל נקודה אי-רציונלית כי\L{%
 \[
-\forall x\in\mathbb{R}:\underset{x\rightarrow x_{0}}{\lim}\mathfrak{R}\left(x\right)=0
+\forall x_{0}\in\mathbb{R}:\underset{x\rightarrow x_{0}}{\lim}\mathfrak{R}\left(x\right)=0
 \]
 }%
 \end{claim}
@@ -1173,14 +1191,229 @@ G(x)=\int_{\varphi\left(x\right)}^{\psi\left(x\right)}f(t)dt
 }%
 \end{thm}
 
+\begin{proof}
+{\beginL 1\endL}. ראשית, נוכיח ש- \L{$\mathfrak{R}$} אינטגרבילית
+ב-\L{$\left[0,1\right]$} ושמתקיים\L{%
+\[
+\int_{0}^{1}\mathfrak{R}\left(x\right)dx=0
+\]
+}%
+
+{\beginL 2\endL}. מצפיפות האי-רציונליים, קיים איבר \L{$x_{0}\notin\mathbb{Q}$}
+בכל תת-קטע של \L{$\left[0,1\right]$}, ולכן כל תת-קטע של \L{$\left[0,1\right]$}
+מכיל נקודה בה \L{$\mathfrak{R}$} מחזירה {\beginL 0\endL}.
+
+בנוסף, מהגדרת הפונקציה,\L{%
+\[
+\forall x\in\mathbb{R}:\mathfrak{R}\left(x\right)\ge0
+\]
+}%
+
+מכאן נובע שלכל חלוקה \L{$P$} של הקטע \L{$\left[0,1\right]$} מתקיים
+\L{$L\left(\mathfrak{R},P\right)=0$}, לכן\L{%
+\[
+\underline{\int_{0}^{1}}\mathfrak{R}\left(x\right)dx=\sup\left\{ 0\right\} =0
+\]
+}%
+
+{\beginL 3\endL}. יהי \L{$\varepsilon>0$}. 
+
+{\beginL 4\endL}. נגדיר את הפונקציה הבאה:\L{%
+\[
+\mathfrak{R}_{\varepsilon}\left(x\right)=\min\left\{ \mathfrak{R}\left(x\right),\varepsilon\right\} 
+\]
+}%
+
+לכל \L{$x\in\left[0,1\right]$} מתקיים \L{$\mathfrak{R}_{\varepsilon}(x)\le\varepsilon$}
+לכן לפי טענה \L{$6$}\L{%
+\[
+\overline{\int_{0}^{1}}\mathfrak{R}_{\varepsilon}\left(x\right)dx\le\underset{x\in\left[0,1\right]}{\sup}\mathfrak{R}_{\varepsilon}\left(x\right)\cdot\left(1-0\right)=\underset{x\in\left[0,1\right]}{\sup}\mathfrak{R}_{\varepsilon}\left(x\right)\le\varepsilon
+\]
+}%
+
+{\beginL 5\endL}. הפונקציה \L{$\left(\mathfrak{R}-\mathfrak{R}_{\varepsilon}\right)\left(x\right)$}
+שונה מ-\L{$0$} כאשר \L{$\mathfrak{R}\left(x\right)>\varepsilon$}.
+
+כלומר, קבוצת הנקודות ב-\L{$\left[0,1\right]$} בה היא שונה מ-\L{$0$}
+היא הקבוצה:\L{%
+\[
+A_{\varepsilon}=\left\{ x\in\left[0,1\right]:\mathfrak{R}\left(x\right)>\varepsilon\right\} 
+\]
+}%
+{\beginL 6\endL}. נוכיח כי זו קבוצה סופית.
+
+היות ו- \L{$\mathfrak{R}\left(x\right)=0<\varepsilon$} לכל \L{$x\notin\mathbb{Q}$},
+\L{$A_{\varepsilon}\subseteq\mathbb{Q}$}.
+
+יהי \L{$x=\frac{p}{q}\in A_{\varepsilon}$} כך ש- \L{$\frac{p}{q}$}
+זו ההצגה המצומצמת של \L{$x$}.
+
+אז \L{$0\le\frac{p}{q}\le1$} לכן \L{$0\le p\le q$}.
+
+בנוסף,\L{%
+\[
+\mathfrak{R}\left(\frac{p}{q}\right)=\frac{1}{q}>\varepsilon
+\]
+}%
+\L{%
+\[
+\therefore\quad\frac{1}{\varepsilon}>q
+\]
+}%
+
+אז \L{%
+\[
+0\le p\le q<\frac{1}{\varepsilon}
+\]
+}%
+
+עם \L{$p,q\in\mathbb{Z}$}, לכן יש רק מספר סופי של אפשרויות עבור \L{$p$}
+ו-\L{$q$} והקבוצה \L{$A_{\varepsilon}$} היא קבוצה סופית. 
+
+{\beginL 7\endL}. לפי טענה \L{$25$} )אי-רגישות האינטגרל לשינוי במספר
+סופי של נקודות( \L{$\left(\mathfrak{R}-\mathfrak{R}_{\varepsilon}\right)\left(x\right)$}
+אינטגרבילית בקטע \L{$\left[0,1\right]$} ומתקיים,\L{%
+\[
+\overline{\int_{0}^{1}}\left(\mathfrak{R}-\mathfrak{R}_{\varepsilon}\right)\left(x\right)dx=0
+\]
+}%
+לכן\L{%
+\begin{align*}
+\overline{\int_{0}^{1}}\mathfrak{R}\left(x\right)dx & =\overline{\int_{0}^{1}}\left(\mathfrak{R}\left(x\right)-\mathfrak{R}_{\varepsilon}\left(x\right)+\mathfrak{R}_{\varepsilon}\left(x\right)\right)dx
+\end{align*}
+}%
+
+ולפי טענה \L{$26$} \L{%
+\[
+\le\overline{\int_{0}^{1}}\left(\mathfrak{R}\left(x\right)-\mathfrak{R}_{\varepsilon}\left(x\right)\right)dx+\overline{\int_{0}^{1}}\mathfrak{R}_{\varepsilon}\left(x\right)dx\le0+\varepsilon
+\]
+}%
+{\beginL 8\endL}. הראינו ש-\L{%
+\[
+\forall\varepsilon>0:\overline{\int_{0}^{1}}\mathfrak{R}\left(x\right)dx\le\varepsilon
+\]
+}%
+מכאן, ומכך שהאינטגרל העליון גדול או שווה לאינטגרל התחתון, נקבל \L{%
+\[
+\forall\varepsilon>0:\quad0\le\overline{\int_{0}^{1}}\mathfrak{R}\left(x\right)dx\le\varepsilon
+\]
+}%
+\L{%
+\[
+\therefore\overline{\int_{0}^{1}}\mathfrak{R}\left(x\right)dx=0=\underline{\int_{0}^{1}}\mathfrak{R}\left(x\right)dx
+\]
+}%
+לכן לפי הגדרת דארבו לאינטגרביליות, הפונקציה אינטגרבילית בקטע \L{$\left[0,1\right]$}
+והאינטגרל שלה הוא אפס.
+
+{\beginL 9\endL}. נוכיח כי לכל \L{$x\in\mathbb{R}$} מתקיים \L{$\mathfrak{R}\left(x\right)=\mathfrak{R}\left(x+1\right)$}:
+
+אם \L{$x\notin\mathbb{Q}$} אז גם \L{$x+1\notin\mathbb{Q}$} ונקבל\L{%
+\[
+\mathfrak{R}\left(x\right)=\mathfrak{R}\left(x+1\right)=0
+\]
+}%
+אם \L{$x\in\mathbb{Q}$} כך ש- \L{$\frac{p}{q}$} זו ההצגה המצומצמת
+של \L{$x$}, אז \L{$x+1=\frac{p}{q}+\frac{q}{q}=\frac{p+q}{q}$} וזו
+הצגה מצומצמת אחרת קיים מספר שלם גדול מ-\L{$1$} שמחלק גם \L{$p+q$}
+וגם את \L{$q$}, לכן הוא מחלק גם את \L{$p+q-q=p$}, כלומר הוא מחלק
+גם את \L{$q$} וגם את \L{$p$} בסתירה לכך ש- \L{$\frac{p}{q}$} זו
+הצגה מצומצמת.
+
+לכן\L{%
+\[
+\mathfrak{R}\left(x\right)=\mathfrak{R}\left(x+1\right)=\frac{1}{q}
+\]
+}%
+
+{\beginL 10\endL}. ממחזוריות זו, נובע באינדוקציה שלכל \L{$k\in\mathbb{Z},x\in\mathbb{R}$}
+מתקיים\L{%
+\[
+\mathfrak{R}\left(x-k\right)=\mathfrak{R}\left(x\right)
+\]
+}%
+{\beginL 11\endL}. יהי \L{$k\in\mathbb{Z}$}. 
+
+לפי אינווריאנטיות האינטגרל להזזה אופקית, הפונקציה \L{$h(x)=\mathfrak{R}\left(x-k\right)$}
+אינטגרבילית בקטע \L{$\left[k,k+1\right]$} ומתקיים\L{%
+\[
+\int_{k}^{k+1}h\left(x\right)dx=\int_{0}^{1}\mathfrak{R}\left(x\right)dx=0
+\]
+}%
+
+{\beginL 12\endL}. לפי \L{$10$}, \L{$h\left(x\right)=\mathfrak{R}\left(x\right)$}
+ולכן \L{$\mathfrak{R}$} אינטגרבילית ב-\L{$\left[k,k+1\right]$} ומתקיים\L{%
+\[
+\int_{k}^{k+1}\mathfrak{R}\left(x\right)dx=0
+\]
+}%
+
+\L{$13$}. מאדיטיביות ביחס לאיחוד קטעים, נקבל שלכל \L{$N\in\mathbb{N}$}
+מתקיים\L{%
+\[
+\int_{-N}^{N}\mathfrak{R}\left(x\right)dx=0
+\]
+}%
+
+\L{$14$}. יהי \L{$\left[a,b\right]\subseteq\mathbb{R}$}. מתכונת
+ארכימדס קיים \L{$N\in\mathbb{N}$} כך ש- \L{%
+\[
+N>\max\left\{ \left|a\right|,\left|b\right|\right\} 
+\]
+}%
+ולפי תכונת הירושה, אדיטיביות ביחס לאיחוד קטעים וחיוביות\L{%
+\[
+\int_{a}^{b}\mathfrak{R}\left(x\right)dx=0
+\]
+}%
+
+כנדרש.
+\end{proof}
 \begin{claim}
 לפונקציית רימן אין פונקציה קדומה באף קטע.
 \end{claim}
 
+\begin{proof}
+נניח בשלילה שקיימת פונקציה קדומה של \L{$\mathfrak{R}$} במקטע לא טריוויאלי
+\L{$I$}, ונקרא לה \L{$F$}. אז\L{%
+\[
+\forall x\in I:F'\left(x\right)=\mathfrak{R}\left(x\right)
+\]
+}%
+עם גזירה חד-צדדית בקצוות.
+
+יהיו \L{$\alpha,\beta\in I$} כך ש- \L{$\alpha<\beta$}.
+
+לפי תכונת הירושה של האינטגרל, לכל \L{$\alpha<x\le\beta$}, הפונקציה
+\L{$\mathfrak{R}$} אינטגרבילית ב-\L{$\left[\alpha,x\right]$} ו-\L{$F$}
+פונקציה קדומה שלה ב-\L{$\left[\alpha,x\right]$}.
+
+לכן, לפי הנוסחה היסודית\L{%
+\[
+F\left(x\right)-F\left(\alpha\right)=\int_{\alpha}^{x}\mathfrak{R}\left(t\right)dt=0
+\]
+}%
+כלומר \L{$F$} קבועה ב-\L{$\left[\alpha,\beta\right]$} ולכן\L{%
+\[
+\forall x\in\left(\alpha,\beta\right):F'\left(x\right)=0
+\]
+}%
+
+מצד שני, מצפיפות הרציונליים קיימת נקודה \L{$x_{0}\in\left(\alpha,\beta\right)\cap\mathbb{Q}$}
+ומתקיים\L{%
+\[
+F'\left(x_{0}\right)=\mathfrak{R}\left(x_{0}\right)>0
+\]
+}%
+וקיבלנו סתירה.
+\end{proof}
+
 \section{פונקציית וולטרה}
 
-פונקציית וולטרה היא דוגמה לפונקציה חסומה שאינה אינטגרבילית לפי רימן,
-על אף שיש לה פונקציה קדומה.
+הנגזרת של פונקציית וולטרה היא דוגמה לפונקציה חסומה שאינה אינטגרבילית
+לפי רימן, על אף שיש לה פונקציה קדומה.
+
+לא נגדיר אותה כאן )זה בגדר העשרה לקורס זה(.
 
 \part{הצצה לתורת המידה}
 \begin{rem*}
