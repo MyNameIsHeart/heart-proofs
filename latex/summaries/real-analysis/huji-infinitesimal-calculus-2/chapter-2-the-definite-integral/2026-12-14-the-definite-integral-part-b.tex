@@ -9,8 +9,6 @@
 \usepackage{graphicx}
 
 \makeatletter
-\theoremstyle{remark}
-\newtheorem*{rem*}{\protect\remarkname}
 \theoremstyle{plain}
 \newtheorem{thm}{\protect\theoremname}
 \theoremstyle{definition}
@@ -50,15 +48,12 @@
 \usepackage{babel}
 \addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
 \addto\captionsenglish{\renewcommand{\factname}{Fact}}
-\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
 \addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
 \addto\captionshebrew{\renewcommand{\definitionname}{הגדרה}}
 \addto\captionshebrew{\renewcommand{\factname}{עובדה}}
-\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
 \addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
 \providecommand{\definitionname}{הגדרה}
 \providecommand{\factname}{עובדה}
-\providecommand{\remarkname}{הערה}
 \providecommand{\theoremname}{משפט}
 
 \begin{document}
@@ -70,9 +65,6 @@
 \tableofcontents{}
 
 \newpage{}
-\begin{rem*}
-הנחה לכל הסיכום: \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$}.
-\end{rem*}
 
 \part{הערך הממוצע ומשפט הערך הממוצע האינטגרלי}
 
