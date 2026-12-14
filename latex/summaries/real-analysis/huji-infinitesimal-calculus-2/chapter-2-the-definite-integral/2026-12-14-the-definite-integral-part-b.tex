@@ -1,0 +1,242 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\makeatletter
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{plain}
+\newtheorem{thm}{\protect\theoremname}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{\protect\definitionname}
+\newenvironment{lyxcode}
+	{\par\begin{list}{}{
+		\setlength{\rightmargin}{\leftmargin}
+		\setlength{\listparindent}{0pt}% needed for AMS classes
+		\raggedright
+		\setlength{\itemsep}{0pt}
+		\setlength{\parsep}{0pt}
+		\normalfont\ttfamily}%
+	 \item[]}
+	{\end{list}}
+\theoremstyle{plain}
+\newtheorem*{fact*}{\protect\factname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
+\addto\captionsenglish{\renewcommand{\factname}{Fact}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\definitionname}{הגדרה}}
+\addto\captionshebrew{\renewcommand{\factname}{עובדה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\definitionname}{הגדרה}
+\providecommand{\factname}{עובדה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{האינטגרל המסוים ב' - שימושים}
+\author{נעם לב}
+
+\maketitle
+\tableofcontents{}
+
+\newpage{}
+\begin{rem*}
+הנחה לכל הסיכום: \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$}.
+\end{rem*}
+
+\part{הערך הממוצע ומשפט הערך הממוצע האינטגרלי}
+
+\section{הערך הממוצע של פונקציה בקטע}
+\begin{defn}
+יהיו \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$} ותהי \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$}
+פונקציה אינטגרבילית ב- \L{$\left[a,b\right]$}.
+
+המספר הממשי \L{%
+\[
+\mu=\frac{1}{b-a}\int_{a}^{b}f\left(t\right)dt
+\]
+}%
+נקרא \textbf{הערך הממוצע של הפונקציה \L{$f$} בקטע \L{$\left[a,b\right]$}}.
+
+\medskip{}
+\end{defn}
+
+\begin{lyxcode}
+\begin{center}
+\L{\includegraphics[scale=0.4]{mean_value_of_function_on_interval}}
+\par\end{center}
+
+\end{lyxcode}
+אינטואיציה: לוקחים את השטח שמתחת לגרף הפונקציה ומחלקים באורך הקטע
+בשביל לפרוש אותו באופן אחיד.
+
+\section{משפט הערך הממוצע האינטגרלי}
+\begin{thm}
+יהיו \L{$a,b\in\mathbb{R}$} כך ש- \L{$a<b$} ותהי \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$}
+פונקציה רציפה.
+
+אזי קיימת נקודה \L{$c\in\left[a,b\right]$} המקיימת\L{%
+\[
+\mu=\frac{1}{b-a}\int_{a}^{b}f\left(t\right)dt=f\left(c\right)
+\]
+}%
+\end{thm}
+
+\begin{thm}
+תהי \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$} פונקציה רציפה.
+
+אזי קיימת נקודה \L{$c\in\left(a,b\right)$} המקיימת\L{%
+\[
+\mu=\frac{1}{b-a}\int_{a}^{b}f\left(t\right)dt=f\left(c\right)
+\]
+}%
+\end{thm}
+
+\section{הכללה: ממוצע משוקלל}
+\begin{thm}
+תהי \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$} פונקציה רציפה ותהי
+\L{$\varphi:\left[a,b\right]\rightarrow\mathbb{R}$} פונקציה אי-שלילית
+ואינטגרבילית כך שהאינטגרל שלה בקטע הזה חיובי.
+
+אזי קיימת נקודה \L{$c\in\left[a,b\right]$} כך ש-\L{%
+\[
+\int_{a}^{b}f\left(t\right)\varphi\left(t\right)dt=f\left(c\right)\int_{a}^{b}\varphi\left(t\right)dt
+\]
+}%
+
+)משפט {\beginL \L{$2$}\endL} הוא מקרה פרטי של משפט זה עם \L{$\varphi\left(t\right)=1$}(
+\end{thm}
+
+\part{אינטגרציה בחלקים ואינטגרציה בהצבה - גרסת האינטגרל המסוים}
+\begin{thm}
+משפט - אינטגרציה בחלקים, גרסת האינטגרל המסוים
+
+יהיו \L{$f$} ו-\L{$g$} פונקציות גזירות בקטע \L{$\left[a,b\right]$}
+כך ש-\L{$f'$} ו-\L{$g'$} אינטגרביליות בו.
+
+אז \L{$f'\cdot g$} ו- \L{$f\cdot g'$} אינטגרביליות ב- \L{$\left[a,b\right]$}
+ומתקיים\L{%
+\[
+\int_{a}^{b}f\left(x\right)g'\left(x\right)dx=f\left(x\right)g\left(x\right)\Big|_{a}^{b}-\int_{a}^{b}f'\left(x\right)g\left(x\right)dx
+\]
+}%
+\end{thm}
+
+\begin{thm}
+משפט - אינטגרציה בהצבה )שינוי משתנה(, גרסת האינטגרל המסוים
+
+תהי \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$} פונקציה רציפה ב-\L{$\left[a,b\right]$}
+ותהי \L{$F$} פונקציה קדומה של \L{$f$} ב- \L{$\left[a,b\right]$}.
+
+תהי \L{$\varphi:\left[\alpha,\beta\right]\rightarrow\left[a,b\right]$}
+פונקציה גזירה ב-\L{$\left[\alpha,\beta\right]$} כך ש-\L{$\varphi'$}
+אינטגרבילית ב-\L{$\left[\alpha,\beta\right]$}. אז\L{%
+\[
+\int_{\alpha}^{\beta}f\left(\varphi\left(x\right)\right)\cdot\varphi'\left(x\right)dx=\int_{\varphi\left(\alpha\right)}^{\varphi\left(\beta\right)}f\left(t\right)dt=F\left(\varphi\left(\beta\right)\right)-F\left(\varphi\left(\alpha\right)\right)=F\left(\varphi\left(x\right)\right)\Big|_{\alpha}^{\beta}
+\]
+}%
+\end{thm}
+
+\begin{fact*}
+הבדלים מגרסת האינטגרל הלא מסוים:
+\end{fact*}
+\begin{itemize}
+\item שני האגפים הם סקלרים ולא קבוצות של פונקציות )למשל, אין \L{$+C$}(
+\item באינטגרציה בחלקים, המכפלה היא לא על משתנה אלא מחושבת ע\textquotedblright י
+הערך שלה ב-\L{$b$} פחות הערך שלה ב-\L{$a$}
+\item באינטגרציה בהצבה, מחליפים גם את גבולות האינטגרציה, ואין צורך לחזור
+למשתנה המקורי
+\item הנגזרות \L{$f',g',\varphi'$} צריכות להיות אינטגרביליות ולא בהכרח
+רציפות
+\end{itemize}
+
+\part{שארית פולינום טיילור בצורה אינטגרלית}
+\begin{thm}
+יהי \L{$n\in\mathbb{Z}_{\ge0}$} ותהי \L{$f:\left(a,b\right)\rightarrow\mathbb{R}$}
+פונקציה גזירה \L{$n+1$} פעמים בקטע \L{$\left(a,b\right)$}, ותהא
+\L{$x_{0}\in\left(a,b\right)$}.
+
+נניח כי הנגזרת מסדר \L{$n+1$} של \L{$f$} אינטגרבילית על כל תת-קטע
+סגור של \L{$\left(a,b\right)$}. כזכור, \L{%
+\[
+f\left(x\right)=\underset{k=0}{\overset{n}{\sum}}\frac{f^{\left(k\right)}\left(x_{0}\right)}{k!}\left(x-x_{0}\right)^{k}+R_{n}\left(x\right)=P_{n,f,x_{0}}\left(x\right)+R_{n,f,x_{0}}\left(x\right)
+\]
+}%
+אז\L{%
+\[
+R_{n,f,x_{0}}\left(x\right)=\frac{1}{n!}\int_{x_{0}}^{x}f^{\left(n+1\right)}\left(t\right)\left(x-t\right)^{n}dt
+\]
+}%
+\end{thm}
+
+\part{חישוב שטחים}
+\begin{defn}
+הגדרת שטח:
+
+תהי \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$} פונקציה חסומה.
+
+אם \L{$\forall x\in\left[a,b\right]:f\left(x\right)\ge0$} ו-\L{$f$}
+אינטגרבילית ב-\L{$\left[a,b\right]$}, אז המספר האי שלילי \L{$\int_{a}^{b}f\left(x\right)dx$}
+נקרא גם השטח של הקבוצה \L{%
+\[
+\left\{ \left(x,y\right)\in\mathbb{R}^{2}:a\le x\le b\wedge0\le y\le f\left(x\right)\right\} 
+\]
+}%
+\end{defn}
+
+\part{חישוב גבולות של סדרות באמצעות סכומי רימן}
+
+השיטה לפתרון שאלות בהן מגדירים סדרה בעזרת סכום שאפשר להביא לצורה בשלב
+\L{$1$}.\\
+
+{\beginL 1\endL}. כותבים את האיבר הכללי בצורה\L{%
+\[
+u_{n}=\underset{i=1}{\overset{n}{\sum}}f\left(\frac{i}{n}\right)\cdot\frac{1}{n}
+\]
+}%
+עבור פונקציה מתאימה \L{$f:\left[0,1\right]\rightarrow\mathbb{R}$}.\\
+
+{\beginL 2\endL}. זה סכום רימן של \L{$f$} לחלוקה של \L{$\left[0,1\right]$}
+ל-\L{$n$} קטעים שווים, עם נקודות הביניים \L{$c_{i}=\frac{i}{n}$}.
+
+פרמטר החלוקה הוא \L{$\frac{1}{n}$}, והוא שואף לאפס.
+
+\L{$3$}. אם \L{$f$} אינטגרבילית ב-\L{$\left[0,1\right]$}, למשל
+אם היא רציפה, אז לפי אפיון אינטגרביליות לפי רימן בעזרת סדרות של סכומי
+רימן, הסדרה מתכנסת ומתקיים\L{%
+\[
+\underset{n\rightarrow\infty}{\lim}u_{n}=\int_{0}^{1}f\left(x\right)dx
+\]
+}%
+
+\end{document}
