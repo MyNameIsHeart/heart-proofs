@@ -1023,10 +1023,175 @@ m_{i}\left(x_{i}-x_{i-1}\right)>0
 כלומר \L{$\tilde{F}:\left[0,6\right]\rightarrow\mathbb{R}$} זו הפונקציה
 \L{$\tilde{F}\left(x\right)=0$}.
 
-היא גזירה בכל התחום )עם גזירה חד-צדדית בקצוות( ונגזרתה שווה לאפס. 
-
-\newpage{}
+היא גזירה בכל התחום )עם גזירה חד-צדדית בקצוות( ונגזרתה שווה לאפס.
 \end{sol*}
+\newpage{}
+\begin{problem}
+)שאלה ממבחן עבר(
+
+\noindent\textbf{א.} הגדירו: הפונקציה \L{$f$} אינטגרבילית רימן בקטע
+\L{$[a,b]$}.
+
+עליכם להגדיר את כל המושגים הרלוונטים.
+
+\noindent\textbf{ב.} תהי \L{$f:[a,b]\to\mathbb{R}$} פונקציה אינטגרבילית
+בקטע \L{$[a,b]$}.
+
+תהי \L{$F$} פונקציה קדומה של \L{$f$}.
+
+הוכיחו ש- \L{%
+\[
+\int_{a}^{b}f\left(x\right)dx=F\left(b\right)-F\left(a\right)
+\]
+}%
+
+\noindent\textbf{ג.} תהא \L{$g:[a,b]\to\mathbb{R}$} פונקציה אינטגרבילית
+בעלת פונקציה קדומה.
+
+נגדיר לכל \L{$x\in[a,b]$} \L{%
+\[
+G\left(x\right):=\int_{a}^{x}g\left(t\right)dt
+\]
+}%
+
+הוכיחו ש-\L{$G$} היא פונקציה קדומה של \L{$g$}.
+\end{problem}
+
+\begin{sol*}
+א. תהא \L{$f:\left[a,b\right]\rightarrow\mathbb{R}$}.
+
+חלוקה \L{$P$} של הקטע \L{$\left[a,b\right]$} היא קבוצה סופית של
+נקודות \L{$P=\left\{ x_{0},x_{1},\dots,x_{n}\right\} \subseteq\left[a,b\right]$}
+כך ש- \L{$x_{0}=a,x_{n}=b$}, ונהוג לכתוב אותה כך ש- \L{$x_{0}<x_{1}<\dots<x_{n}$}.
+
+עבור חלוקה \L{$P=\left\{ x_{0},x_{1},\dots,x_{n}\right\} $} של הקטע
+\L{$\left[a,b\right]$}, נסמן ב-\L{$P^{*}$} קבוצת נקודות ביניים של
+\L{$P$}, דהיינו את הקבוצה \L{$P^{*}=\left\{ x_{1}',\dots,x_{n}'\right\} $}
+כך שלכל \L{$1\le i\le n$} מתקיים \L{$x_{i-1}\le x_{i}'\le x_{i}$}.
+
+סכום רימן של הפונקציה \L{$f$} עם החלוקה \L{$P=\left\{ x_{0},x_{1},\dots,x_{n}\right\} $}
+וקבוצת נקודות הביניים \L{$P^{*}=\left\{ x_{1}',\dots,x_{n}'\right\} $}
+של החלוקה \L{$P$} הוא\L{%
+\[
+S\left(f,P,P^{*}\right)=\underset{i=1}{\overset{n}{\sum}}f\left(x_{i}'\right)\cdot\left(x_{i}-x_{i-1}\right)
+\]
+}%
+עבור חלוקה \L{$P=\left\{ x_{0},x_{1},\dots,x_{n}\right\} $}, קוטר
+החלוקה של \L{$P$} הוא \L{$\Delta\left(P\right)=\underset{1\le i\le n}{\max}\left(x_{i}-x_{i-1}\right)$}.
+
+אם קיים \L{$I\in\mathbb{R}$} כך שלכל \L{$\varepsilon>0$} קיימת \L{$\delta>0$},
+כך שלכל חלוקה \L{$P$} עם \L{$\Delta\left(P\right)<\delta$}, לכל
+קבוצת נקודות ביניים \L{$P^{*}$} של חלוקה זו מתקיים\L{%
+\[
+\left|S\left(f,P,P^{*}\right)-I\right|<\varepsilon
+\]
+}%
+אז נאמר שהפונקציה \L{$f$} אינטגרבילית לפי רימן בקטע \L{$\left[a,b\right]$}
+ומסמנים\L{%
+\[
+\int_{a}^{b}f\left(x\right)dx=I
+\]
+}%
+
+ב. )זו ההוכחה של הגרסה הכללית של הנוסחה היסודית(
+
+הפונקציה \L{$f$} אינטגרבילית בקטע \L{$\left[a,b\right]$} עם פונקציה
+קדומה \L{$F$}, לכן הפונקציה \L{$F$} גזירה בקטע, והפונקציה \L{$f$}
+חסומה בקטע )אינטגרביליות בקטע גוררת חסימות בקטע(.
+
+בנוסף, גזירות גוררת רציפות, לכן הפונקציה \L{$F$} גם רציפה בקטע.
+
+תהא \L{$P=\left\{ x_{0},x_{1},\dots,x_{n}\right\} $} חלוקה כלשהי
+של הקטע \L{$\left[a,b\right]$}.
+
+נסתכל על תת-קטע כלשהו של החלוקה, \L{$\left[x_{i-1},x_{i}\right]$}
+עם \L{$1\le i\le n$}.
+
+בפרט, הפונקציה \L{$F$} גזירה ורציפה בו.
+
+אז לפי משפט לגראנז' קיימת נקודה \L{$c_{i}\in\left[x_{i-1},x_{i}\right]$}
+המקיימת\L{%
+\[
+f\left(c_{i}\right)=F'\left(c_{i}\right)=\frac{F\left(x_{i}\right)-F\left(x_{i-1}\right)}{x_{i}-x_{i-1}}
+\]
+}%
+נבנה את קבוצת נקודות הביניים \L{$P^{*}=\left\{ c_{1},\dots,c_{n}\right\} $}
+של \L{$P$} באופן הזה.
+
+נקבל\L{%
+\begin{align*}
+ & S\left(f,P,P^{*}\right)\\
+ & =\overset{n}{\underset{i=1}{\sum}}f\left(c_{i}\right)\cdot\left(x_{i}-x_{i-1}\right)\\
+ & =\overset{n}{\underset{i=1}{\sum}}\frac{F\left(x_{i}\right)-F\left(x_{i-1}\right)}{x_{i}-x_{i-1}}\cdot\left(x_{i}-x_{i-1}\right)\\
+ & =\overset{n}{\underset{i=1}{\sum}}\left(F\left(x_{i}\right)-F\left(x_{i-1}\right)\right)\\
+ & =F\left(x_{1}\right)-F\left(x_{0}\right)+F\left(x_{2}\right)-F\left(x_{1}\right)+\dots+F\left(x_{n}\right)-F\left(x_{n-1}\right)\\
+ & =F\left(x_{n}\right)-F\left(x_{0}\right)=F\left(b\right)-F\left(a\right)
+\end{align*}
+}%
+
+לפי טענה שלמדנו, לכל חלוקה \L{$P$} וקבוצת נקודות ביניים \L{$P^{*}$}
+של \L{$P$} מתקיים\L{%
+\[
+L\left(f,P\right)\le S\left(f,P,P^{*}\right)\le U\left(f,P\right)
+\]
+}%
+
+תהי \L{$\left(P_{j}\right)_{j=1}^{\infty}$} סדרה של חלוקות כך ש-
+\L{$\underset{j\rightarrow\infty}{\lim}\Delta\left(P_{j}\right)=0$}
+)למשל, \L{$P_{j}=\left\{ a,\dots,a+\frac{b-a}{j}\cdot i,\dots,a+\frac{b-a}{j}\cdot j\right\} $}
+עם \L{$\Delta\left(P_{j}\right)=\frac{b-a}{j}$}(.
+
+בפרט, לכל \L{$j\in\mathbb{N}$}, עבור \L{$P_{j}$} וקבוצת נקודות ביניים
+\L{$P_{j}^{*}$} שבונים כמו קודם מתקיים\L{%
+\[
+L\left(f,P_{j}\right)\le\underset{=F\left(b\right)-F\left(a\right)}{\underbrace{S\left(f,P_{j},P_{j}^{*}\right)}}\le U\left(f,P_{j}\right)
+\]
+}%
+
+אבל הפונקציה \L{$f$} אינטגרבילית לכן לפי שקילות אינטגרל דארבו לאינטגרל
+רימן, לפי הגדרת אינטגרביליות לפי דארבו ולפי המשפט לפיו סכומי דארבו
+תחתונים שואפים לאינטגרל התחתון וסכומי דארבו עליונים שואפים לאינטגרל
+העליון נקבל \L{%
+\[
+\underset{j\rightarrow\infty}{\lim}L\left(f,P_{j}\right)=\underline{\int_{a}^{b}}f\left(x\right)dx=\int_{a}^{b}f\left(x\right)dx=\overline{\int_{a}^{b}}f\left(x\right)dx=\underset{j\rightarrow\infty}{\lim}U\left(f,P_{j}\right)
+\]
+}%
+
+ולפי משפט הסנדוויץ' \L{%
+\[
+\int_{a}^{b}f\left(x\right)dx=F\left(b\right)-F\left(a\right)
+\]
+}%
+
+ג. יהי \L{$x_{0}\in(a,b]$}.
+
+נתון ש-\L{$g$} פונקציה אינטגרבילית עם פונקציה קדומה כלשהי )נקרא לה
+\L{$F$}( בקטע \L{$\left[a,b\right]$} ולכן לפי תכונת הירושה של האינטגרל
+המסוים היא גם אינטגרבילית בקטע \L{$\left[a,x_{0}\right]\subseteq\left[a,b\right]$}
+ו-\L{$F$} היא גם בפרט פונקציה קדומה שלה שם.
+
+אז לפי הגרסה הכללית של הנוסחה היסודית )להשתמש בה כאן זה לא מעגלי,
+כי הוכחנו אותה בעזרת משפט לגראנז' וטענה כללית על אינטגרל רימן( מתקיים\L{%
+\[
+\int_{a}^{x_{0}}g\left(x\right)dx=F\left(x_{0}\right)-F\left(a\right)
+\]
+}%
+ואם \L{$x_{0}=a$} אז\L{%
+\[
+\int_{a}^{a}g\left(x\right)dx=0=F\left(x_{0}\right)-F\left(a\right)
+\]
+}%
+כלומר לכל \L{$x_{0}\in\left[a,b\right]$} מתקיים\L{%
+\[
+G\left(x_{0}\right)=F\left(x_{0}\right)-F\left(a\right)
+\]
+}%
+
+\L{$-F\left(a\right)$} הוא קבוע, אז קיבלנו שהפונקציה \L{$G\left(x\right)$}
+שונה מהפונקציה \L{$F\left(x\right)$} בקבוע, ולכן היא גם פונקציה קדומה
+של \L{$g$} כנדרש.
+\end{sol*}
+\newpage{}
 
 \section{חישוב אינטגרלים מסוימים}
 
@@ -1149,6 +1314,127 @@ m_{i}\left(x_{i}-x_{i-1}\right)>0
 כנדרש. 
 
 \newpage{}
+\end{sol*}
+\begin{problem}
+)שאלות ממבחני עבר(
+
+\noindent\textbf{א.} תהי \L{$f:[0,\infty)\to\mathbb{R}$} פונקציה
+רציפה.
+
+נניח שהגבול \L{$\underset{x\to\infty}{\lim}f(x)$} קיים )במובן הצר(.
+
+הוכיחו ש-\L{$f$} רציפה במידה שווה.
+
+\noindent\textbf{ב.} תנו דוגמה לפונקציה רציפה \L{$f:[0,\infty)\to\mathbb{R}$}
+אשר רציפה במידה שווה ב-\L{$[0,\infty)$} אך \L{$\underset{x\to\infty}{\lim}f(x)$}
+לא קיים במובן הרחב.
+\end{problem}
+
+\begin{sol*}
+א. 
+
+{\beginL 1\endL}. נסמן \L{$\underset{x\to\infty}{\lim}f(x)=L\in\mathbb{R}$}.
+
+{\beginL 2\endL}. יהי \L{$\varepsilon>0$}.
+
+{\beginL 3\endL}. היות וגם \L{$\frac{\varepsilon}{2}>0$}, מכך ש-
+\L{$\underset{x\to\infty}{\lim}f(x)=L$}, קיים \L{$M>0$} כך ש-\L{%
+\[
+x>M\Rightarrow\left|f\left(x\right)-L\right|<\frac{\varepsilon}{2}
+\]
+}%
+
+{\beginL 4\endL}. הקטע \L{$\left[0,M\right]$} הוא קטע סגור וחסום,
+ונתון שהפונקציה רציפה, לכן לפי משפט קנטור היא רציפה בו במידה שווה,
+כלומר קיימת \L{$\delta_{1}>0$} כך ש-\L{%
+\[
+\forall x_{1},x_{2}\in\left[0,M\right]:\left|x_{2}-x_{1}\right|<\delta_{1}\Rightarrow\left|f\left(x_{2}\right)-f\left(x_{1}\right)\right|<\varepsilon
+\]
+}%
+
+{\beginL 5\endL}. הפונקציה רציפה ולכן בפרט רציפה בנקודה \L{$M\in[0,\infty)$}.
+
+היות וגם \L{$\frac{\varepsilon}{2}>0$}, קיימת \L{$\delta_{2}>0$}
+כך ש-\L{%
+\[
+\forall x\in[0,\infty):\left|x-M\right|<\delta_{2}\Rightarrow\left|f\left(x\right)-f\left(M\right)\right|<\frac{\varepsilon}{2}
+\]
+}%
+
+{\beginL 6\endL}. נבחר \L{$\delta=\min\left\{ \delta_{1},\delta_{2}\right\} >0$}.
+
+{\beginL 7\endL}. יהיו \L{$x_{1},x_{2}\in[0,\infty)$} כך ש- \L{$\left|x_{1}-x_{2}\right|<\delta$}.
+
+קיימות שלוש אפשרויות.
+
+הראשונה, היא ששתי נקודות אלו קטנות או שוות ל-\L{$M$}.
+
+במקרה זה, היות והמרחק ביניהן קטן ממש מ-\L{$\delta$}, ו-\L{$\delta\le\delta_{1}$},
+מנקודה \L{$4$} מתקיים \L{$\left|f\left(x_{2}\right)-f\left(x_{1}\right)\right|<\varepsilon$}
+כנדרש.
+
+השנייה, היא ששתי נקודות אלו גדולות ממש מ-\L{$M$}.
+
+במקרה זה, לפי נקודה \L{$3$},\L{%
+\begin{align*}
+\left|f\left(x_{2}\right)-f\left(x_{1}\right)\right| & =\left|f\left(x_{2}\right)-L+L-f\left(x_{1}\right)\right|\\
+ & \underset{\triangle\text{ inequality}}{\le}\left|f\left(x_{2}\right)-L\right|+\left|L-f\left(x_{1}\right)\right|\\
+ & =\left|f\left(x_{2}\right)-L\right|+\left|f\left(x_{1}\right)-L\right|\\
+ & <\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon
+\end{align*}
+}%
+
+השלישית, היא שנקודה אחת קטנה או שווה מ-\L{$M$} והנקודה השנייה גדולה
+ממש מ-\L{$M$}.
+
+נניח בה\textquotedblright כ כי \L{$x_{1}\le M,x_{2}>M$}.
+
+אז \L{$x_{1}\le M<x_{2}$}.
+
+לכן \L{$\left|x_{2}-M\right|=x_{2}-M,\left|x_{1}-M\right|=M-x_{1}$}.
+
+בנוסף, המרחק בין \L{$x_{1}$} ל- \L{$x_{2}$} קטן ממש מ-\L{$\delta$}
+ו- \L{$\delta\le\delta_{2}$}, אז\L{%
+\[
+\left|x_{2}-M\right|+\left|x_{1}-M\right|=x_{2}-M+M-x_{1}=x_{2}-x_{1}<\delta_{2}
+\]
+}%
+לכן\L{%
+\[
+\left|x_{2}-M\right|<\delta_{2}-\left|x_{1}-M\right|\le\delta_{2}
+\]
+}%
+\L{%
+\[
+\left|x_{1}-M\right|<\delta_{2}-\left|x_{2}-M\right|\le\delta_{2}
+\]
+}%
+
+ולפי נקודה \L{$5$},\L{%
+\begin{align*}
+\left|f\left(x_{2}\right)-f\left(x_{1}\right)\right| & =\left|f\left(x_{2}\right)-f\left(M\right)+f\left(M\right)-f\left(x_{1}\right)\right|\\
+ & \underset{\triangle\text{ inequality}}{\le}\left|f\left(x_{2}\right)-f\left(M\right)\right|+\left|f\left(M\right)-f\left(x_{1}\right)\right|\\
+ & =\left|f\left(x_{2}\right)-f\left(M\right)\right|+\left|f\left(x_{1}\right)-f\left(M\right)\right|\\
+ & <\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon
+\end{align*}
+}%
+
+כלומר בכל מקרה לכל \L{$x_{1},x_{2}\in[0,\infty)$} כך ש-\L{$\left|x_{1}-x_{2}\right|<\delta$}
+מתקיים \L{$\left|f\left(x_{2}\right)-f\left(x_{1}\right)\right|<\varepsilon$}
+לכן הפונקציה \L{$f$} רציפה במ\textquotedblright ש כנדרש.
+
+ב. הפונקציה \L{$\sin:[0,\infty)\rightarrow\mathbb{R}$}.
+
+למדנו בהרצאה שהפונקציה סינוס היא פונקציה רציפה במ\textquotedblright ש
+ב-\L{$\mathbb{R}$}, לכן היא בפרט רציפה במ\textquotedblright ש ב-
+\L{$[0,\infty)$}.
+
+בנוסף, הגבול \L{$\underset{x\rightarrow\infty}{\lim}\sin\left(x\right)$}
+לא קיים במובן הרחב: \L{$\sin$} חסומה ולכן לא שואפת לאינסוף או למינוס
+אינסוף, ולכל \L{$n\in\mathbb{N}$} מתקיים \L{$\sin(2\pi n)=0$} ו-
+\L{$\sin\left(\frac{\pi}{2}+2\pi n\right)=1$}.
+
+זאת שלילה של אפיון היינה להתכנסות במובן הצר באינסוף.
 \end{sol*}
 
 \end{document}
