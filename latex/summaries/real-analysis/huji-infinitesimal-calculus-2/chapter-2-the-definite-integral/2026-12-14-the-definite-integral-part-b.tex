@@ -13,16 +13,6 @@
 \newtheorem{thm}{\protect\theoremname}
 \theoremstyle{definition}
 \newtheorem{defn}[thm]{\protect\definitionname}
-\newenvironment{lyxcode}
-	{\par\begin{list}{}{
-		\setlength{\rightmargin}{\leftmargin}
-		\setlength{\listparindent}{0pt}% needed for AMS classes
-		\raggedright
-		\setlength{\itemsep}{0pt}
-		\setlength{\parsep}{0pt}
-		\normalfont\ttfamily}%
-	 \item[]}
-	{\end{list}}
 \theoremstyle{plain}
 \newtheorem*{fact*}{\protect\factname}
 
@@ -79,16 +69,16 @@
 \]
 }%
 נקרא \textbf{הערך הממוצע של הפונקציה \L{$f$} בקטע \L{$\left[a,b\right]$}}.
-
-\medskip{}
 \end{defn}
 
-\begin{lyxcode}
+\medskip{}
+
 \begin{center}
 \L{\includegraphics[scale=0.4]{mean_value_of_function_on_interval}}
 \par\end{center}
 
-\end{lyxcode}
+\medskip{}
+
 אינטואיציה: לוקחים את השטח שמתחת לגרף הפונקציה ומחלקים באורך הקטע
 בשביל לפרוש אותו באופן אחיד.
 
