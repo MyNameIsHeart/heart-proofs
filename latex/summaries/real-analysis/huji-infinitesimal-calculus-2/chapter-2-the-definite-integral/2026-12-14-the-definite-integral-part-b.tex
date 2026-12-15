@@ -9,6 +9,8 @@
 \usepackage{graphicx}
 
 \makeatletter
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
 \theoremstyle{plain}
 \newtheorem{thm}{\protect\theoremname}
 \theoremstyle{definition}
@@ -38,20 +40,27 @@
 \usepackage{babel}
 \addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
 \addto\captionsenglish{\renewcommand{\factname}{Fact}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
 \addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
 \addto\captionshebrew{\renewcommand{\definitionname}{הגדרה}}
 \addto\captionshebrew{\renewcommand{\factname}{עובדה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
 \addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
 \providecommand{\definitionname}{הגדרה}
 \providecommand{\factname}{עובדה}
+\providecommand{\remarkname}{הערה}
 \providecommand{\theoremname}{משפט}
 
 \begin{document}
 \newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
 \title{האינטגרל המסוים ב' - שימושים}
 \author{נעם לב}
-
 \maketitle
+\begin{rem*}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\end{rem*}
 \tableofcontents{}
 
 \newpage{}
