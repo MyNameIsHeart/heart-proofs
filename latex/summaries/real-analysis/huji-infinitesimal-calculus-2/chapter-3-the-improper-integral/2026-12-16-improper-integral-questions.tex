@@ -1,0 +1,538 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\makeatletter
+\theoremstyle{plain}
+\newtheorem{thm}{\protect\theoremname}
+\theoremstyle{definition}
+\newtheorem{problem}[thm]{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{draft}{טיוטה}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\problemname}{בעיה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{לקט שאלות - האינטגרל המוכלל}
+\author{נעם לב}
+\maketitle
+\begin{abstract}
+חלק מהשאלות )ציינתי אילו( נכתבו על ידי צוות הקורס באוניברסיטה העברית.
+הפתרון הוא שלי ולא רשמי. הלקט הוא לקט מתעדכן.
+\end{abstract}
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+\begin{problem}
+)שאלה מבוחן עבר(
+
+קבעו אם האינטגרל הלא אמיתי \L{%
+\[
+\int_{0}^{1}\frac{1-\cos(x)}{\sqrt{x^{5}}}\,dx
+\]
+}%
+מתכנס או מתבדר.
+
+הוכיחו את תשובתכם. 
+\end{problem}
+
+\begin{draft}
+האינטגרנד בעייתי כאשר \L{$x$} מתקרב לאפס מימין.
+
+אין פונקציה קדומה נוחה ומבקשים רק לקבוע אם האינטגרל מתכנס או מתבדר,
+לכן כנראה שפותרים בעזרת אחד ממבחני ההשוואה.
+\end{draft}
+\begin{sol*}
+האינטגרנד בעייתי כאשר \L{$x$} מתקרב לאפס מימין, כיוון שהביטוי לא
+מוגדר כאשר \L{$x=0$}.
+
+ראשית, נוודא שהפונקציה אינטגרבילית לכל \L{$\left[0+\delta,1\right]$}
+כך ש- \L{$0<\delta<1$}. 
+
+לכל \L{$0<\delta<1$}, הפונקציות \L{$x^{5},\sqrt{x}$} ו-\L{$\cos\left(x\right)$}
+רציפות בקטע \L{$\left[0+\delta,1\right]$}, לכן לפי אריתמטיקה וכלל
+הרכבה של פונקציות רציפות )הביטוי \L{$\sqrt{x^{5}}$} מתאפס רק כאשר
+\L{$x=0$}( גם הפונקציה \L{$\frac{1-\cos(x)}{\sqrt{x^{5}}}$} רציפה
+בקטע ולכן אינטגרבילית, לפי הטענה שרציפות בקטע גוררת אינטגרביליות בקטע.
+
+כעת נשים לב שהפונקציה \L{$\cos\left(x\right)$} היא פונקציה מונוטונית
+יורדת ממש בקטע \L{$\left[0,\frac{\pi}{2}\right]$} כך ש- \L{$\cos\left(0\right)=1$}
+ו- \L{$\cos\left(\frac{\pi}{2}\right)=0$}.
+
+מכאן, בקטע \L{$(0,1]\subseteq\left[0,\frac{\pi}{2}\right]$} מתקיים
+\L{$0\le\cos\left(x\right)<1$} ולכן הביטוי \L{$1-\cos(x)$} חיובי
+ממש.
+
+בנוסף, הביטוי \L{$\sqrt{x^{5}}$} אי-שלילי תמיד ומתאפס רק כאשר \L{$x=0$},
+לכן בקטע \L{$(0,1]$} הוא חיובי.
+
+מכאן, הפונקציה כולה חיובית בקטע \L{$(0,1]$}.
+
+נסתכל על הפונקציה \L{$\frac{1}{\sqrt{x}}$}.
+
+לכל \L{$0<\delta<1$}, היא רציפה כהרכבה של פונ' רציפות )הביטוי \L{$\sqrt{x}$}
+מתאפס רק כאשר \L{$x=0$}( בקטע \L{$\left[0+\delta,1\right]$} ולכן
+אינטגרבילית בו.
+
+בנוסף, המונה חיובי והמכנה אי-שלילי ומתאפס רק כאשר \L{$x=0$}, לכן
+הפונקציה חיובית בקטע \L{$(0,1]$}.
+
+נחשב את הביטוי\L{%
+\[
+\underset{x\rightarrow0^{+}}{\lim}\frac{\frac{1-\cos(x)}{\sqrt{x^{5}}}}{\frac{1}{\sqrt{x}}}
+\]
+}%
+
+ובכן,\L{%
+\begin{align*}
+\underset{x\rightarrow0^{+}}{\lim}\frac{\frac{1-\cos(x)}{\sqrt{x^{5}}}}{\frac{1}{\sqrt{x}}} & =\underset{x\rightarrow0^{+}}{\lim}\frac{\frac{1-\cos(x)}{x^{2.5}}}{\frac{1}{x^{0.5}}}\\
+ & =\underset{x\rightarrow0^{+}}{\lim}\frac{x^{0.5}\left(1-\cos(x)\right)}{x^{2.5}}\\
+ & =\underset{x\rightarrow0^{+}}{\lim}\frac{\left(1-\cos(x)\right)}{x^{2}}
+\end{align*}
+}%
+
+נפעיל את כלל לופיטל פעמיים )בשני המקרים: המונה והמכנה מתאפסים כאשר
+\L{$x\rightarrow0^{+}$}, שניהם גזירים והנגזרת של המכנה )בפעם הראשונה
+\L{$2x$} ובפעם השנייה \L{$2$}( לא מתאפסת כאשר \L{$x>0$}(.
+
+נקבל \L{%
+\[
+\underset{x\rightarrow0^{+}}{\lim}\frac{\left(\sin\left(x\right)\right)}{2x}=\underset{x\rightarrow0^{+}}{\lim}\frac{\cos\left(x\right)}{2}=\frac{\cos\left(0\right)}{2}=\frac{1}{2}
+\]
+}%
+
+)כי \L{$\cos\left(x\right)$} פונקציה רציפה(
+
+לכן \L{%
+\[
+\underset{x\rightarrow0^{+}}{\lim}\frac{\frac{1-\cos(x)}{\sqrt{x^{5}}}}{\frac{1}{\sqrt{x}}}=\frac{1}{2}\ne0
+\]
+}%
+ולפי משפט ההשוואה הגבולי לאינטגרלים מוכללים מהסוג השני, האינטגרלים
+\L{$\int_{0}^{1}\frac{1-\cos(x)}{\sqrt{x^{5}}}\,dx$} ו- \L{$\int_{0}^{1}\frac{1}{\sqrt{x}}\,dx$}
+מתכנסים ומתבדרים יחד.
+
+האינטגרנד \L{$\frac{1}{\sqrt{x}}$} זו פונקציה מהצורה \L{$\frac{1}{x^{p}}$}
+ולמדנו טענה לפיה \L{$\int_{0}^{1}\frac{1}{x^{p}}\,dx$} מתכנס כאשר
+\L{$p<1$}.
+
+במקרה זה \L{$p=\frac{1}{2}<1$} ולכן \L{$\int_{0}^{1}\frac{1}{\sqrt{x}}\,dx$}
+מתכנס ומכאן \L{$\int_{0}^{1}\frac{1-\cos(x)}{\sqrt{x^{5}}}\,dx$}
+מתכנס והפונקציה אינטגרבילית באופן מוכלל מסוג שני בקטע \L{$(0,1]$}
+לפי ההגדרה.
+
+\newpage{}
+\end{sol*}
+\begin{problem}
+מצאו את כל ערכי \L{$p\in\mathbb{R}$} שעבורים האינטגרל הלא אמיתי\L{%
+\[
+\int_{0}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx
+\]
+}%
+
+מתכנס.
+
+הוכיחו את תשובתכם. 
+\end{problem}
+
+\begin{sol*}
+נשים לב: לכל \L{$p\in\mathbb{R}$}, האינטגרנד מוגדר ב- \L{$\left(0,\infty\right)$}.
+
+האינטגרנד מוגדר גם ב- \L{$x=0$} אם\textquotedblright ם \L{$p=0$}.
+
+לכן, כאשר \L{$p\ne0$}, \L{$\int_{0}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx$}
+הוא אינטגרל מוכלל בצורה מרובה.
+
+נניח כי \L{$p\ne0$}.
+
+נשים לב: הפונ' \L{$\frac{1}{x^{p}},\quad\frac{1}{x^{p+1}},\quad\frac{1}{x^{p}\left(1+x\right)}$}
+כולן חיוביות בקטע \L{$\left(0,\infty\right)$}.
+
+נבחר \L{$x_{0}=1$}.
+
+לפי הגדרת אינטגרל מוכלל בצורה מרובה, אם האינטגרלים\L{%
+\[
+\int_{0}^{1}\frac{1}{x^{p}\left(1+x\right)}\,dx,\quad\int_{1}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx
+\]
+}%
+
+מתכנסים בנפרד ובאופן בלתי-תלוי אז גם האינטגרל \L{$\int_{0}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx$}
+מתכנס.
+
+בנוסף, למדנו טענה לפיה בחירת הנקודה \L{$x_{0}$} לא משפיעה על התכנסות
+האינטגרל המוכלל בצורה מרובה, לכן אם נמצא את ערכי \L{$p\in\mathbb{R}$}
+שעבורם האינטגרלים האלו מתכנסים, נמצא את כל ערכי ה-\L{$p$} שעבורם
+\L{$\int_{0}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx$} מתכנס.
+
+דהיינו: האינטגרל \L{$\int_{0}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx$}
+מתכנס אם\textquotedblright ם האינטגרלים \L{$\int_{0}^{1}\frac{1}{x^{p}\left(1+x\right)}\,dx,\quad\int_{1}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx$}
+מתכנסים באופן בלתי תלוי, לכן אם נמצא את ה-\L{$p\in\mathbb{R}$} שעבורם
+זה קורה, נמצא את כל ה-\L{$p\in\mathbb{R}$} שעבורם \L{$\int_{0}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx$}
+מתכנס כנדרש.
+
+לפי טענה שלמדנו, \L{$\int_{0}^{1}\frac{1}{x^{k}}\,dx$} מתכנס אם\textquotedblright ם
+\L{$k<1$} ו- \L{$\int_{1}^{\infty}\frac{1}{x^{k}}\,dx$} מתכנס אם\textquotedblright ם
+\L{$k>1$}. 
+
+נשים לב:
+
+\L{%
+\[
+\underset{x\rightarrow\infty}{\lim}\frac{\frac{1}{x^{p}\left(1+x\right)}}{\frac{1}{x^{p+1}}}=\underset{x\rightarrow\infty}{\lim}\frac{x^{p+1}}{x^{p}\left(1+x\right)}=\underset{x\rightarrow\infty}{\lim}\frac{x}{1+x}=\underset{x\rightarrow\infty}{\lim}\frac{1}{\frac{1}{x}+1}=1\ne0
+\]
+}%
+בנוסף, שתי הפונ' \L{$\frac{1}{x^{p}\left(1+x\right)}$} ו- \L{$\frac{1}{x^{p+1}}$}
+הן עם מכנה שלא מתאפס כאשר \L{$x>1$} ולכן לפי אריתמטיקה של פונ' רציפות
+הן רציפות בקטע \L{$[1,N]$} ולכן לפי הטענה שרציפות גוררת אינטגרביליות
+הן אינטגרביליות בקטע \L{$\left[1,N\right]$} לכל \L{$N>1$}.
+
+מכאן, לפי מבחן ההשוואה הגבולי לאינטגרלים מוכללים מהסוג הראשון, \L{$\int_{1}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx$}
+ו- \L{$\int_{1}^{\infty}\frac{1}{x^{p+1}}\,dx$} מתכנסים ומתבדרים
+יחד.
+
+לפי הטענה שציינו קודם, \L{$\int_{1}^{\infty}\frac{1}{x^{p+1}}\,dx$}
+מתכנס כאשר \L{$p+1>1$}, כלומר כאשר \L{$p>0$}.
+
+נשים לב שוב:\L{%
+\[
+\underset{x\rightarrow0^{+}}{\lim}\frac{\frac{1}{x^{p}\left(1+x\right)}}{\frac{1}{x^{p}}}=\underset{x\rightarrow0^{+}}{\lim}\frac{x^{p}}{x^{p}\left(1+x\right)}=\underset{x\rightarrow0^{+}}{\lim}\frac{1}{1+x}=1\ne0
+\]
+}%
+
+בנוסף, שתי הפונ' \L{$\frac{1}{x^{p}\left(1+x\right)}$} ו- \L{$\frac{1}{x^{p}}$}
+הן עם מכנה שלא מתאפס כאשר \L{$x>0$} ולכן לפי אריתמטיקה של פונ' רציפות
+הן רציפות בקטע \L{$[\delta,1]$} ולכן לפי הטענה שרציפות גוררת אינטגרביליות
+הן אינטגרביליות בקטע \L{$\left[\delta,1\right]$} לכל \L{$0<\delta<1$}.
+
+מכאן, לפי מבחן ההשוואה הגבולי לאינטגרלים מוכללים מהסוג השני, \L{$\int_{0}^{1}\frac{1}{x^{p}\left(1+x\right)}\,dx$}
+ו- \L{$\int_{0}^{1}\frac{1}{x^{p}}\,dx$} מתכנסים ומתבדרים יחד.
+
+לפי הטענה שציינו קודם, \L{$\int_{0}^{1}\frac{1}{x^{p}}\,dx$} מתכנס
+כאשר \L{$p<1$}.
+
+בסה\textquotedblright כ, קיבלנו ש-\L{$\int_{0}^{\infty}\frac{1}{x^{p}\left(1+x\right)}\,dx$}
+מתכנס כאשר \L{$p\in\left(0,1\right)$}.
+
+אם \L{$p=0$}, מדובר באינטגרל מוכלל מסוג ראשון:\L{%
+\[
+\int_{0}^{\infty}\frac{1}{x+1}\,dx=\underset{N\rightarrow\infty}{\lim}\int_{0}^{N}\frac{1}{x+1}dx=\underset{N\rightarrow\infty}{\lim}\left(\ln\left|x+1\right|\right)\Big|_{0}^{N}=\underset{N\rightarrow\infty}{\lim}\ln\left(N+1\right)=\infty
+\]
+}%
+לכן כאשר \L{$p=0$}, \L{$\int_{0}^{\infty}\frac{1}{x+1}\,dx$} לא
+מתכנס.
+\end{sol*}
+\newpage{}
+\begin{problem}
+)שאלה ממבחן עבר(
+
+תהי \L{$f:\mathbb{R}\to\mathbb{R}$} הפונקציה המוגדרת על ידי \L{%
+\[
+f(x)=\begin{cases}
+x^{2}\sin\left(\frac{1}{x^{2}}\right) & x\neq0\\
+0 & x=0
+\end{cases}
+\]
+}%
+
+\noindent\textbf{א.} הראו כי \L{$f$} גזירה בקטע הסגור \L{$[0,1]$},
+אך לא ליפשיצית ב- \L{$[0,1]$}.
+
+\noindent\textbf{ב.} האם \L{$f'$} אינטגרבילית ב-\L{$[0,1]$} )כאינטגרל
+רגיל(?
+
+\noindent\textbf{ג.} האם \L{$\int_{0}^{1}f'(x)\,dx$} קיים כאינטגרל
+לא אמיתי? 
+\end{problem}
+
+\begin{sol*}
+א. אנו יודעים שהפונקציה \L{$\frac{1}{x^{2}}$} גזירה בקטע \L{$(0,1]$}
+ולא מתאפסת בו ושהפונקציות \L{$x^{2}$} ו-\L{$\sin\left(x\right)$}
+גזירות ב-\L{$\mathbb{R}$}.
+
+לכן הפונקציה \L{$f\left(x\right)$} גזירה בקטע \L{$(0,1]$} לפי אריתמטיקה
+והרכבה של פונקציות גזירות.
+
+נותר להוכיח כי \L{$f\left(x\right)$} גזירה מימין בנקודה \L{$0$}.
+
+ובכן, הפונקציה גזירה מימין בנקודה \L{$0$} אם\textquotedblright ם
+הגבול הבא קיים במובן הצר:\L{%
+\begin{align*}
+\underset{x\rightarrow0^{+}}{\lim}\frac{f\left(x\right)-f\left(0\right)}{x-0} & =\underset{x\rightarrow0^{+}}{\lim}\frac{f\left(x\right)-0}{x}\\
+ & =\underset{x\rightarrow0^{+}}{\lim}\frac{x^{2}\sin\left(\frac{1}{x^{2}}\right)}{x}\\
+ & =\underset{x\rightarrow0^{+}}{\lim}x\cdot\sin\left(\frac{1}{x^{2}}\right)\underset{\left(*\right)}{=}0
+\end{align*}
+}%
+
+\L{$\left(*\right)$} הפונקציה \L{$\sin\left(y\right)$} היא פונקציה
+חסומה והפונקציה \L{$x$} מתאפסת כאשר \L{$x\rightarrow0^{+}$} לכן
+לפי הטענה שהגבול של פונקציה חסומה כפול פונקציה אפסה הוא אפס.
+
+לכן הפונקציה אכן גזירה מימין בנקודה \L{$0$} ובסה\textquotedblright כ
+היא גזירה בקטע \L{$\left[0,1\right]$}.
+
+הפונ' איננה ליפשיצית ב-\L{$\left[0,1\right]$}: נניח בשלילה שהיא כן.
+
+אז קיים \L{$K\in\mathbb{R}$} כך ש-\L{%
+\[
+\forall x_{1},x_{2}\in\left[0,1\right]:\left|f\left(x_{2}\right)-f\left(x_{1}\right)\right|\le K\cdot\left|x_{2}-x_{1}\right|
+\]
+}%
+
+ועבור \L{$x_{1}\ne x_{2}$}\L{%
+\[
+\forall x_{1},x_{2}\in\left[0,1\right]:\frac{\left|f\left(x_{2}\right)-f\left(x_{1}\right)\right|}{\left|x_{2}-x_{1}\right|}\le K
+\]
+}%
+
+בפרט, לכל \L{$x_{1}\in\left[0,1\right]$} מתקיים\L{%
+\[
+\forall x_{2}\in\left[0,1\right]:\left|\frac{f\left(x_{2}\right)-f\left(x_{1}\right)}{x_{2}-x_{1}}\right|\le K
+\]
+}%
+
+היות וגבול משמר א\textquotedblright ש חלשים, לכל \L{$x_{1}\in\left[0,1\right]$}
+מתקיים\L{%
+\[
+\underset{x_{2}\rightarrow x_{1}}{\lim}\left|\frac{f\left(x_{2}\right)-f\left(x_{1}\right)}{x_{2}-x_{1}}\right|\le K
+\]
+}%
+\L{%
+\[
+\Rightarrow\forall x\in\left[0,1\right]:\left|f'\left(x\right)\right|\le K
+\]
+}%
+)הגבול קיים כי הפונ' גזירה כפי שהוכחנו(
+
+כלומר, נגזרת הפונקציה חסומה. 
+
+אך עבור \L{$x\in(0,1]$} מתקיים\L{%
+\begin{align*}
+f'\left(x\right) & =\left(x^{2}\sin\left(\frac{1}{x^{2}}\right)\right)^{'}\\
+ & =\left(x^{2}\right)^{'}\cdot\sin\left(\frac{1}{x^{2}}\right)+x^{2}\cdot\left(\sin\left(\frac{1}{x^{2}}\right)\right)^{'}\\
+ & =2x\cdot\sin\left(\frac{1}{x^{2}}\right)-2x^{2}\cdot\cos\left(\frac{1}{x^{2}}\right)\cdot\left(\frac{1}{x^{3}}\right)\\
+ & =2x\cdot\sin\left(\frac{1}{x^{2}}\right)-\frac{2x^{2}}{x^{3}}\cdot\cos\left(\frac{1}{x^{2}}\right)\\
+ & =2\left(x\cdot\sin\left(\frac{1}{x^{2}}\right)-\frac{1}{x}\cdot\cos\left(\frac{1}{x^{2}}\right)\right)
+\end{align*}
+}%
+
+לכל \L{$M\in\mathbb{R}$} קיימת מתכונת ארכימדס \L{$M<N\in\mathbb{N}$}.
+
+אז \L{$\sqrt{2\pi}\cdot N>M$} ונסתכל על הנקודה \L{$0<\frac{1}{\sqrt{2\pi}\cdot N}<1$}:\L{%
+\begin{align*}
+\left|f'\left(\frac{1}{\sqrt{2\pi}\cdot N}\right)\right| & =\left|2\left(\frac{1}{\sqrt{2\pi}\cdot N}\cdot\sin\left(\frac{1}{\left(\frac{1}{\sqrt{2\pi}\cdot N}\right)^{2}}\right)-\frac{1}{\left(\frac{1}{\sqrt{2\pi}\cdot N}\right)}\cdot\cos\left(\frac{1}{\left(\frac{1}{\sqrt{2\pi}\cdot N}\right)^{2}}\right)\right)\right|\\
+ & =\left|2\left(\frac{1}{\sqrt{2\pi}\cdot N}\cdot\sin\left(2N^{2}\pi\right)-\sqrt{2\pi}\cdot N\cdot\cos\left(2N^{2}\pi\right)\right)\right|\\
+ & =\left|2\left(\frac{1}{\sqrt{2\pi}\cdot N}\cdot0-\sqrt{2\pi}\cdot N\cdot1\right)\right|=\left|-2\cdot\sqrt{2\pi}\cdot N\right|>M
+\end{align*}
+}%
+
+כלומר הנגזרת לא חסומה כאשר \L{$x\rightarrow0^{+}$} וזאת סתירה לליפשיציות.
+
+ב. כפי שהוכחנו בסעיף הקודם, הנגזרת אינה חסומה כאשר \L{$x\rightarrow0^{+}$}
+ולכן היא לא אינטגרבילית באופן רגיל בקטע )זאת סתירה לכך שאינטגרביליות
+בקטע גוררת חסימות בקטע(.
+
+ג. המכנים בפונקציית הנגזרת מתאפסים רק ב- \L{$x=0$}, לכן מהרכבה ואריתמטיקה
+של פונקציות רציפות, פונ' הנגזרת רציפה בכל קטע \L{$\left[\delta,1\right]$}
+כך ש- \L{$0<\delta<1$}, ומכך שרציפות גוררת אינטגרביליות היא גם אינטגרבילית
+בו. 
+
+אנו יודעים ש-\L{$f$} היא פונקציה קדומה של \L{$f'$}, לכן לפי הנוסחה
+היסודית\L{%
+\begin{align*}
+\underset{\delta\rightarrow0^{+}}{\lim}\int_{\delta}^{1}f'\left(x\right)dx & =\underset{\delta\rightarrow0^{+}}{\lim}\int_{\delta}^{1}f'\left(x\right)dx\\
+ & =\underset{\delta\rightarrow0^{+}}{\lim}\left(f\left(1\right)-f\left(\delta\right)\right)\\
+ & =\underset{\delta\rightarrow0^{+}}{\lim}\left(1^{2}\sin\left(\frac{1}{1^{2}}\right)-\delta^{2}\sin\left(\frac{1}{\delta^{2}}\right)\right)\\
+ & =\underset{\delta\rightarrow0^{+}}{\lim}\left(\sin\left(1\right)-\delta^{2}\sin\left(\frac{1}{\delta^{2}}\right)\right)\\
+ & =\sin\left(1\right)-\underset{\delta\rightarrow0^{+}}{\lim}\left(\delta^{2}\sin\left(\frac{1}{\delta^{2}}\right)\right)\\
+ & \underset{\left(1\right)}{=}\sin\left(1\right)-0=\sin\left(1\right)\in\mathbb{R}
+\end{align*}
+}%
+
+\L{$\left(1\right)$} אפסה כפול חסומה 
+
+מכאן \L{$\int_{0}^{1}f'(x)\,dx$} קיים כאינטגרל לא אמיתי.
+
+\newpage{}
+\end{sol*}
+\begin{problem}
+)שאלה מתרגול פעיל(
+
+יהיו \L{$\alpha,\beta\in\mathbb{R}$} קבועים נתונים.
+
+בשאלה זו נתבונן באינטגרל \L{$\int_{0}^{1}x^{\alpha}\sin(x^{\beta})\,dx$}.
+
+\noindent\textbf{א.} הוכיחו שאם \L{$0\le\alpha$}, אזי \L{$\int_{0}^{1}x^{\alpha}\sin(x^{\beta})\,dx$}
+מתכנס עבור כל \L{$\beta\in\mathbb{R}$}.
+
+\noindent\textbf{ב.} נתון \L{$0\le\beta$}. היעזרו בגבול \L{$\underset{x\to0}{\lim}\frac{\sin(x)}{x}=1$}
+כדי למצוא את כל ערכי \L{$\alpha\in\mathbb{R}$} עבורם \L{$\int_{0}^{1}x^{\alpha}\sin(x^{\beta})\,dx$}
+מתכנס.
+\end{problem}
+
+\begin{draft}
+צריך להוכיח שהאינטגרל מתכנס ולא לחשב במפורש, לכן מדובר בשאלה העוסקת
+במבחני השוואה.
+\end{draft}
+\begin{sol*}
+א. נניח כי \L{$0\le\alpha$}.
+
+יהי \L{$0<\delta<1$}.
+
+הפונקציות \L{$x^{\beta}$}, \L{$\sin\left(x\right)$} ו-\L{$x^{\alpha}$}
+הן פונקציות רציפות לכן מכלל ההרכבה ומאריתמטיקה של פונ' רציפות, גם
+הפונקציה \L{$x^{\alpha}\sin(x^{\beta})$} רציפה בקטע \L{$\left[\delta,1\right]$}.
+
+היות ורציפות גוררת אינטגרביליות, הפונקציה \L{$x^{\alpha}\sin(x^{\beta})$}
+אינטגרבילית בקטע \L{$\left[\delta,1\right]$}.
+
+הפונקציה \L{$\sin\left(t\right)$} היא פונקציה חסומה ב-\L{$\mathbb{R}$}
+מלרע ע\textquotedblright י \L{$-1$} ומלעיל ע\textquotedblright י
+\L{$1$}.
+
+בנוסף לכך, \L{%
+\[
+\forall x\in(0,1]:\left|x^{\alpha}\right|\le1
+\]
+}%
+
+מכאן, \L{%
+\[
+\forall x\in(0,1]:\quad0\le\left|x^{\alpha}\sin(x^{\beta})\right|=\left|x^{\alpha}\right|\cdot\left|\sin(x^{\beta})\right|\le1\cdot1=1
+\]
+}%
+
+מכך ש- \L{$x^{\alpha}\sin(x^{\beta})$} אינטגרבילית בכל \L{$\left[\delta,1\right]$}
+עם \L{$0<\delta<1$}, גם \L{$\left|x^{\alpha}\sin(x^{\beta})\right|$}
+אינטגרבילית בכל \L{$\left[\delta,1\right]$} עם \L{$0<\delta<1$}
+)אינטגרביליות בקטע סגור וחסום גוררת אינטגרביליות בהחלט בקטע סגור וחסום(.
+
+האינטגרל \L{$\int_{0}^{1}1dx$} מתכנס, לכן לפי מבחן ההשוואה לאינטגרלים
+מוכללים מסוג שני, גם \L{$\int_{0}^{1}\left|x^{\alpha}\sin(x^{\beta})\right|dx$}
+מתכנס.
+
+לפי הטענה שהתכנסות בהחלט של אינטגרל גוררת גם התכנסות רגילה שלו, גם
+\L{$\int_{0}^{1}x^{\alpha}\sin(x^{\beta})\,dx$} מתכנס כנדרש.
+
+ב. בסעיף א' טיפלנו במקרה בו \L{$\alpha\ge0$}.
+
+נניח כי \L{$\alpha<0\le\beta$}.
+
+יהי \L{$0<\delta<1$}.
+
+הפונקציות \L{$x^{\beta}$}, \L{$\sin\left(x\right)$} ו-\L{$x^{\alpha}$}
+הן פונקציות רציפות, ו-\L{$x^{\beta}$} מתאפסת רק כאשר \L{$x=0$} )אלא
+אם כן \L{$\beta=0$} ואז היא לא מתאפסת כלל(, לכן מכלל ההרכבה ומאריתמטיקה
+של פונ' רציפות, גם הפונקציה \L{$x^{\alpha}\sin(x^{\beta})$} רציפה
+בקטע \L{$\left[\delta,1\right]$}.
+
+היות ורציפות גוררת אינטגרביליות, הפונקציה \L{$x^{\alpha}\sin(x^{\beta})$}
+אינטגרבילית בקטע \L{$\left[\delta,1\right]$}.
+
+היות ו-\L{$\beta\ge0$}:\L{%
+\[
+\forall x\in(0,1]:0<x^{\beta}\le1
+\]
+}%
+לכן\L{%
+\[
+\forall x\in(0,1]:0<\sin\left(x^{\beta}\right)\le\sin\left(1\right)
+\]
+}%
+ וגם הפונקציה \L{$x^{\alpha}$} חיובית בקטע \L{$x\in(0,1]$} לכן \L{%
+\[
+\forall x\in(0,1]:0<x^{\alpha}\sin(x^{\beta})
+\]
+}%
+
+נשים לב:\L{%
+\[
+\underset{x\rightarrow0^{+}}{\lim}\frac{x^{\alpha}\sin(x^{\beta})}{\frac{1}{x^{-\alpha-\beta}}}=\underset{x\rightarrow0^{+}}{\lim}x^{\alpha-\alpha-\beta}\sin(x^{\beta})=\underset{x\rightarrow0^{+}}{\lim}x^{-\beta}\sin(x^{\beta})
+\]
+}%
+\L{%
+\[
+=\underset{x\rightarrow0^{+}}{\lim}\frac{\sin(x^{\beta})}{x^{\beta}}
+\]
+}%
+
+אם \L{$\beta>0$} אז והיות וכאשר \L{$x\rightarrow0^{+}$} מתקיים \L{$x^{\beta}\rightarrow0^{+}$},
+לפי כלל ההצבה בגבולות והגבול הנתון בשאלה \L{%
+\[
+=1\ne0
+\]
+}%
+
+וגם \L{$\beta=0$} אז \L{%
+\[
+\underset{x\rightarrow0^{+}}{\lim}\frac{\sin(x^{\beta})}{x^{\beta}}=\underset{x\rightarrow0^{+}}{\lim}\frac{\sin(1)}{1}=\sin\left(1\right)\ne0
+\]
+}%
+
+בנוסף, לכל \L{$0<\delta<1$}, הפונקציה \L{$\frac{1}{x^{-\alpha-\beta}}$}
+חיובית ממש בקטע \L{$\left[\delta,1\right]$} וגם רציפה בו ולכן אינטגרבילית.
+
+מכאן, לפי מבחן ההשוואה הגבולי, \L{$\int_{0}^{1}x^{\alpha}\sin(x^{\beta})dx$}
+מתכנסת אם\textquotedblright ם \L{$\int_{0}^{1}\frac{1}{x^{-\alpha-\beta}}dx$}
+מתכנס.
+
+לפי הטענה ש-\L{$\int_{0}^{1}\frac{1}{x^{p}}$} מתכנסת אם\textquotedblright ם
+\L{$p<1$}, נקבל שזה מתקיים אם\textquotedblright ם \L{$-\alpha-\beta<1$}.
+
+בסה\textquotedblright כ קיבלנו שני ה-א\textquotedblright ש:\L{%
+\[
+\begin{cases}
+\alpha<0\le\beta\\
+-\alpha-\beta<1
+\end{cases}
+\]
+}%
+\L{%
+\[
+\iff-\left(\beta+1\right)<\alpha<0\le\beta
+\]
+}%
+
+ומכך שהאינטגרל תמיד מתכנס כאשר \L{$\alpha\ge0$} ללא תלות ב-\L{$\beta$},
+נקבל ש- \L{$\int_{0}^{1}x^{\alpha}\sin(x^{\beta})\,dx$} מתכנס אם\textquotedblright ם
+\L{$\alpha\in\left(-\left(\beta+1\right),\infty\right)$}. 
+\end{sol*}
+
+\end{document}
