@@ -41,7 +41,7 @@
     <section{{ if eq .Params.lang "he" }} lang="he" dir="rtl"{{ end }}>
       <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       <ul class="subject-list">
-        {{ range .Sections.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ partial "section-name.html" . }}</a> <span class="count">{{ len (where (where $math "Section" $root.Section) "Params.subject" .Params.folder) }}</span></li>{{ end }}
+        {{ range .Sections.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ partial "section-name.html" . }}</a> <span class="count">{{ len .RegularPagesRecursive }}</span></li>{{ end }}
       </ul>
     </section>
     {{ end }}
