@@ -25,8 +25,8 @@ langs:
   he: "HE"
 
 kinds:
-  proofs: "Proofs"
-  summaries: "Summaries"
+  english: "Proofs"
+  hebrew: "Summaries"
   thoughts: "Thoughts"
   recommendations: "Recommendations"
   study-spaces: "Study spaces"

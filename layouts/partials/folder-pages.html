@@ -3,7 +3,7 @@
 {{- $pages := .RegularPages -}}
 {{- $chapter := false -}}
 {{- with .Parent }}{{ $chapter = and .Params.folder (ne .Params.folder .Params.subject) }}{{ end -}}
-{{- if and $chapter (eq .Section "summaries") -}}
+{{- if and $chapter (eq .Section "hebrew") -}}
   {{- $rows := slice -}}
   {{- range $pages }}{{ $rows = $rows | append (dict "key" (printf "%s %s" (.Date.Format "2006-01-02") .File.Path) "page" .) }}{{ end -}}
   {{- $pages = slice -}}

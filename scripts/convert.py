@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
 import json
 import re
 import shutil
@@ -19,9 +20,16 @@ LATEX_DIR = ROOT / "latex"
 CONTENT_DIR = ROOT / "content"
 FILES_DIR = ROOT / "static" / "files"
 
+# The two sections of math pages, one per language: latex/<folder>/ is published under /<section>/.
 TYPES = {
-    "proofs": "proofs",
-    "summaries": "summaries",
+    "english": "english",
+    "hebrew": "hebrew",
+}
+# What each folder, and its section, was called while the pages were sorted by kind. Git history still
+# knows the pages by these names, and every address under them leads to the page under the new name.
+OLD_NAMES = {
+    "english": "proofs",
+    "hebrew": "summaries",
 }
 
 
@@ -743,8 +751,8 @@ def page_kinds(tex_path: Path) -> tuple[list[str], str]:
     return [kind for letter, kind in KIND_LETTERS.items() if letter in letters], ""
 
 
-def locate(tex_path: Path) -> tuple[str, str, str, str] | None:
-    for folder, section in TYPES.items():
+def locate(tex_path: Path, types: dict[str, str] = TYPES) -> tuple[str, str, str, str] | None:
+    for folder, section in types.items():
         base = LATEX_DIR / folder
         try:
             parts = tex_path.relative_to(base).parts[:-1]
@@ -766,8 +774,10 @@ def page_url(section: str, subject: str, topic: str, slug: str) -> str:
     return "/" + "/".join(url_part(p) for p in parts if p) + "/"
 
 
+@functools.lru_cache(maxsize=None)
 def previous_locations(tex_path: Path) -> list[tuple[str, str, str, str]]:
     """Where a .tex lived before it was moved or renamed, from git history. Emails sent then link there."""
+    then = {**TYPES, **{old: old for old in OLD_NAMES.values()}}
     rel = tex_path.relative_to(ROOT).as_posix()
     proc = subprocess.run(["git", "-c", "core.quotePath=false", "log", "--follow", "--name-status", "--format=", "--", rel],
                           cwd=ROOT, capture_output=True, text=True)
@@ -782,9 +792,29 @@ def previous_locations(tex_path: Path) -> list[tuple[str, str, str, str]]:
         if status.startswith("R"):
             if int(status[1:] or 0) < 90:
                 break
-            loc = locate(ROOT / fields[1])
+            loc = locate(ROOT / fields[1], then)
             if loc and loc not in out:
                 out.append(loc)
+    return out
+
+
+def old_folder_addresses(base: Path) -> dict[Path, list[str]]:
+    """The addresses folder pages had under a section name that is gone. A folder keeps such an address
+    when a page inside it lived there under the old name, in the same subject and the same folders."""
+    out: dict[Path, list[str]] = {}
+    for tex in base.rglob("*.tex"):
+        here = locate(tex)
+        if not here:
+            continue
+        for old in previous_locations(tex):
+            if old[0] in TYPES.values() or old[1:3] != here[1:3]:
+                continue
+            folder = tex.parent
+            while folder != base:
+                url = "/" + "/".join(url_part(p) for p in [old[0], *folder.relative_to(base).parts]) + "/"
+                if url not in out.setdefault(folder, []):
+                    out[folder].append(url)
+                folder = folder.parent
     return out
 
 
@@ -1175,7 +1205,7 @@ def proof_form(section: str, kinds: list[str]) -> bool:
     its pages, and emailed with both. Any other page is emailed as a link and gets a PDF only on request.
     This is the one place that decides it. It goes by the section, as it always has; the kinds of the page
     are passed in so that the rule can change here alone."""
-    return section == "proofs"
+    return section == "english"
 
 
 def wants_pdf(proof: bool, side: dict, folder_side: dict) -> bool:
@@ -1463,6 +1493,7 @@ def folder_title(folder: str) -> str:
 
 
 def write_section_indexes(base: Path, section: str) -> None:
+    old_addresses = old_folder_addresses(base)
     dirs = {tex.parent for tex in base.rglob("*.tex")}
     all_dirs = set()
     for d in dirs:
@@ -1482,6 +1513,7 @@ def write_section_indexes(base: Path, section: str) -> None:
         aliases = side.get("aliases") or []
         if isinstance(aliases, str):
             aliases = [aliases]
+        aliases = aliases + [url for url in old_addresses.get(d, []) if url not in aliases]
         out.write_text(
             "---\n"
             f"title: {yaml_str(title)}\n"
@@ -1496,7 +1528,7 @@ def write_section_indexes(base: Path, section: str) -> None:
 
 
 def clean() -> None:
-    for section in TYPES.values():
+    for section in [*TYPES.values(), *OLD_NAMES.values()]:
         base = CONTENT_DIR / section
         if base.exists():
             for p in base.rglob("*.html"):
@@ -1507,6 +1539,9 @@ def clean() -> None:
             for d in sorted((d for d in base.rglob("*") if d.is_dir()), reverse=True):
                 if not any(d.iterdir()):
                     d.rmdir()
+            # What an earlier build left under a section name that is gone would be published again.
+            if section not in TYPES.values() and not any(base.iterdir()):
+                base.rmdir()
     if FILES_DIR.exists():
         shutil.rmtree(FILES_DIR)
 
@@ -1535,6 +1570,11 @@ def main() -> int:
                 CURRENT_URLS.add(page_url(*loc))
 
     n_ok = n_err = 0
+    for new, old in OLD_NAMES.items():  # a page exported into a folder that was renamed would drop off the site unseen
+        for tex_path in sorted((LATEX_DIR / old).rglob("*.tex")) if (LATEX_DIR / old).is_dir() else []:
+            n_err += 1
+            print(f"  ✗ {tex_path.relative_to(ROOT)}: latex/{old}/ is now latex/{new}/, the page is not built; move it there",
+                  file=sys.stderr)
     for folder, section in TYPES.items():
         base = LATEX_DIR / folder
         if not base.exists():
