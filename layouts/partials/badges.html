@@ -1,0 +1,8 @@
+{{- /* The badges of a page: on a math page its kinds, worded in the page's language (data/text.yaml), elsewhere the badge of its section. */ -}}
+{{- if in site.Params.mathSections .Section -}}
+  {{- $he := eq .Params.lang "he" -}}
+  {{- $kinds := partial "page-kinds.html" . -}}
+  {{- range site.Data.text.kinds }}{{ if in $kinds .slug }}<span class="badge badge-{{ .slug }}"{{ if $he }} lang="he"{{ end }}>{{ if $he }}{{ .he.one }}{{ else }}{{ .one }}{{ end }}</span>{{ end }}{{ end -}}
+{{- else -}}
+  {{- with index site.Data.text.section_badges .Section }}<span class="badge badge-{{ $.Section }}">{{ . }}</span>{{ end -}}
+{{- end -}}

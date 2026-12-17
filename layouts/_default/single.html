@@ -6,7 +6,7 @@
   <header class="post-header">
     {{ if $isPost }}
     <div class="card-meta">
-      {{ with index site.Data.text.kinds .Section }}<span class="badge badge-{{ $.Section }}">{{ . }}</span>{{ end }}
+      {{ partial "badges.html" . }}
       {{ partial "crumbs.html" . }}
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
     </div>

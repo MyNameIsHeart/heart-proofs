@@ -1,0 +1,8 @@
+{{- /* The kinds of a page, in the order of data/text.yaml: the ones it states. The cover of a folder of lectures
+       states none of its own and takes the ones of its lectures. Nothing is guessed. */ -}}
+{{- $stated := slice -}}
+{{- range .Params.kinds }}{{ $stated = $stated | append . }}{{ end -}}
+{{- if not $stated }}{{ range .RegularPages }}{{ range .Params.kinds }}{{ $stated = $stated | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $kinds := slice -}}
+{{- range site.Data.text.kinds }}{{ if in $stated .slug }}{{ $kinds = $kinds | append .slug }}{{ end }}{{ end -}}
+{{- return $kinds -}}

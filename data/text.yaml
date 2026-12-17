@@ -24,12 +24,42 @@ langs:
   en: "EN"
   he: "HE"
 
-kinds:
-  english: "Proofs"
-  hebrew: "Summaries"
+section_badges:
   thoughts: "Thoughts"
   recommendations: "Recommendations"
   study-spaces: "Study spaces"
+
+kinds:
+  - slug: summary
+    one: "Summary"
+    many: "Summaries"
+    he:
+      one: "סיכום"
+      many: "סיכומים"
+  - slug: exercise
+    one: "Exercise"
+    many: "Exercises"
+    he:
+      one: "תרגילים"
+      many: "תרגילים"
+  - slug: quiz
+    one: "Quiz"
+    many: "Quizzes"
+    he:
+      one: "בוחן"
+      many: "בחנים"
+  - slug: sample-exam
+    one: "Sample exam"
+    many: "Sample exams"
+    he:
+      one: "מבחן לדוגמה"
+      many: "מבחנים לדוגמה"
+  - slug: proof
+    one: "Proof"
+    many: "Proofs"
+    he:
+      one: "הוכחה"
+      many: "הוכחות"
 
 subscribe:
   heading: "Get the proofs by email"
