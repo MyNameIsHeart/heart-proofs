@@ -3,6 +3,6 @@
   <h1>#{{ .Data.Term }}</h1>
 </header>
 <section class="post-list">
-  {{ range .RegularPages }}{{ partial "card.html" . }}{{ else }}{{ with site.Data.text.lists.empty }}<p class="muted">{{ . }}</p>{{ end }}{{ end }}
+  {{ range .RegularPages }}{{ partial "card.html" . }}{{ else }}{{ with hugo.Data.text.lists.empty }}<p class="muted">{{ . }}</p>{{ end }}{{ end }}
 </section>
 {{ end }}

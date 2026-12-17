@@ -4,5 +4,5 @@
 {{- range .Params.kinds }}{{ $stated = $stated | append . }}{{ end -}}
 {{- if not $stated }}{{ range .RegularPages }}{{ range .Params.kinds }}{{ $stated = $stated | append . }}{{ end }}{{ end }}{{ end -}}
 {{- $kinds := slice -}}
-{{- range site.Data.text.kinds }}{{ if in $stated .slug }}{{ $kinds = $kinds | append .slug }}{{ end }}{{ end -}}
+{{- range hugo.Data.text.kinds }}{{ if in $stated .slug }}{{ $kinds = $kinds | append .slug }}{{ end }}{{ end -}}
 {{- return $kinds -}}

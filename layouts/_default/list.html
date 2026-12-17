@@ -10,7 +10,7 @@
   {{ range where .RegularPagesRecursive "Params.part" "!=" true }}
     {{ partial "card.html" . }}
   {{ else }}
-    {{ with site.Data.text.lists.empty }}<p class="muted">{{ . }}</p>{{ end }}
+    {{ with hugo.Data.text.lists.empty }}<p class="muted">{{ . }}</p>{{ end }}
   {{ end }}
 </section>
 {{ else }}

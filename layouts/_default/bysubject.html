@@ -2,7 +2,7 @@
 {{ $isRoot := and .Parent .Parent.IsHome }}
 {{ $perSubject := and $isRoot (in site.Params.mathSections .Section) }}
 {{ $he := eq .FirstSection.Params.lang "he" }}
-{{ $words := site.Data.text.parts }}{{ if $he }}{{ with $words.he }}{{ $words = merge $words . }}{{ end }}{{ end }}
+{{ $words := hugo.Data.text.parts }}{{ if $he }}{{ with $words.he }}{{ $words = merge $words . }}{{ end }}{{ end }}
 {{ if $he }}<div lang="he" dir="rtl">{{ end }}
 <header class="page-header">
   {{ if not $isRoot }}{{ partial "crumbs.html" . }}{{ end }}
@@ -10,7 +10,7 @@
   {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
   {{ with .Params.note }}<p class="lede-note">{{ . | markdownify | replaceRE `href="/` (printf `href="%s/` (strings.TrimSuffix "/" ("" | relURL))) | safeHTML }}</p>{{ end }}
   {{ if $perSubject }}{{ partial "kind-filter.html" (dict "he" $he) }}{{ end }}
-  {{ if not $isRoot }}{{ with .Params.subject }}{{ with index site.Data.subjects . }}{{ if eq $.Params.folder $.Params.subject }}{{ with .description }}<p class="lede">{{ . }}</p>{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+  {{ if not $isRoot }}{{ with .Params.subject }}{{ with index hugo.Data.subjects . }}{{ if eq $.Params.folder $.Params.subject }}{{ with .description }}<p class="lede">{{ . }}</p>{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
 </header>
 
 {{ with partial "folder-pages.html" . }}
@@ -27,6 +27,6 @@
   {{ partial "section-tree.html" (dict "section" . "level" 2 "toggle" $perSubject "words" $words) }}
 {{ if $perSubject }}</div>{{ else }}</nav>{{ end }}
 
-{{ if and (not .Sections) (not .RegularPages) }}{{ with site.Data.text.lists.empty }}<p class="muted">{{ . }}</p>{{ end }}{{ end }}
+{{ if and (not .Sections) (not .RegularPages) }}{{ with hugo.Data.text.lists.empty }}<p class="muted">{{ . }}</p>{{ end }}{{ end }}
 {{ if $he }}</div>{{ end }}
 {{ end }}

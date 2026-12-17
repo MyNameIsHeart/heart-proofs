@@ -2,7 +2,7 @@
 {{- if in site.Params.mathSections .Section -}}
   {{- $he := eq .Params.lang "he" -}}
   {{- $kinds := partial "page-kinds.html" . -}}
-  {{- range site.Data.text.kinds }}{{ if in $kinds .slug }}<span class="badge badge-{{ .slug }}"{{ if $he }} lang="he"{{ end }}>{{ if $he }}{{ .he.one }}{{ else }}{{ .one }}{{ end }}</span>{{ end }}{{ end -}}
+  {{- range hugo.Data.text.kinds }}{{ if in $kinds .slug }}<span class="badge badge-{{ .slug }}"{{ if $he }} lang="he"{{ end }}>{{ if $he }}{{ .he.one }}{{ else }}{{ .one }}{{ end }}</span>{{ end }}{{ end -}}
 {{- else -}}
-  {{- with index site.Data.text.section_badges .Section }}<span class="badge badge-{{ $.Section }}">{{ . }}</span>{{ end -}}
+  {{- with index hugo.Data.text.section_badges .Section }}<span class="badge badge-{{ $.Section }}">{{ . }}</span>{{ end -}}
 {{- end -}}

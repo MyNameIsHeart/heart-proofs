@@ -1,4 +1,4 @@
-{{- $t := site.Data.text.subscribe -}}
+{{- $t := hugo.Data.text.subscribe -}}
 {{- $compact := .compact | default false -}}
 {{- with site.Params.mailerlite }}
 <section class="subscribe{{ if $compact }} subscribe-compact{{ end }}">

@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $t := site.Data.text.post -}}
+{{- $t := hugo.Data.text.post -}}
 {{- $isPost := in site.Params.postSections .Section -}}
 {{- $isMath := in site.Params.mathSections .Section -}}
 <article class="post{{ if $isMath }} math-post{{ end }}">

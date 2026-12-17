@@ -2,7 +2,7 @@
 {{- $name := "" -}}
 {{- with $p.Params.folder -}}
   {{- $subject := $p.Params.subject -}}
-  {{- with index site.Data.subjects $subject -}}
+  {{- with index hugo.Data.subjects $subject -}}
     {{- $names := . -}}
     {{- with $p.FirstSection.Params.lang }}{{ with index $names . }}{{ $names = merge $names . }}{{ end }}{{ end -}}
     {{- if eq $subject $p.Params.folder -}}

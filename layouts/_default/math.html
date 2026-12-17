@@ -9,7 +9,7 @@
   {{ range sort ((where (where site.RegularPages "Section" "in" site.Params.mathSections) "Params.part" "!=" true) | union $sums) "Date" "desc" }}
     {{ partial "card.html" . }}
   {{ else }}
-    {{ with site.Data.text.lists.empty }}<p class="muted">{{ . }}</p>{{ end }}
+    {{ with hugo.Data.text.lists.empty }}<p class="muted">{{ . }}</p>{{ end }}
   {{ end }}
 </section>
 {{ end }}

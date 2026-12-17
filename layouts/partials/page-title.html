@@ -6,4 +6,4 @@
 {{- $parts := slice -}}
 {{- range $items }}{{ $parts = $parts | append (partial "section-name.html" .) }}{{ end -}}
 {{- if .IsSection }}{{ $parts = $parts | append (partial "section-name.html" .) }}{{ else }}{{ $parts = $parts | append .Title }}{{ end -}}
-{{- delimit $parts (site.Data.text.title_separator | default " ") -}}
+{{- delimit $parts (hugo.Data.text.title_separator | default " ") -}}

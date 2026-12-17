@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $t := site.Data.text.post -}}
+{{- $t := hugo.Data.text.post -}}
 {{- $lang := .Params.lang -}}
 <article class="post math-post">
   <header class="post-header">
@@ -23,7 +23,7 @@
   </div>
 
   {{ with .RegularPages.ByWeight }}
-  {{ $p := site.Data.text.parts }}
+  {{ $p := hugo.Data.text.parts }}
   {{ with $lang }}{{ with index $p . }}{{ $p = merge $p . }}{{ end }}{{ end }}
   <nav class="parts"{{ with $lang }} lang="{{ . }}"{{ end }}>
     {{ with $p }}

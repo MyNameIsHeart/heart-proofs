@@ -1,7 +1,7 @@
 {{- /* Chips that show one kind of page at a time in the lists of the page. Hidden until site.js is there to run them;
        it also drops the chip of a kind the page has none of. */ -}}
-{{- $f := site.Data.text.filter }}{{ if .he }}{{ with $f.he }}{{ $f = merge $f . }}{{ end }}{{ end -}}
+{{- $f := hugo.Data.text.filter }}{{ if .he }}{{ with $f.he }}{{ $f = merge $f . }}{{ end }}{{ end -}}
 <div class="kind-filter" hidden>
   <button type="button" class="kind-chip" aria-pressed="true">{{ $f.all }}</button>
-  {{ range site.Data.text.kinds }}<button type="button" class="kind-chip" value="{{ .slug }}" aria-pressed="false">{{ if $.he }}{{ .he.many }}{{ else }}{{ .many }}{{ end }}</button>{{ end }}
+  {{ range hugo.Data.text.kinds }}<button type="button" class="kind-chip" value="{{ .slug }}" aria-pressed="false">{{ if $.he }}{{ .he.many }}{{ else }}{{ .many }}{{ end }}</button>{{ end }}
 </div>
