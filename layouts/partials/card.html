@@ -1,4 +1,4 @@
-<article class="card kind-{{ .Section }}"{{ with partial "page-kinds.html" . }} data-kind="{{ delimit . " " }}"{{ end }}>
+<article class="card kind-{{ .Section }}"{{ if eq .Params.lang "he" }} lang="he" dir="rtl"{{ end }}{{ with partial "page-kinds.html" . }} data-kind="{{ delimit . " " }}"{{ end }}>
   <div class="card-meta">
     {{ partial "badges.html" . }}
     {{ partial "crumbs.html" . }}

@@ -110,6 +110,7 @@ th { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; let
 .card:first-of-type { padding-top: 0.25rem; }
 .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem; font-family: var(--sans); font-size: 0.78rem; color: var(--muted); }
 .card-meta time { margin-left: auto; }
+[dir="rtl"] .card-meta time { margin-left: 0; margin-right: auto; }
 .card-title { margin: 0.35rem 0 0.3rem; font-size: 1.25rem; }
 .card-title a { color: var(--text); }
 .card-title a:hover { color: var(--accent); text-decoration: none; }
