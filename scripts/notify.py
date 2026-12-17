@@ -18,7 +18,7 @@ except ModuleNotFoundError:  # Python < 3.11 (local runs); CI has 3.11+
     tomllib = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from convert import CONTENT_DIR, LATEX_DIR, ROOT, TYPES, locate, parse_sidecar, url_part
+from convert import CONTENT_DIR, LATEX_DIR, ROOT, TYPES, locate, parse_sidecar, proof_form, url_part
 
 API = "https://connect.mailerlite.com/api"
 PUBLIC_DIR = ROOT / "public"
@@ -29,8 +29,9 @@ CRUMB_SEP = " › "
 # A push is expected to publish a page or two. More emails than this in one run are most likely a mistake
 # (files moved and edited together, a big merge), so nothing is created or sent and the run fails.
 MAX_SENDS = 3
-KIND_LABEL = {"proofs": "New proof", "summaries": "New summary"}
-BUTTON = {"proofs": "Download PDF", "summaries": "Read the summary"}
+# An email has two forms, chosen by convert.proof_form: True is the proof form, False a link to the page.
+KIND_LABEL = {True: "New proof", False: "New summary"}
+BUTTON = {True: "Download PDF", False: "Read the summary"}
 READ_ONLINE = "Read on the site"
 
 # Colours mirror static/css/style.css (light theme); email clients need them inline.
@@ -126,10 +127,10 @@ def button(label: str, href: str) -> str:
             f'border-radius:6px;text-decoration:none;">{html.escape(label)}</a>')
 
 
-def email_html(section: str, title: str, crumb: str, url: str, pdf: str, previews: list[str],
+def email_html(proof: bool, title: str, crumb: str, url: str, pdf: str, previews: list[str],
                summary: str, lang: str) -> str:
     rtl = ' dir="rtl"' if lang in ("he", "ar") else ""
-    kicker = KIND_LABEL.get(section, "New post")
+    kicker = KIND_LABEL[proof]
     if crumb:
         kicker += " · " + crumb
     parts = [
@@ -137,8 +138,8 @@ def email_html(section: str, title: str, crumb: str, url: str, pdf: str, preview
         f'<p style="margin:0 0 6px;font-family:{SANS};font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:{MUTED};">{html.escape(kicker)}</p>',
         f'<h1{rtl} style="margin:0 0 16px;font-size:26px;line-height:1.2;font-weight:600;"><a href="{html.escape(url)}" style="color:{INK};text-decoration:none;">{html.escape(title)}</a></h1>',
     ]
-    if section == "proofs" and pdf:
-        parts.append(f'<p style="margin:0 0 18px;">{button(BUTTON["proofs"], pdf)}'
+    if proof and pdf:
+        parts.append(f'<p style="margin:0 0 18px;">{button(BUTTON[True], pdf)}'
                      f'&nbsp;&nbsp;&nbsp;<a href="{html.escape(url)}" style="color:{ACCENT};font-family:{SANS};font-size:14px;">{READ_ONLINE}</a></p>')
         for i, src in enumerate(previews, 1):
             alt = f"{title}, page {i}" if len(previews) > 1 else title
@@ -149,7 +150,7 @@ def email_html(section: str, title: str, crumb: str, url: str, pdf: str, preview
     else:
         if summary:
             parts.append(f'<p{rtl} style="margin:0 0 1em;font-size:17px;">{html.escape(MATH_DELIMS.sub("", summary))}</p>')
-        parts.append(f'<p style="margin:6px 0 18px;">{button(BUTTON.get(section, READ_ONLINE), url)}</p>')
+        parts.append(f'<p style="margin:6px 0 18px;">{button(BUTTON[proof], url)}</p>')
     parts.append("</div>")
     return "\n".join(parts)
 
@@ -196,6 +197,8 @@ def build(tex: Path, mode: str, base_url: str, sender: str, from_name: str) -> d
     crumb, _, title = full_title.rpartition(CRUMB_SEP)
     pdf = f"{base_url}{fm['pdf']}" if fm.get("pdf") else ""
     previews = [f"{base_url}{p}" for p in (fm.get("previews") or []) if isinstance(p, str)]
+    kinds = fm.get("kinds")
+    proof = proof_form(section, kinds if isinstance(kinds, list) else [])
     return {
         "mode": mode,
         "campaign": {
@@ -205,7 +208,7 @@ def build(tex: Path, mode: str, base_url: str, sender: str, from_name: str) -> d
                 "subject": full_title,
                 "from_name": from_name,
                 "from": sender,
-                "content": email_html(section, title, crumb, url, pdf, previews, fm.get("summary", ""), fm.get("lang", "")),
+                "content": email_html(proof, title, crumb, url, pdf, previews, fm.get("summary", ""), fm.get("lang", "")),
             }],
         },
     }

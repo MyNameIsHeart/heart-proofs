@@ -1148,13 +1148,21 @@ def scrub_images_under(root: Path) -> int:
     return n
 
 
-def wants_pdf(section: str, side: dict, folder_side: dict) -> bool:
-    """A proof is compiled unless its sidecar says `pdf: false`. A summary is compiled only when its own
-    sidecar, or the `_index.yaml` of its lecture folder, says `pdf: true`; the folder setting covers every
-    lecture added later, and a lecture's own `pdf: false` still wins."""
+def proof_form(section: str, kinds: list[str]) -> bool:
+    """Whether a page is published the way a proof is: compiled to PDF without being asked, with images of
+    its pages, and emailed with both. Any other page is emailed as a link and gets a PDF only on request.
+    This is the one place that decides it. It goes by the section, as it always has; the kinds of the page
+    are passed in so that the rule can change here alone."""
+    return section == "proofs"
+
+
+def wants_pdf(proof: bool, side: dict, folder_side: dict) -> bool:
+    """A page in the proof form is compiled unless its sidecar says `pdf: false`. Any other page is compiled
+    only when its own sidecar, or the `_index.yaml` of its lecture folder, says `pdf: true`; the folder
+    setting covers every lecture added later, and a lecture's own `pdf: false` still wins."""
     if side.get("pdf") is False:
         return False
-    if section == "proofs":
+    if proof:
         return True
     return side.get("pdf") is True or folder_side.get("pdf") is True
 
@@ -1317,11 +1325,12 @@ def convert_one(tex_path: Path, section: str, subject: str, topic: str, verbose:
     if ready_pdf.exists() and publish_pdf(ready_pdf, out_files / f"{slug}.pdf"):
         links["pdf"] = f"/files/{rel}/{slug}.pdf"
     previews: list[str] = []
-    if pdf and not cover and wants_pdf(section, side, folder_side):
+    proof = proof_form(section, kinds)
+    if pdf and not cover and wants_pdf(proof, side, folder_side):
         dst = out_files / f"{slug}.pdf"
         if "pdf" in links or build_pdf(tex_path, dst):
             links["pdf"] = f"/files/{rel}/{slug}.pdf"
-            if section == "proofs":  # page images go into proof emails; summaries are emailed as a link
+            if proof:  # page images go into the email of a proof; any other page is emailed as a link
                 previews = [f"/files/{rel}/{p.name}" for p in render_previews(dst, out_files, slug)]
 
     files = [url.rsplit("/", 1)[1] for url in [*links.values(), *previews]]
