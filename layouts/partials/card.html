@@ -5,5 +5,6 @@
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
   </div>
   <h3 class="card-title"{{ with .Params.lang }} lang="{{ . }}"{{ end }}><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ if eq .Layout "summary" }}{{ $n := len .RegularPagesRecursive }}{{ $t := hugo.Data.text.collection }}{{ if eq .Params.lang "he" }}{{ $t = $t.he }}{{ end }}{{ with $t }}<p class="card-collection muted small">{{ if eq $n 1 }}{{ .one }}{{ else }}{{ printf .many $n }}{{ end }}</p>{{ end }}{{ end }}
   {{ with .Params.summary }}<p class="card-summary"{{ with $.Params.lang }} lang="{{ . }}"{{ end }}>{{ . }}</p>{{ end }}
 </article>

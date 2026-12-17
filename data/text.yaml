@@ -79,6 +79,13 @@ post:
 lists:
   empty: ""
 
+collection:
+  one: "Collection · 1 page"
+  many: "Collection · %d pages"
+  he:
+    one: "אוגדן · עמוד אחד"
+    many: "אוגדן · %d עמודים"
+
 filter:
   all: "All"
   he:
