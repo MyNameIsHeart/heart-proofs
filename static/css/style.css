@@ -128,6 +128,7 @@ th { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; let
 .page-header h1 { margin: 0 0 0.4rem; }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: var(--measure); }
 .lede p:last-child { margin-bottom: 0; }
+.lede-note { margin: 0.35rem 0 0; max-width: var(--measure); font-size: 0.95rem; font-style: italic; color: var(--muted); }
 .post-list { max-width: 48rem; }
 .page-body { max-width: var(--measure); font-size: 1.08rem; padding-bottom: 2rem; }
 .page-body h2 { margin-top: 2em; }

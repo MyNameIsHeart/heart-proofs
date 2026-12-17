@@ -1,6 +1,7 @@
 ---
-title: "Proofs"
+title: "Mathematics in English"
 layout: bysubject
 aliases: ["/proofs/"]
+note: "This is a separate section, not a translation of the [Hebrew section](/hebrew/)"
 ---
-Proofs and Exercises
+Summaries, proofs and exercises

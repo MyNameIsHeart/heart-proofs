@@ -49,11 +49,11 @@ summaryLength = 40
 
 [menus]
   [[menus.main]]
-    name = "Proofs"
+    name = "Math in English"
     pageRef = "/english"
     weight = 10
   [[menus.main]]
-    name = "Summaries"
+    name = "Math in Hebrew"
     pageRef = "/hebrew"
     weight = 20
   [[menus.main]]
