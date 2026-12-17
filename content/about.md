@@ -4,6 +4,8 @@ title: "About"
 ---
 I study mathematics and computer science at HUJI, and I like pretty math proofs.
 
+The site has two math sections, one in Hebrew and one in English. Some proofs appear in both, but they are separate sections, not translations of each other; each page was originally written in the language you see it in.
+
 ## Credit and copyright
 
 Heart Proofs is a personal, non-commercial site run by a student.
