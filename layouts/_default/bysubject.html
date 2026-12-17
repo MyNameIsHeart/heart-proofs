@@ -14,7 +14,7 @@
 
 {{ with partial "folder-pages.html" . }}
 <ol class="compact-list top-level">
-  {{ range . }}<li{{ if eq .Params.lang "he" }} dir="rtl"{{ end }}><a href="{{ .RelPermalink }}"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></li>{{ end }}
+  {{ range . }}{{ partial "tree-row.html" . }}{{ end }}
 </ol>
 {{ end }}
 
