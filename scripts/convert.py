@@ -791,23 +791,41 @@ def previous_locations(tex_path: Path) -> list[tuple[str, str, str, str]]:
 CURRENT_URLS: set[str] = set()
 
 
-def keep_old_addresses(tex_path: Path, here: tuple[str, str, str, str], files: list[str]) -> list[str]:
+def keep_old_addresses(tex_path: Path, here: tuple[str, str, str, str], files: list[str]) -> tuple[list[str], list[Path]]:
     """Redirect the page's old URLs to it and keep its files (PDF, page images, .tex) at their old paths too,
-    so links in emails sent before a move still work. Returns the old page URLs for Hugo's aliases."""
-    aliases = []
+    so links in emails sent before a move still work. Returns the old page URLs for Hugo's aliases, and the
+    old folders of its files so that the images it shows can be kept there as well. The address of a cover
+    is the address of its folder."""
+    cover = tex_path.name == COVER
+    new_url = page_url(*here[:3], "" if cover else here[3])
+    new_dir = FILES_DIR / here[0] / here[1] / here[2]
+    aliases, old_dirs = [], []
     for section, subject, topic, slug in previous_locations(tex_path):
-        url = page_url(section, subject, topic, slug)
-        if url == page_url(*here) or url in CURRENT_URLS:
+        url = page_url(section, subject, topic, "" if cover else slug)
+        if url == new_url or url in CURRENT_URLS or url in aliases:
             continue
         aliases.append(url)
         old_dir = FILES_DIR / section / subject / topic
+        if old_dir != new_dir and old_dir not in old_dirs:
+            old_dirs.append(old_dir)
         for name in files:
-            src = FILES_DIR / here[0] / here[1] / here[2] / name
+            src = new_dir / name
             if src.is_file():
                 dst = old_dir / (slug + name[len(here[3]):])
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
-    return aliases
+    return aliases, old_dirs
+
+
+def keep_old_images(rel: str, images: list[str], old_dirs: list[Path]) -> None:
+    """Keep the images a moved page shows at their old paths too."""
+    for old_dir in old_dirs:
+        for inner in images:
+            src = FILES_DIR / rel / inner
+            if src.is_file():
+                dst = old_dir / inner
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
 
 
 COLOR_RE = re.compile(r'<(span|div) style="color: ([a-zA-Z]+)">')
@@ -839,7 +857,7 @@ def resolve_image(p: Path) -> Path:
     return p
 
 
-def copy_images(html: str, tex_dir: Path, rel: str) -> str:
+def copy_images(html: str, tex_dir: Path, rel: str, copied: list[str] | None = None) -> str:
     def repl(m: re.Match) -> str:
         src, attrs = m.group(1), m.group(2)
         wrap = ""
@@ -860,6 +878,8 @@ def copy_images(html: str, tex_dir: Path, rel: str) -> str:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(p, dst)
         scrub_image(dst)
+        if copied is not None:
+            copied.append(inner.as_posix())
         attrs = re.sub(r'\s*alt="image"', ' alt=""', attrs)
         cls = f' class="fig-wrap fig-{wrap}"' if wrap else ""
         return f'<img src="/files/{rel}/{inner.as_posix()}"{cls}{attrs}>'
@@ -888,7 +908,7 @@ def inline_gifs(html: str, tex_dir: Path) -> str:
     return GIFS_PARA_RE.sub(para, GIF_LINK_RE.sub(repl, html))
 
 
-def copy_asset(src: str, tex_dir: Path, rel: str) -> str | None:
+def copy_asset(src: str, tex_dir: Path, rel: str, copied: list[str] | None = None) -> str | None:
     """Copy a file referenced relative to the .tex into static/files and return its site URL."""
     if src.startswith(("http://", "https://", "/")):
         return src
@@ -904,6 +924,8 @@ def copy_asset(src: str, tex_dir: Path, rel: str) -> str | None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(p, dst)
     scrub_image(dst)
+    if copied is not None:
+        copied.append(inner.as_posix())
     return f"/files/{rel}/{inner.as_posix()}"
 
 
@@ -1334,7 +1356,7 @@ def convert_one(tex_path: Path, section: str, subject: str, topic: str, verbose:
                 previews = [f"/files/{rel}/{p.name}" for p in render_previews(dst, out_files, slug)]
 
     files = [url.rsplit("/", 1)[1] for url in [*links.values(), *previews]]
-    aliases = keep_old_addresses(tex_path, (section, subject, topic, slug), files)
+    aliases, old_dirs = keep_old_addresses(tex_path, (section, subject, topic, slug), files)
 
     lang = side.get("lang") or ("he" if is_hebrew(tex) else "")
     fm = [
@@ -1365,13 +1387,15 @@ def convert_one(tex_path: Path, section: str, subject: str, topic: str, verbose:
 
     out_dir = CONTENT_DIR / rel
     out_dir.mkdir(parents=True, exist_ok=True)
-    body = colorize(copy_images(inline_gifs(body, tex_path.parent), tex_path.parent, f"{rel}"))
+    images: list[str] = []
+    body = colorize(copy_images(inline_gifs(body, tex_path.parent), tex_path.parent, f"{rel}", images))
     if side.get("figure"):
-        fig_url = copy_asset(str(side["figure"]), tex_path.parent, rel)
+        fig_url = copy_asset(str(side["figure"]), tex_path.parent, rel, images)
         if fig_url:
             fig_side = "left" if str(side.get("figure_side", "")).lower() == "left" else "right"
             body = add_figure(body, fig_url, str(side.get("figure_alt", "")), str(side.get("figure_caption", "")), fig_side)
             fm.insert(-1, f"figure: {yaml_str(fig_url)}")
+    keep_old_images(rel, images, old_dirs)
     if cover:
         body = TOC_MARK_RE.sub("", body)
         out_path = out_dir / "_index.html"
@@ -1407,6 +1431,8 @@ def convert_one(tex_path: Path, section: str, subject: str, topic: str, verbose:
                 pfm.append(f"lang: {yaml_str(lang)}")
             if side.get("draft") is True:
                 pfm.append("draft: true")
+            if aliases:  # each part is reachable under the old address of its summary too
+                pfm.append(f"aliases: {json.dumps([f'{a}{i:02d}/' for a in aliases])}")
             pfm.append("---")
             (part_dir / f"{i:02d}.html").write_text("\n".join(pfm) + "\n" + chunk, encoding="utf-8")
         if verbose:
