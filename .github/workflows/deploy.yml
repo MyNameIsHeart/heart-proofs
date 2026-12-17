@@ -22,8 +22,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     env:
-      HUGO_VERSION: 0.134.3
-      HUGO_SHA256: 287e562749a7df45900e21d5dcb737f307a2b272cfc8aefef24255c3674a9793
+      HUGO_VERSION: 0.172.3
+      HUGO_SHA256: e11b3a4433f2812d7fbdb6f7ea87ab2cec47f76a06493b480a32f7201775c131
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
