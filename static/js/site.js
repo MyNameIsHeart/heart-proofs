@@ -152,3 +152,40 @@ document.querySelectorAll("nav.parts").forEach(function (nav) {
   btn.hidden = false;
   refresh();
 });
+
+// 5. Lists of math pages: the chips under the title show one kind of page at a time.
+document.querySelectorAll(".kind-filter").forEach(function (bar) {
+  var scope = bar.closest("main") || document;
+  var chips = Array.prototype.slice.call(bar.querySelectorAll(".kind-chip"));
+  var items = Array.prototype.slice.call(scope.querySelectorAll("[data-kind]"));
+  var folders = Array.prototype.slice.call(scope.querySelectorAll("details.part"));
+  var groups = Array.prototype.slice.call(scope.querySelectorAll(".subject-group"));
+  var jumps = Array.prototype.slice.call(scope.querySelectorAll(".subject-jump a"));
+  function has(el, kind) { return el.dataset.kind.split(" ").indexOf(kind) !== -1; }
+  function left(el) { return Array.prototype.filter.call(el.querySelectorAll("[data-kind]"), function (i) { return !i.hidden; }).length; }
+  function count(folder) { return folder.querySelector("summary .folder-count"); }
+  // A kind the page has none of gets no chip, and one kind alone needs no filter.
+  var kinds = chips.filter(function (chip) {
+    chip.hidden = !!chip.value && !items.some(function (i) { return has(i, chip.value); });
+    return chip.value && !chip.hidden;
+  });
+  if (kinds.length < 2) return;
+  folders.forEach(function (d) { var c = count(d); if (c) c.dataset.all = c.textContent; });
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var kind = chip.value;
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      items.forEach(function (i) { i.hidden = !!kind && !has(i, kind); });
+      // A folder left empty goes, one with matches opens and counts them.
+      folders.forEach(function (d) {
+        var c = count(d), n = left(d);
+        d.parentNode.hidden = !!kind && n === 0;
+        if (c) c.textContent = kind ? n : c.dataset.all;
+        if (kind && n) d.open = true;
+      });
+      groups.forEach(function (g) { g.hidden = !!kind && left(g) === 0; });
+      jumps.forEach(function (a) { var g = document.getElementById(decodeURIComponent(a.hash.slice(1))); a.hidden = !!g && g.hidden; });
+    });
+  });
+  bar.hidden = false;
+});

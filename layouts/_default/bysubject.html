@@ -9,6 +9,7 @@
   <h1>{{ if $isRoot }}{{ .Title }}{{ else }}{{ partial "section-name.html" . }}{{ end }}</h1>
   {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
   {{ with .Params.note }}<p class="lede-note">{{ . | markdownify | replaceRE `href="/` (printf `href="%s/` (strings.TrimSuffix "/" ("" | relURL))) | safeHTML }}</p>{{ end }}
+  {{ if $perSubject }}{{ partial "kind-filter.html" (dict "he" $he) }}{{ end }}
   {{ if not $isRoot }}{{ with .Params.subject }}{{ with index site.Data.subjects . }}{{ if eq $.Params.folder $.Params.subject }}{{ with .description }}<p class="lede">{{ . }}</p>{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
 </header>
 
