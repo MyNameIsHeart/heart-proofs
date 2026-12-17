@@ -1068,8 +1068,8 @@ def scrub_tex(tex: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", tex).strip() + "\n"
 
 
-JPEG_DROP = {0xE1, 0xED, 0xFE}  # APP1 (EXIF/XMP), APP13 (Photoshop/IPTC), COM
-PNG_DROP = {b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME"}
+JPEG_DROP = {0xE1, 0xEB, 0xED, 0xFE}  # APP1 (EXIF/XMP), APP11 (content credentials), APP13 (Photoshop/IPTC), COM
+PNG_DROP = {b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME", b"caBX"}  # caBX: content credentials
 
 
 def scrub_image(path: Path) -> bool:
