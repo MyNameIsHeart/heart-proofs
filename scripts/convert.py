@@ -52,6 +52,19 @@ DEFAULT_THEOREM_NAMES = {
     "propname": "Proposition",
 }
 
+# The kinds of a page are the letters that end its file name: 2026-11-23-definite-integral-questions-type-e.tex
+# is a page of exercises, and -type-se is both a summary and exercises. The ending is not part of the address.
+# A kind with no letter yet (a sample exam) gets its line here.
+KIND_LETTERS = {
+    "s": "summary",
+    "e": "exercise",
+    "q": "quiz",
+    "p": "proof",
+}
+TYPE_RE = re.compile(r"-type-([a-z]+)$", re.I)
+KIND_HELP = ("end the name with -type- and the letters of its kinds, for example -type-s or -type-se: "
+             + ", ".join(f"{letter} {kind}" for letter, kind in KIND_LETTERS.items()))
+
 SUMMARY_CHARS = 220
 COVER = "_index.tex"  # cover page of a summary kept as one .tex per lecture in the same folder
 
@@ -706,9 +719,28 @@ FILENAME_RE = re.compile(r"^(?:(\d{4}-\d{2}-\d{2})-)?(.+)$")
 
 
 def split_stem(stem: str) -> tuple[str | None, str]:
-    m = FILENAME_RE.match(stem)
+    """The date and the slug in a file name. The -type- ending that states the kinds is left out of the slug,
+    so it never reaches the address of the page or the names of its files."""
+    m = FILENAME_RE.match(TYPE_RE.sub("", stem))
     date_str, slug = m.group(1), m.group(2)
     return date_str, re.sub(r"[^a-z0-9-]+", "-", slug.lower()).strip("-")
+
+
+def page_kinds(tex_path: Path) -> tuple[list[str], str]:
+    """The kinds of a page, read from the ending of its file name, and what is wrong with that ending
+    (empty when nothing is). The order of the letters does not matter. A cover has no kind."""
+    if tex_path.name == COVER:
+        return [], ""
+    m = TYPE_RE.search(tex_path.stem)
+    if not m:
+        return [], "its name has no -type- ending"
+    letters = m.group(1).lower()
+    unknown = [c for c in dict.fromkeys(letters) if c not in KIND_LETTERS]
+    if unknown:
+        return [], f"{', '.join(unknown)} in its -type- ending is not a kind"
+    if len(set(letters)) != len(letters):
+        return [], "its -type- ending repeats a letter"
+    return [kind for letter, kind in KIND_LETTERS.items() if letter in letters], ""
 
 
 def locate(tex_path: Path) -> tuple[str, str, str, str] | None:
@@ -1253,6 +1285,9 @@ def convert_one(tex_path: Path, section: str, subject: str, topic: str, verbose:
 
     title = side.get("title") or meta.get("title") or slug.replace("-", " ").title()
     author = side.get("author") or meta.get("author", "")
+    kinds, problem = page_kinds(tex_path)
+    if problem:
+        print(f"  ! {tex_path.name} is built with no kind: {problem}; {KIND_HELP}", file=sys.stderr)
 
     date = None
     if "date" in side:
@@ -1301,6 +1336,7 @@ def convert_one(tex_path: Path, section: str, subject: str, topic: str, verbose:
         f"topic: {yaml_str(topic)}",
         f"summary: {yaml_str(summary)}",
         f"tags: [{', '.join(yaml_str(t) for t in tags)}]",
+        f"kinds: {json.dumps(kinds)}",
     ]
     if author:
         fm.append(f"author: {yaml_str(author)}")
@@ -1354,6 +1390,7 @@ def convert_one(tex_path: Path, section: str, subject: str, topic: str, verbose:
                 f"subject: {yaml_str(subject)}",
                 f"topic: {yaml_str(topic)}",
                 f"weight: {i}",
+                f"kinds: {json.dumps(kinds)}",
                 "part: true",
                 f"toc: {json.dumps(toc_of(chunk), ensure_ascii=False)}",
             ]
