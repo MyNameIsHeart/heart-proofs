@@ -10,7 +10,7 @@
 {{- if $inCourse }}
 {{- with $subs }}
 <ol class="parts-list folders">
-  {{ range .ByTitle }}
+  {{ range (where . "Weight" "gt" 0).ByWeight | append (where . "Weight" "eq" 0).ByTitle }}
   {{- $name := partial "section-name.html" . }}
   {{- $he := findRE `\p{Hebrew}` $name 1 }}
   <li>

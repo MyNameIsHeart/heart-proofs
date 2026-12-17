@@ -1405,8 +1405,9 @@ def write_section_indexes(base: Path, section: str) -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         folder = d.name
         title = folder_title(folder)
+        side = parse_sidecar(d / "_index.yaml")
         # Old addresses that should lead to this folder page, e.g. of a collection cover that was removed.
-        aliases = parse_sidecar(d / "_index.yaml").get("aliases") or []
+        aliases = side.get("aliases") or []
         if isinstance(aliases, str):
             aliases = [aliases]
         out.write_text(
@@ -1415,6 +1416,8 @@ def write_section_indexes(base: Path, section: str) -> None:
             "layout: bysubject\n"
             f"folder: {yaml_str(folder)}\n"
             f"subject: {yaml_str(rel.parts[0])}\n"
+            # Its place among the folders of a course; folders without one follow, by name.
+            + (f"weight: {side['weight']}\n" if side.get("weight") else "")
             + (f"aliases: {json.dumps(aliases)}\n" if aliases else "")
             + "---\n"
         )
