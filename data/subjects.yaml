@@ -9,6 +9,10 @@ real-analysis:
     chapter-3-the-improper-integral: "פרק שלישי: האינטגרל המוכלל"
     chapter-4-numerical-series: "פרק רביעי: טורי מספרים"
     chapter-5-sequences-and-series-of-functions: "פרק חמישי: סדרות וטורים של פונקציות"
+  he:
+    name: "חשבון אינפיניטסימלי"
+    topics:
+      huji-infinitesimal-calculus-2: "חשבון אינפיניטסימלי 2"
 measure-theory:
   name: Measure Theory
 dast:
@@ -21,3 +25,8 @@ linear-algebra:
     linear-algebra-done-right-by-axler: Linear Algebra Done Right by Axler
     chapter-1-vector-spaces: "Chapter 1: Vector Spaces"
     chapter-2-finite-dimensional-vector-spaces: "Chapter 2: Finite-Dimensional Vector Spaces"
+  he:
+    name: "אלגברה ליניארית"
+    topics:
+      huji-linear-algebra-1: "אלגברה ליניארית 1"
+      huji-linear-algebra-2: "אלגברה ליניארית 2"

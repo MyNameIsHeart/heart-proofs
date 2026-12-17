@@ -3,10 +3,12 @@
 {{- with $p.Params.folder -}}
   {{- $subject := $p.Params.subject -}}
   {{- with index site.Data.subjects $subject -}}
+    {{- $names := . -}}
+    {{- with $p.FirstSection.Params.lang }}{{ with index $names . }}{{ $names = merge $names . }}{{ end }}{{ end -}}
     {{- if eq $subject $p.Params.folder -}}
-      {{- $name = .name -}}
+      {{- $name = $names.name -}}
     {{- else -}}
-      {{- with .topics }}{{ with index . $p.Params.folder }}{{ $name = . }}{{ end }}{{ end -}}
+      {{- with $names.topics }}{{ with index . $p.Params.folder }}{{ $name = . }}{{ end }}{{ end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
