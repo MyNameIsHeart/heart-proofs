@@ -32,18 +32,21 @@
     </div>
     {{ end }}
     <ol class="parts-list">
+      {{- /* A lecture is a document of its own, with its own source file and date, and its row shows the date.
+             A part cut from one long summary has only the date of the whole, which the page header shows. */}}
       {{ range . }}
       {{ $part := . }}
+      {{ $dated := .Params.tex }}
       <li>
         {{ with .Params.toc }}
         <details class="part">
-          <summary><a class="part-link" href="{{ $part.RelPermalink }}">{{ $part.Title }}</a></summary>
+          <summary><a class="part-link" href="{{ $part.RelPermalink }}">{{ $part.Title }}</a>{{ if $dated }} <time datetime="{{ $part.Date.Format "2006-01-02" }}">{{ $part.Date.Format "2 Jan 2006" }}</time>{{ end }}</summary>
           <ul class="part-toc">
             {{ range . }}<li class="toc-l{{ .level }}"><a href="{{ $part.RelPermalink }}#{{ .id }}">{{ .text }}</a></li>{{ end }}
           </ul>
         </details>
         {{ else }}
-        <p class="part-solo"><a class="part-link" href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+        <p class="part-solo"><a class="part-link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if $dated }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ end }}</p>
         {{ end }}
       </li>
       {{ end }}

@@ -283,7 +283,7 @@ th { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; let
 .parts-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
 .parts-list > li { margin: 0; border-bottom: 1px solid var(--border); }
 .part-link { font-weight: 600; }
-.part-solo { margin: 0; padding: 0.55rem 0.3rem; }
+.part-solo { display: flex; align-items: baseline; gap: 0.6rem; margin: 0; padding: 0.55rem 0.3rem; }
 .part > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 0.6rem; padding: 0.55rem 0.3rem; border-radius: var(--radius); }
 .part > summary::-webkit-details-marker { display: none; }
 .part > summary:hover { background: var(--bg-2); }
@@ -291,6 +291,8 @@ th { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; let
 .part[open] > summary::before { transform: rotate(45deg); border-color: var(--accent); }
 [lang="he"] .part > summary::before, [lang="ar"] .part > summary::before { transform: rotate(135deg); }
 [lang="he"] .part[open] > summary::before, [lang="ar"] .part[open] > summary::before { transform: rotate(45deg); }
+.part > summary > time, .part-solo > time { flex: none; margin-left: auto; color: var(--muted); font-family: var(--sans); font-size: 0.8rem; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+[lang="he"] .part > summary > time, [lang="he"] .part-solo > time { margin-left: 0; margin-right: auto; }
 .parts.tree { margin: 0; max-width: 48rem; }
 .parts.tree > .parts-head { flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0; }
 .parts.tree > .parts-head:has(> :not([hidden])) { margin-bottom: 1.8rem; }
