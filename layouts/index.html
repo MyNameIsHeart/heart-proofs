@@ -15,22 +15,15 @@
 {{ $other := where $posts "Section" "not in" site.Params.mathSections }}
 <div class="home-grid">
   <div class="latest-col">
+  {{ range $section := site.Params.mathSections }}
+  {{ with where $math "Section" $section }}
   <section class="latest">
-    {{ $latestProofs := where $math "Section" "english" }}
-    {{ with $t.latest_math_heading }}<h2>{{ . }}{{ partial "lang-tags.html" $latestProofs }}</h2>{{ end }}
-    {{ range first 4 $latestProofs }}
-      {{ partial "card.html" . }}
-    {{ else }}
-      {{ with $t.empty }}<p class="muted">{{ . }}</p>{{ end }}
-    {{ end }}
-  </section>
-  {{ with where $math "Section" "hebrew" }}
-  <section class="latest">
-    {{ with $t.latest_summaries_heading }}<h2>{{ . }}{{ partial "lang-tags.html" (where $math "Section" "hebrew") }}</h2>{{ end }}
-    {{ range first 4 . }}
+    {{ with index $t.latest_headings $section }}<h2><a href="{{ printf "%s/" $section | relURL }}">{{ . }}</a></h2>{{ end }}
+    {{ range first 3 . }}
       {{ partial "card.html" . }}
     {{ end }}
   </section>
+  {{ end }}
   {{ end }}
   {{ with $other }}
   <section class="latest">
@@ -42,31 +35,29 @@
   {{ end }}
   </div>
   <aside class="sidebar">
-    {{ $subjects := slice }}{{ $seen := slice }}
-    {{ range site.Params.mathSections }}{{ with site.GetPage (printf "/%s" .) }}{{ range .Sections.ByTitle }}{{ if not (in $seen .Params.folder) }}{{ $subjects = $subjects | append . }}{{ $seen = $seen | append .Params.folder }}{{ end }}{{ end }}{{ end }}{{ end }}
-    {{ with $subjects }}
-    <section>
-      {{ with $t.subjects_heading }}<h2>{{ . }}{{ partial "lang-tags.html" (where $posts "Section" "english") }}</h2>{{ end }}
+    {{ range site.Params.mathSections }}
+    {{ with site.GetPage (printf "/%s" .) }}
+    {{ $root := . }}
+    <section{{ if eq .Params.lang "he" }} lang="he" dir="rtl"{{ end }}>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       <ul class="subject-list">
-        {{ range . }}{{ $s := . }}<li><a href="{{ .RelPermalink }}">{{ partial "section-name.html" . }}</a> <span class="count">{{ $n := len (where (where $posts "Section" $s.Section) "Params.subject" $s.Params.folder) }}{{ if eq $s.Section "hebrew" }}{{ $n = add $n (len (where $sums "Params.subject" $s.Params.folder)) }}{{ end }}{{ $n }}</span></li>{{ end }}
+        {{ range .Sections.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ partial "section-name.html" . }}</a> <span class="count">{{ len (where (where $math "Section" $root.Section) "Params.subject" .Params.folder) }}</span></li>{{ end }}
       </ul>
-      {{ with $t.stats }}<p class="muted small stats-line">{{ printf . (len (where $posts "Section" "english")) (len $subjects) }}</p>{{ end }}
     </section>
+    {{ end }}
     {{ end }}
     {{ with $t.all_math }}
     <section class="all-math">
       <ul class="subject-list">
-        <li><span><a href="{{ "math/" | relURL }}">{{ . }}</a>{{ partial "lang-tags.html" $math }}</span> <span class="count">{{ len $math }}</span></li>
-        {{ with $t.all_summaries }}<li><span><a href="{{ "hebrew/" | relURL }}">{{ . }}</a>{{ partial "lang-tags.html" (where $math "Section" "hebrew") }}</span> <span class="count">{{ len (where $math "Section" "hebrew") }}</span></li>{{ end }}
+        <li><a href="{{ "math/" | relURL }}">{{ . }}</a> <span class="count">{{ len $math }}</span></li>
       </ul>
     </section>
     {{ end }}
     {{ with $t.elsewhere }}
     <section>
-      {{ $else := slice }}{{ range $t.elsewhere }}{{ with site.GetPage .url }}{{ if .IsSection }}{{ $else = $else | append .RegularPages }}{{ else }}{{ $else = $else | append . }}{{ end }}{{ end }}{{ end }}
-      {{ with $t.elsewhere_heading }}<h2>{{ . }}{{ partial "lang-tags.html" $else }}</h2>{{ end }}
+      {{ with $t.elsewhere_heading }}<h2>{{ . }}</h2>{{ end }}
       <ul class="plain-list">
-        {{ range . }}<li><a href="{{ .url | relURL }}">{{ .label }}</a></li>{{ end }}
+        {{ range . }}{{ $pages := slice }}{{ with site.GetPage .url }}{{ if .IsSection }}{{ $pages = .RegularPagesRecursive }}{{ else }}{{ $pages = slice . }}{{ end }}{{ end }}<li><a href="{{ .url | relURL }}">{{ .label }}</a>{{ partial "lang-tags.html" $pages }}</li>{{ end }}
       </ul>
     </section>
     {{ end }}

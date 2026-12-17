@@ -94,11 +94,13 @@ th { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; let
 .hero-body p:last-child { margin-bottom: 0; }
 .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem 4rem; padding: 2rem 0 3rem; }
 .home-grid h2 { margin-top: 0; font-size: 1.1rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.home-grid h2 a { color: inherit; }
+.home-grid h2 a:hover { color: var(--accent); text-decoration: none; }
 .sidebar section { margin-bottom: 2rem; }
+.sidebar [lang="he"] h2 { font-size: 1.2rem; text-transform: none; letter-spacing: 0; }
 .subject-list, .plain-list { list-style: none; padding: 0; margin: 0; }
 .subject-list li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0; border-bottom: 1px solid var(--border); }
 .all-math { margin-bottom: 2rem; }
-.stats-line { margin: 0.7rem 0 0; }
 .plain-list li { padding: 0.3rem 0; }
 .more { font-family: var(--sans); font-size: 0.9rem; }
 @media (max-width: 760px) {
@@ -403,4 +405,4 @@ main { padding-bottom: 4rem; }
 .page-toc .toc-row a:hover, .page-toc .toc-row a:focus-visible { color: var(--accent); }
 .page-toc .folders .compact-list li.toc-l4 { padding-inline-start: var(--tree-indent); }
 .page-toc .folders .compact-list li.toc-l5 { padding-inline-start: calc(var(--tree-indent) * 2); }
-.lang-tag { display: inline-block; margin-inline-start: 0.45em; padding: 0.1em 0.5em; border: 1px solid var(--border); border-radius: 999px; font-size: 0.68em; font-weight: 500; letter-spacing: 0.08em; vertical-align: 0.15em; }
+.lang-tag { display: inline-block; font-family: var(--sans); margin-inline-start: 0.45em; padding: 0.1em 0.5em; border: 1px solid var(--border); border-radius: 999px; font-size: 0.68em; font-weight: 500; letter-spacing: 0.08em; vertical-align: 0.15em; }
