@@ -47,9 +47,10 @@
     {{ end }}
     {{ end }}
     {{ with $t.all_math }}
+    {{ $pages := 0 }}{{ range site.Params.mathSections }}{{ with site.GetPage (printf "/%s" .) }}{{ $pages = add $pages (len .RegularPagesRecursive) }}{{ end }}{{ end }}
     <section class="all-math">
       <ul class="subject-list">
-        <li><a href="{{ "math/" | relURL }}">{{ . }}</a> <span class="count">{{ len $math }}</span></li>
+        <li><a href="{{ "math/" | relURL }}">{{ . }}</a> <span class="count">{{ $pages }}</span></li>
       </ul>
     </section>
     {{ end }}
