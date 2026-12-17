@@ -26,6 +26,9 @@ MATH_DELIMS = re.compile(r"\\[()\[\]]")
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 CRUMB_SEP = " › "
 
+# A push is expected to publish a page or two. More emails than this in one run are most likely a mistake
+# (files moved and edited together, a big merge), so nothing is created or sent and the run fails.
+MAX_SENDS = 3
 KIND_LABEL = {"proofs": "New proof", "summaries": "New summary"}
 BUTTON = {"proofs": "Download PDF", "summaries": "Read the summary"}
 READ_ONLINE = "Read on the site"
@@ -251,6 +254,10 @@ def main() -> int:
                 (out / name).write_text(job["campaign"]["emails"][0]["content"], encoding="utf-8")
                 print(f"notify: wrote {out / name}", file=sys.stderr)
         print(json.dumps(jobs, indent=2, ensure_ascii=False))
+        sends = sum(1 for job in jobs if job["mode"] == "send")
+        if sends > MAX_SENDS:
+            print(f"notify: {sends} emails in one run, more than {MAX_SENDS}: a real run would send nothing and fail",
+                  file=sys.stderr)
         return 0
     if not jobs:
         print("notify: nothing to send")
@@ -267,6 +274,12 @@ def main() -> int:
     names = existing_names(token)
     groups = group_ids(token)
     failed = 0
+    sends = [job for job in jobs if job["mode"] == "send" and job["campaign"]["name"] not in names]
+    if len(sends) > MAX_SENDS:
+        print(f"notify: {len(sends)} emails in one run, more than {MAX_SENDS}: nothing was created or sent.", file=sys.stderr)
+        for job in sends:
+            print(f"notify: held {job['campaign']['name']}", file=sys.stderr)
+        return 1
     for job in jobs:
         campaign = job["campaign"]
         if campaign["name"] in names:
