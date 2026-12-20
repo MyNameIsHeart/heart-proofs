@@ -1,0 +1,1245 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\makeatletter
+\theoremstyle{definition}
+\newtheorem*{defn*}{\protect\definitionname}
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{definition}
+\newtheorem*{problem*}{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+\theoremstyle{plain}
+\newtheorem*{lem*}{\protect\lemmaname}
+\theoremstyle{remark}
+\newtheorem*{claim*}{\protect\claimname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\claimname}{Claim}}
+\addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
+\addto\captionsenglish{\renewcommand{\lemmaname}{Lemma}}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\claimname}{טענה}}
+\addto\captionshebrew{\renewcommand{\definitionname}{הגדרה}}
+\addto\captionshebrew{\renewcommand{\lemmaname}{למה}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\claimname}{טענה}
+\providecommand{\definitionname}{הגדרה}
+\providecommand{\lemmaname}{למה}
+\providecommand{\problemname}{בעיה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{אלגברה ליניארית \L{$2$} - הרצאה \L{$13$}}
+\author{נעם לב}
+\date{\L{$25.11.2026$}}
+
+\maketitle
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\begin{center}
+האוניברסיטה העברית \textbar{} אלגברה ליניארית ){\beginL 2\endL}( -
+\L{$80135$} \textbar{} סמסטר{\small{} }{\beginL 2027\endL}{\small{} }א'
+)תשפ\textquotedblleft ז א'( \textbar{} מרצה: פרופסור יבגני סטרחוב
+\textbar{} מתרגל: מר לזר גוטרמן
+\par\end{center}%
+\end{minipage}}
+\begin{center}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\par\end{center}
+
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+
+\section{הקדמה לנושא העתקות לינאריות במרחבי מכפלה פנימית}
+
+בהרצאה \L{$12$} סיימנו את המבוא למרחבי מכפלה פנימית. בהרצאה הזו מתחילים
+את הנושא הבא: העתקות לינאריות במרחבי מכפלה פנימית.
+
+המושג המרכזי של ההרצאה הוא ההעתקה הצמודה \L{$T^{*}$} של ה\textquotedblright ל
+\L{$T$}.
+
+נגדיר את \L{$T^{*}$} ונוכיח שהיא קיימת ויחידה, נוכיח שהיא ה\textquotedblright ל,
+נמצא את המטריצה המייצגת שלה בהינתן המטריצה המייצגת של \L{$T$}, ונוכיח
+תכונות שלה.
+
+\part{ההעתקה הצמודה}
+
+\section{הגדרה - העתקה צמודה \L{$(\text{Adjoint of a linear transformation})$}}
+\begin{defn*}
+יהיו \L{$(V,\langle\cdot,\cdot\rangle_{V})$} ו-\L{$(W,\langle\cdot,\cdot\rangle_{W})$}
+מרחבי מכפלה פנימית מעל אותו שדה \L{$\mathbb{F}$} )כאשר \L{$\mathbb{F}=\mathbb{R}$}
+או \L{$\mathbb{F}=\mathbb{C}$}( כך ש- \L{%
+\[
+\dim V=n\geq1,\quad\dim W=m\geq1
+\]
+}%
+ותהי \L{$T\in\mathcal{L}(V,W)$}.
+
+העתקה \L{$T^{*}:W\rightarrow V$} נקראת העתקה צמודה של \L{$T$} אם
+מתקיים התנאי הבא: \L{%
+\[
+(*)\quad\forall v\in V,\ \forall\omega\in W:\quad\langle T\left(v\right),\omega\rangle_{W}=\langle v,T^{*}\left(\omega\right)\rangle_{V}
+\]
+}%
+\end{defn*}
+\begin{rem*}
+לפעמים כותבים \L{$Tv$} במקום \L{$T(v)$} ו-\L{$T^{*}\omega$} במקום
+\L{$T^{*}(\omega)$}.
+\end{rem*}
+\begin{rem*}
+\L{$T$} היא ה\textquotedblright ל בין שני מרחבי מכפלה פנימית שהם
+לא בהכרח שווים.
+
+לכן \L{$T$} היא לא אופרטור, ויש ב-\L{$(*)$} שתי מכפלות פנימיות.
+
+באגף שמאל שני הוקטורים ב-\L{$W$} והמכפלה היא של \L{$(W,\langle\cdot,\cdot\rangle_{W})$}. 
+
+באגף ימין שני הוקטורים ב-\L{$V$} והמכפלה היא של \L{$(V,\langle\cdot,\cdot\rangle_{V})$}. 
+\end{rem*}
+\begin{rem*}
+ההגדרה לא אומרת שבהכרח יש העתקה כזו.
+
+עולות ממנה השאלות:
+
+)א( האם קיימת העתקה \L{$T^{*}:W\rightarrow V$} המקיימת את \L{$(*)$}?
+
+)ב( בהינתן \L{$T$}, האם \L{$T^{*}$} יחידה?
+
+התשובות לא נובעות ישר מההגדרה, והמשפט הבא עונה על שתיהן.
+
+בשלב הזה גם לא דורשים ש-\L{$T^{*}$} תהיה לינארית: מדברים על פונקציה
+כלשהי מ-\L{$W$} ל-\L{$V$}. 
+\end{rem*}
+\begin{rem*}
+ההעתקה הצמודה מאפשרת לסווג העתקות לינאריות ולומר יותר על הערכים העצמיים
+שלהן. למשל, נוכיח בהמשך שאם ה\textquotedblright ל צמודה לעצמה אז הערכים
+העצמיים שלה ממשיים. 
+\end{rem*}
+
+\section{משפט - קיום ויחידות של ההעתקה הצמודה}
+\begin{thm*}
+יהיו \L{$(V,\langle\cdot,\cdot\rangle_{V})$} ו-\L{$(W,\langle\cdot,\cdot\rangle_{W})$}
+מרחבי מכפלה פנימית מעל אותו שדה \L{$\mathbb{F}$} כך ש- \L{%
+\[
+\dim V=n\geq1,\quad\dim W=m\geq1
+\]
+}%
+ותהי \L{$T\in\mathcal{L}(V,W)$}.
+
+אז קיימת העתקה \L{$T^{*}:W\rightarrow V$} המקיימת את התנאי \L{$(*)$},
+והיא יחידה. 
+\end{thm*}
+\begin{rem*}
+מעכשיו אפשר לדבר על ה-העתקה ה-צמודה של \L{$T$}. 
+\end{rem*}
+\begin{rem*}
+יבגני: זה משפט נוח לתת במבחן.
+
+הוא מבוסס על משפט אחר )משפט ההצגה של ריס(, אין בו חישובים, יש בו כמה
+נקודות לוגיות שצריך לשים לב אליהן, וקל לבדוק אותו.
+
+הנקודה החשובה בהוכחת היחידות: חייבים לכתוב שהשוויון מתקיים לכל \L{$v\in V$}.
+
+זה מה שמאפשר לבחור את \L{$v$} כרצוננו. 
+\end{rem*}
+\begin{proof}
+שלבים \L{$1$} עד \L{$3$} מוכיחים קיום ושלב \L{$4$} מוכיח יחידות.
+
+1. יהי \L{$\omega\in W$}. נרצה להגדיר את \L{$T^{*}(\omega)$}, כלומר
+לקבוע לאיזה וקטור ב-\L{$V$} ההעתקה \L{$T^{*}$} מעבירה את \L{$\omega$}.
+
+\L{$\omega$} כלשהו, לכן אם נצליח, נקבל פונקציה מ-\L{$W$} ל-\L{$V$}.
+
+2. נגדיר פונקציה \L{$\varphi_{\omega}:V\rightarrow\mathbb{F}$} על
+ידי \L{%
+\[
+\forall v\in V:\quad\varphi_{\omega}(v)\overset{\text{def}}{=}\langle T(v),\omega\rangle_{W}
+\]
+}%
+נרצה להוכיח ש-\L{$\varphi_{\omega}$} הוא פונקציונל לינארי )הרצאה
+\L{$11$}(, כלומר \L{$\varphi_{\omega}\in\mathcal{L}(V,\mathbb{F})$}.
+
+יהיו \L{$v_{1},v_{2},v\in V$} ו-\L{$\alpha\in\mathbb{F}$}. אז \L{%
+\begin{align*}
+\varphi_{\omega}(v_{1}+v_{2}) & =\langle T(v_{1}+v_{2}),\omega\rangle_{W}\underset{(1)}{=}\langle T(v_{1})+T(v_{2}),\omega\rangle_{W}\\
+ & \underset{(2)}{=}\langle T(v_{1}),\omega\rangle_{W}+\langle T(v_{2}),\omega\rangle_{W}=\varphi_{\omega}(v_{1})+\varphi_{\omega}(v_{2})
+\end{align*}
+}%
+\L{%
+\begin{align*}
+\varphi_{\omega}(\alpha v) & =\langle T(\alpha v),\omega\rangle_{W}\underset{(1)}{=}\langle\alpha T(v),\omega\rangle_{W}\\
+ & \underset{(3)}{=}\alpha\langle T(v),\omega\rangle_{W}=\alpha\varphi_{\omega}(v)
+\end{align*}
+}%
+
+\L{$(1)$} \L{$T$} לינארית.
+
+\L{$(2)$} אדיטיביות ברכיב הראשון.
+
+\L{$(3)$} הומוגניות ברכיב הראשון.
+
+3. \L{$(V,\langle\cdot,\cdot\rangle_{V})$} מרחב מכפלה פנימית כך ש-
+\L{$\dim V=n\geq1$} ו-\L{$\varphi_{\omega}\in\mathcal{L}(V,\mathbb{F})$},
+לכן לפי משפט ההצגה של ריס )הרצאה \L{$11$}( קיים \L{$u\in V$} יחיד,
+התלוי רק ב-\L{$\varphi_{\omega}$}, כך ש- \L{%
+\[
+\forall v\in V:\quad\varphi_{\omega}(v)=\langle v,u\rangle_{V}
+\]
+}%
+\L{$u$} נמצא ב-\L{$V$} ולא ב-\L{$W$}, כי \L{$\varphi_{\omega}$}
+מוגדר על \L{$V$} ומשפט ההצגה של ריס מופעל במרחב \L{$V$}.
+
+\L{$\varphi_{\omega}$} תלוי רק ב-\L{$\omega$} )ההעתקה \L{$T$} קבועה(,
+לכן גם \L{$u$} תלוי רק ב-\L{$\omega$}.
+
+בנוסף \L{$u$} יחיד, כלומר אין דרך אחרת לבחור אותו. לכן אפשר להגדיר
+\L{%
+\[
+T^{*}(\omega)\overset{\text{def}}{=}u
+\]
+}%
+\L{$\omega\in W$} היה כלשהו, לכן הגדרנו פונקציה \L{$T^{*}:W\rightarrow V$}.
+
+לפי הבנייה, לכל \L{$v\in V$} ולכל \L{$\omega\in W$}: \L{%
+\[
+\langle T(v),\omega\rangle_{W}=\varphi_{\omega}(v)=\langle v,T^{*}(\omega)\rangle_{V}
+\]
+}%
+כלומר \L{$T^{*}$} מקיימת את \L{$(*)$}, והוכחנו קיום.
+
+4. נניח שיש שתי העתקות \L{$T^{*}:W\rightarrow V$} ו-\L{$\tilde{T}^{*}:W\rightarrow V$}
+שמקיימות את \L{$(*)$}, כלומר \L{%
+\[
+\forall v\in V,\ \forall\omega\in W:\quad\langle T(v),\omega\rangle_{W}=\langle v,T^{*}(\omega)\rangle_{V}
+\]
+}%
+\L{%
+\[
+\forall v\in V,\ \forall\omega\in W:\quad\langle T(v),\omega\rangle_{W}=\langle v,\tilde{T}^{*}(\omega)\rangle_{V}
+\]
+}%
+נרצה להוכיח ש- \L{$T^{*}=\tilde{T}^{*}$}.
+
+נחסר את השוויון השני מהראשון. לכל \L{$v\in V$} ולכל \L{$\omega\in W$}:
+\L{%
+\[
+0=\langle v,T^{*}(\omega)\rangle_{V}-\langle v,\tilde{T}^{*}(\omega)\rangle_{V}\underset{(4)}{=}\langle v,T^{*}(\omega)-\tilde{T}^{*}(\omega)\rangle_{V}
+\]
+}%
+
+\L{$(4)$} אדיטיביות והומוגניות-צמודה ברכיב השני )הצמוד של \L{$-1$}
+הוא \L{$-1$}(.
+
+יהי \L{$\omega\in W$}. השוויון נכון לכל \L{$v\in V$}, לכן אפשר לבחור
+\L{%
+\[
+v=T^{*}(\omega)-\tilde{T}^{*}(\omega)
+\]
+}%
+ונקבל \L{%
+\[
+\langle T^{*}(\omega)-\tilde{T}^{*}(\omega),\ T^{*}(\omega)-\tilde{T}^{*}(\omega)\rangle_{V}=0
+\]
+}%
+זו הנורמה בריבוע של הוקטור \L{$T^{*}(\omega)-\tilde{T}^{*}(\omega)$},
+ולפי אקסיומת הודאות \L{%
+\[
+T^{*}(\omega)-\tilde{T}^{*}(\omega)=0_{V}
+\]
+}%
+\L{%
+\[
+\therefore\quad\forall\omega\in W:\quad T^{*}(\omega)=\tilde{T}^{*}(\omega)
+\]
+}%
+כלומר \L{$T^{*}=\tilde{T}^{*}$}, כנדרש. 
+\end{proof}
+
+\subsection{המחשה}
+\begin{center}
+\L{\includegraphics[scale=0.25]{lecture13-fig1-adjoint}} 
+\par\end{center}
+
+\L{$T$} מעבירה וקטורים מ-\L{$V$} ל-\L{$W$}, ו-\L{$T^{*}$} בכיוון
+ההפוך.
+
+היא מעבירה כל \L{$\omega\in W$} לוקטור \L{$u\in V$} שמשפט ההצגה
+של ריס נותן עבור הפונקציונל \L{$\varphi_{\omega}$}.
+
+\section{דוגמה - חישוב \L{$T^{*}$} עבור \L{$T:\mathbb{R}^{3}\rightarrow\mathbb{R}^{2}$}}
+\begin{problem*}
+\L{%
+\[
+V=\mathbb{R}^{3},\quad W=\mathbb{R}^{2}
+\]
+}%
+עם המכפלות הפנימיות \L{%
+\[
+\langle(x_{1},x_{2},x_{3}),(y_{1},y_{2},y_{3})\rangle_{V}=x_{1}y_{1}+x_{2}y_{2}+x_{3}y_{3}
+\]
+}%
+\L{%
+\[
+\langle(x_{1},x_{2}),(y_{1},y_{2})\rangle_{W}=x_{1}y_{1}+x_{2}y_{2}
+\]
+}%
+נגדיר \L{$T:\mathbb{R}^{3}\rightarrow\mathbb{R}^{2}$} על ידי \L{%
+\[
+T\left((x_{1},x_{2},x_{3})\right)=(x_{1}-x_{3},\ x_{2}+x_{1})
+\]
+}%
+אז \L{$T\in\mathcal{L}(\mathbb{R}^{3},\mathbb{R}^{2})$}.
+
+חשבו את \L{$T^{*}$}. 
+\end{problem*}
+\begin{sol*}
+1. \L{$\mathbb{R}^{3}$} ו-\L{$\mathbb{R}^{2}$} עם המכפלות הפנימיות
+האלה הם מרחבי מכפלה פנימית מעל \L{$\mathbb{R}$} )הרצאה \L{$9$}(
+ו-\L{$T\in\mathcal{L}(\mathbb{R}^{3},\mathbb{R}^{2})$}.
+
+לכן לפי המשפט על קיום ויחידות של ההעתקה הצמודה קיימת \L{$T^{*}:\mathbb{R}^{2}\rightarrow\mathbb{R}^{3}$}
+יחידה כך ש- \L{%
+\[
+\forall v\in\mathbb{R}^{3},\ \forall\omega\in\mathbb{R}^{2}:\quad\langle T(v),\omega\rangle_{\mathbb{R}^{2}}=\langle v,T^{*}(\omega)\rangle_{\mathbb{R}^{3}}
+\]
+}%
+יהיו \L{$v=(x_{1},x_{2},x_{3})\in\mathbb{R}^{3}$} ו-\L{$\omega=(y_{1},y_{2})\in\mathbb{R}^{2}$}.
+
+נחשב את אגף שמאל: \L{%
+\begin{align*}
+\langle T(v),\omega\rangle_{\mathbb{R}^{2}} & =\langle(x_{1}-x_{3},\ x_{2}+x_{1}),(y_{1},y_{2})\rangle_{\mathbb{R}^{2}}\\
+ & =y_{1}(x_{1}-x_{3})+y_{2}(x_{2}+x_{1})
+\end{align*}
+}%
+
+\textcolor{teal}{יבגני: המרחב ממשי, לכן אין כאן צמודים וסדר הגורמים
+לא משנה.}
+
+2. \L{$T^{*}(\omega)$} הוא וקטור ב-\L{$\mathbb{R}^{3}$}. נסמן \L{%
+\[
+T^{*}(\omega)=(z_{1},z_{2},z_{3})
+\]
+}%
+ונחשב את אגף ימין: \L{%
+\[
+\langle v,T^{*}(\omega)\rangle_{\mathbb{R}^{3}}=\langle(x_{1},x_{2},x_{3}),(z_{1},z_{2},z_{3})\rangle_{\mathbb{R}^{3}}=x_{1}z_{1}+x_{2}z_{2}+x_{3}z_{3}
+\]
+}%
+
+3. שני האגפים שווים, לכן עם שלב \L{$1$} נקבל \L{%
+\begin{align*}
+x_{1}z_{1}+x_{2}z_{2}+x_{3}z_{3} & =y_{1}(x_{1}-x_{3})+y_{2}(x_{2}+x_{1})\\
+ & =x_{1}y_{1}-x_{3}y_{1}+x_{2}y_{2}+x_{1}y_{2}\\
+ & =x_{1}(y_{1}+y_{2})+x_{2}y_{2}+x_{3}(-y_{1})
+\end{align*}
+}%
+\L{$(z_{1},z_{2},z_{3})=T^{*}(\omega)$} תלוי רק ב-\L{$\omega$},
+והשוויון נכון לכל \L{$x_{1},x_{2},x_{3}\in\mathbb{R}$}.
+
+נציב \L{$(x_{1},x_{2},x_{3})=(1,0,0)$} ונקבל \L{%
+\[
+z_{1}=y_{1}+y_{2}
+\]
+}%
+נציב \L{$(x_{1},x_{2},x_{3})=(0,1,0)$} ונקבל \L{%
+\[
+z_{2}=y_{2}
+\]
+}%
+נציב \L{$(x_{1},x_{2},x_{3})=(0,0,1)$} ונקבל \L{%
+\[
+z_{3}=-y_{1}
+\]
+}%
+\L{%
+\[
+\therefore\quad T^{*}\left((y_{1},y_{2})\right)=(y_{1}+y_{2},\ y_{2},\ -y_{1})
+\]
+}%
+\end{sol*}
+\begin{rem*}
+ברשומות של יבגני הדוגמה היא עם ה\textquotedblright ל אחרת: \L{%
+\[
+T\left((x_{1},x_{2},x_{3})\right)=(x_{1}-2x_{2},\ x_{3}+x_{1})
+\]
+}%
+ושם מקבלים \L{%
+\[
+T^{*}\left((y_{1},y_{2})\right)=(y_{1}+y_{2},\ -2y_{1},\ y_{2})
+\]
+}%
+החישוב בנספח. 
+\end{rem*}
+\begin{rem*}
+בדוגמה הזו רואים ש-\L{$T^{*}$} שקיבלנו היא ה\textquotedblright ל.
+
+בעזרת הבזק פתאומי של חיזוי העתיד, ננחש שזה תמיד נכון: אם \L{$T$}
+לינארית אז גם \L{$T^{*}$} לינארית. תכף נוכיח את זה. 
+\end{rem*}
+
+\section{סיכום אלגוריתם הבנייה של \L{$T^{*}$}}
+
+\L{$(1)$} בוחרים \L{%
+\[
+\omega\in W
+\]
+}%
+
+\L{$(2)$} מגדירים \L{%
+\[
+\varphi_{\omega}(v)\overset{\text{def}}{=}\langle T(v),\omega\rangle_{W}
+\]
+}%
+
+\L{$(3)$} לפי משפט ההצגה של ריס, \L{%
+\[
+\forall v\in V:\quad\varphi_{\omega}(v)=\langle v,u\rangle_{V}
+\]
+}%
+כאשר \L{$u$} קיים, יחיד ותלוי רק ב-\L{$\omega$}.
+
+\L{$(4)$} מגדירים \L{%
+\[
+T^{*}(\omega)=u
+\]
+}%
+ואז \L{%
+\[
+\varphi_{\omega}(v)=\langle v,T^{*}(\omega)\rangle_{V}=\langle T(v),\omega\rangle_{W}
+\]
+}%
+\L{$\omega$} היה כלשהו ו-\L{$v$} היה כלשהו, לכן השוויון נכון לכל
+\L{$v\in V$} ולכל \L{$\omega\in W$}.
+
+\part{לינאריות של ההעתקה הצמודה}
+
+\section{משפט - ההעתקה הצמודה היא העתקה לינארית}
+\begin{thm*}
+יהיו \L{$(V,\langle\cdot,\cdot\rangle_{V})$} ו- \L{$(W,\langle\cdot,\cdot\rangle_{W})$}
+מרחבי מכפלה פנימית מעל אותו שדה \L{$\mathbb{F}$} כך ש- \L{%
+\[
+\dim V=n\geq1,\quad\dim W=m\geq1
+\]
+}%
+ותהי \L{$T\in\mathcal{L}(V,W)$}. אז \L{%
+\[
+T^{*}\in\mathcal{L}(W,V)
+\]
+}%
+כלומר, \L{$T^{*}$} היא ה\textquotedblright ל מ-\L{$W$} ל-\L{$V$}. 
+\end{thm*}
+\begin{rem*}
+במשפט הקודם הוכחנו רק שקיימת פונקציה יחידה \L{$T^{*}:W\rightarrow V$}
+שמקיימת את \L{$(*)$}. עוד לא ידענו שהיא לינארית. 
+\end{rem*}
+\begin{rem*}
+הדבר היחיד שאנחנו יודעים על \L{$T^{*}$} הוא התנאי \L{$(*)$}.
+
+לכן כשרוצים להוכיח משהו על \L{$T^{*}$}, עוברים בעזרת \L{$(*)$} לאגף
+שמאל.
+
+שם מופיעה \L{$T$}, שידוע שהיא לינארית. משתמשים בתכונות שלה, וחוזרים
+לאגף ימין. 
+\end{rem*}
+\begin{proof}
+שלב \L{$1$} מוכיח ש-\L{$T^{*}$} אדיטיבית ושלב \L{$2$} מוכיח שהיא
+הומוגנית. בשניהם משתמשים רק בתנאי \L{$(*)$}: \L{%
+\[
+\forall v\in V,\ \forall\omega\in W:\quad\langle T(v),\omega\rangle_{W}=\langle v,T^{*}(\omega)\rangle_{V}
+\]
+}%
+
+1. יהיו \L{$\omega_{1},\omega_{2}\in W$}. נרצה להוכיח ש- \L{%
+\[
+T^{*}(\omega_{1}+\omega_{2})=T^{*}(\omega_{1})+T^{*}(\omega_{2})
+\]
+}%
+יהי \L{$v\in V$}. אז \L{%
+\begin{align*}
+\langle v,T^{*}(\omega_{1}+\omega_{2})\rangle_{V} & \underset{(1)}{=}\langle T(v),\omega_{1}+\omega_{2}\rangle_{W}\\
+ & \underset{(2)}{=}\langle T(v),\omega_{1}\rangle_{W}+\langle T(v),\omega_{2}\rangle_{W}\\
+ & \underset{(1)}{=}\langle v,T^{*}(\omega_{1})\rangle_{V}+\langle v,T^{*}(\omega_{2})\rangle_{V}\\
+ & \underset{(2)}{=}\langle v,T^{*}(\omega_{1})+T^{*}(\omega_{2})\rangle_{V}
+\end{align*}
+}%
+
+\L{$(1)$} לפי \L{$(*)$}.
+
+\L{$(2)$} אדיטיביות ברכיב השני.
+
+קיבלנו שלכל \L{$v\in V$} ולכל \L{$\omega_{1},\omega_{2}\in W$}:
+\L{%
+\[
+\langle v,T^{*}(\omega_{1}+\omega_{2})\rangle_{V}=\langle v,T^{*}(\omega_{1})+T^{*}(\omega_{2})\rangle_{V}
+\]
+}%
+
+\textcolor{teal}{יבגני: טעות טיפוסית היא לעצור כאן ולכתוב שמכאן נובע
+ש- \L{$T^{*}(\omega_{1}+\omega_{2})=T^{*}(\omega_{1})+T^{*}(\omega_{2})$}.}
+
+\textcolor{teal}{זה נכון, אבל צריך להסביר למה: בגלל שהשוויון מתקיים
+לכל \L{$v\in V$}.}
+
+נעביר אגף, ולפי אדיטיביות והומוגניות-צמודה ברכיב השני, לכל \L{$v\in V$}:
+\L{%
+\[
+\langle v,T^{*}(\omega_{1}+\omega_{2})-T^{*}(\omega_{1})-T^{*}(\omega_{2})\rangle_{V}=0
+\]
+}%
+השוויון נכון לכל \L{$v\in V$}, לכן אפשר לבחור \L{%
+\[
+v=T^{*}(\omega_{1}+\omega_{2})-T^{*}(\omega_{1})-T^{*}(\omega_{2})
+\]
+}%
+ונקבל \L{%
+\[
+\langle T^{*}(\omega_{1}+\omega_{2})-T^{*}(\omega_{1})-T^{*}(\omega_{2}),\ T^{*}(\omega_{1}+\omega_{2})-T^{*}(\omega_{1})-T^{*}(\omega_{2})\rangle_{V}=0
+\]
+}%
+לפי אקסיומת הודאות \L{$T^{*}(\omega_{1}+\omega_{2})-T^{*}(\omega_{1})-T^{*}(\omega_{2})=0_{V}$},
+כלומר \L{%
+\[
+\forall\omega_{1},\omega_{2}\in W:\quad T^{*}(\omega_{1}+\omega_{2})=T^{*}(\omega_{1})+T^{*}(\omega_{2})
+\]
+}%
+
+2. יהיו \L{$\omega\in W$} ו-\L{$\alpha\in\mathbb{F}$}. נרצה להוכיח
+ש- \L{%
+\[
+T^{*}(\alpha\omega)=\alpha T^{*}(\omega)
+\]
+}%
+
+\textcolor{teal}{כדאי לשים לב: כשמוציאים סקלר מהרכיב השני של מכפלה
+פנימית מקבלים צמוד, ולכן היינו מצפים לקבל דווקא \L{$\overline{\alpha}T^{*}(\omega)$}.
+זה לא ככה כי משתמשים בהומוגניות-צמודה פעמיים, אז זה מבטל את עצמו.}
+
+יהי \L{$v\in V$}. אז \L{%
+\begin{align*}
+\langle v,T^{*}(\alpha\omega)\rangle_{V} & \underset{(3)}{=}\langle T(v),\alpha\omega\rangle_{W}\\
+ & \underset{(4)}{=}\overline{\alpha}\langle T(v),\omega\rangle_{W}\\
+ & \underset{(3)}{=}\overline{\alpha}\langle v,T^{*}(\omega)\rangle_{V}\\
+ & \underset{(4)}{=}\langle v,\alpha T^{*}(\omega)\rangle_{V}
+\end{align*}
+}%
+
+\L{$(3)$} לפי \L{$(*)$}.
+
+\L{$(4)$} הומוגניות-צמודה ברכיב השני.
+
+קיבלנו שלכל \L{$v\in V$}, לכל \L{$\omega\in W$} ולכל \L{$\alpha\in\mathbb{F}$}:
+\L{%
+\[
+\langle v,T^{*}(\alpha\omega)\rangle_{V}=\langle v,\alpha T^{*}(\omega)\rangle_{V}
+\]
+}%
+נעביר אגף כמו בשלב \L{$1$}, ולכל \L{$v\in V$}: \L{%
+\[
+\langle v,T^{*}(\alpha\omega)-\alpha T^{*}(\omega)\rangle_{V}=0
+\]
+}%
+השוויון נכון לכל \L{$v\in V$}, לכן אפשר לבחור \L{%
+\[
+v=T^{*}(\alpha\omega)-\alpha T^{*}(\omega)
+\]
+}%
+ונקבל \L{%
+\[
+\langle T^{*}(\alpha\omega)-\alpha T^{*}(\omega),\ T^{*}(\alpha\omega)-\alpha T^{*}(\omega)\rangle_{V}=0
+\]
+}%
+ולפי אקסיומת הודאות \L{%
+\[
+\forall\alpha\in\mathbb{F},\ \forall\omega\in W:\quad T^{*}(\alpha\omega)=\alpha T^{*}(\omega)
+\]
+}%
+לפי שלבים \L{$1$} ו-\L{$2$}, \L{$T^{*}\in\mathcal{L}(W,V)$}, כנדרש. 
+\end{proof}
+
+\part{המטריצה המייצגת של ההעתקה הצמודה}
+
+\section{הגדרה - מטריצה צמודה \L{$(\text{Adjoint of a matrix})$}}
+\begin{defn*}
+תהי \L{%
+\[
+A=(a_{i,j})_{1\leq i\leq m,\ 1\leq j\leq n}=\begin{pmatrix}a_{1,1} & \cdots & a_{1,n}\\
+\vdots &  & \vdots\\
+a_{m,1} & \cdots & a_{m,n}
+\end{pmatrix}\in\text{Mat}(m\times n,\mathbb{F})
+\]
+}%
+כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}.
+
+המטריצה הצמודה של \L{$A$} היא \L{%
+\[
+A^{*}\overset{\text{def}}{=}\begin{pmatrix}\overline{a_{1,1}} & \cdots & \overline{a_{m,1}}\\
+\vdots &  & \vdots\\
+\overline{a_{1,n}} & \cdots & \overline{a_{m,n}}
+\end{pmatrix}\in\text{Mat}(n\times m,\mathbb{F})
+\]
+}%
+כלומר, אם נסמן \L{$A^{*}=(b_{j,k})_{1\leq j\leq n,\ 1\leq k\leq m}$}
+אז \L{%
+\[
+(**)\quad\forall1\leq j\leq n,\ \forall1\leq k\leq m:\quad b_{j,k}=\overline{a_{k,j}}
+\]
+}%
+\end{defn*}
+\begin{rem*}
+ראינו את ההגדרה הזו בהרצאה \L{$9$}, בדוגמה של מרחב המטריצות.
+
+השורות של \L{$A$} הופכות לעמודות, כמו בשחלוף, ובנוסף לוקחים בכל מקום
+צמוד מרוכב. 
+\end{rem*}
+\begin{rem*}
+אי אפשר לעבוד כאן עם שדה כלשהו, כי אפילו שאפשר לשחלף מטריצה, לא תמיד
+מוגדר הצמוד. לכן עובדים עם \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}. 
+\end{rem*}
+
+\section{משפט - המטריצה המייצגת של \L{$T^{*}$} בבסיסים אורתונורמליים היא
+המטריצה הצמודה}
+\begin{thm*}
+יהיו \L{$(V,\langle\cdot,\cdot\rangle_{V})$} ו-\L{$(W,\langle\cdot,\cdot\rangle_{W})$}
+מרחבי מכפלה פנימית מעל אותו שדה \L{$\mathbb{F}$} כך ש- \L{%
+\[
+\dim V=n\geq1,\quad\dim W=m\geq1
+\]
+}%
+ותהי \L{$T\in\mathcal{L}(V,W)$}.
+
+יהיו \L{$\mathcal{B}_{V}=(v_{1},\dots,v_{n})$} בסיס אורתונורמלי של
+\L{$V$} ו- \L{$\mathcal{B}_{W}=(\omega_{1},\dots,\omega_{m})$} בסיס
+אורתונורמלי של \L{$W$}, ונסמן \L{%
+\[
+A=M(T,\mathcal{B}_{V},\mathcal{B}_{W})=\begin{pmatrix}a_{1,1} & \cdots & a_{1,n}\\
+\vdots &  & \vdots\\
+a_{m,1} & \cdots & a_{m,n}
+\end{pmatrix}
+\]
+}%
+אז \L{%
+\[
+M(T^{*},\mathcal{B}_{W},\mathcal{B}_{V})=A^{*}
+\]
+}%
+\end{thm*}
+\begin{rem*}
+יבגני: זה משפט טכני חשוב.
+
+במרחב מכפלה פנימית נ\textquotedblright ס תמיד יש בסיס אורתונורמלי
+)הרצאה \L{$10$}(, ובבסיסים כאלה החישובים והתוצאות הכי פשוטים. מעכשיו
+כמעט תמיד נעבוד עם בסיסים אורתונורמליים. 
+\end{rem*}
+\begin{rem*}
+המילה \textquotedblleft אורתונורמלי\textquotedblright{} חשובה: המשפט
+לא נכון בבסיסים כלשהם.
+
+בהוכחה משתמשים באורתונורמליות של שני הבסיסים. 
+\end{rem*}
+\begin{proof}
+1. לפי הגדרת המטריצה המייצגת )הרצאה \L{$1$}, וגם לינארית \L{$1$},
+הרצאה \L{$18$}(, העמודה ה- \L{$l$} של \L{$A$} מורכבת מהמקדמים של
+\L{$T(v_{l})$} בבסיס \L{$\mathcal{B}_{W}$}: \L{%
+\[
+\forall1\leq l\leq n:\quad T(v_{l})=\sum_{k=1}^{m}a_{k,l}\omega_{k}
+\]
+}%
+
+2. \L{$T^{*}\in\mathcal{L}(W,V)$} לפי המשפט על הלינאריות של ההעתקה
+הצמודה, לכן יש לה מטריצה מייצגת. נסמן \L{%
+\begin{align*}
+M(T^{*},\mathcal{B}_{W},\mathcal{B}_{V}) & =(b_{j,i})_{1\leq j\leq n,\ 1\leq i\leq m}\\
+ & =\begin{pmatrix}b_{1,1} & \cdots & b_{1,n}\\
+\vdots &  & \vdots\\
+b_{m,1} & \cdots & b_{m,n}
+\end{pmatrix}
+\end{align*}
+}%
+כלומר \L{%
+\[
+\forall1\leq i\leq m:\quad T^{*}(\omega_{i})=\sum_{j=1}^{n}b_{j,i}v_{j}
+\]
+}%
+לפי \L{$(**)$}, מספיק להוכיח ש- \L{%
+\[
+\forall1\leq l\leq n,\ \forall1\leq i\leq m:\quad b_{l,i}=\overline{a_{i,l}}
+\]
+}%
+
+3. יהיו \L{$i\in\{1,\dots,m\}$} ו- \L{$l\in\{1,\dots,n\}$}.
+
+ב-\L{$(*)$} ההעתקה \L{$T^{*}$} נמצאת ברכיב השני, לכן משתמשים בסימטריית
+הצמוד: \L{%
+\[
+\langle T^{*}(\omega_{i}),v_{l}\rangle_{V}=\overline{\langle v_{l},T^{*}(\omega_{i})\rangle_{V}}=\overline{\langle T(v_{l}),\omega_{i}\rangle_{W}}=\langle\omega_{i},T(v_{l})\rangle_{W}
+\]
+}%
+כלומר \L{%
+\[
+\langle T^{*}(\omega_{i}),v_{l}\rangle_{V}=\langle\omega_{i},T(v_{l})\rangle_{W}
+\]
+}%
+נחשב כל אגף בנפרד. באגף שמאל: \L{%
+\begin{align*}
+\langle T^{*}(\omega_{i}),v_{l}\rangle_{V} & =\left\langle \sum_{j=1}^{n}b_{j,i}v_{j},\ v_{l}\right\rangle _{V}\\
+ & \underset{(1)}{=}\sum_{j=1}^{n}b_{j,i}\langle v_{j},v_{l}\rangle_{V}\underset{(2)}{=}b_{l,i}
+\end{align*}
+}%
+באגף ימין: \L{%
+\begin{align*}
+\langle\omega_{i},T(v_{l})\rangle_{W} & =\left\langle \omega_{i},\ \sum_{k=1}^{m}a_{k,l}\omega_{k}\right\rangle _{W}\\
+ & \underset{(3)}{=}\sum_{k=1}^{m}\overline{a_{k,l}}\langle\omega_{i},\omega_{k}\rangle_{W}\underset{(4)}{=}\overline{a_{i,l}}
+\end{align*}
+}%
+
+\L{$(1)$} אדיטיביות והומוגניות ברכיב הראשון.
+
+\L{$(2)$} \L{$\mathcal{B}_{V}$} אורתונורמלי, לכן \L{$\langle v_{j},v_{l}\rangle_{V}$},
+שווה ל-\L{$1$} כאשר \L{$j=l$} ול-\L{$0$} כאשר \L{$j\neq l$} ומהסכום
+נשאר רק המחובר של \L{$j=l$}.
+
+\L{$(3)$} אדיטיביות והומוגניות-צמודה ברכיב השני.
+
+\L{$(4)$} \L{$\mathcal{B}_{W}$} אורתונורמלי, לכן \L{$\langle\omega_{i},\omega_{k}\rangle_{W}$},
+שווה ל-\L{$1$} כאשר \L{$i=k$} ול-\L{$0$} כאשר \L{$i\neq k$} ומהסכום
+נשאר רק המחובר של \L{$k=i$}.
+
+שני האגפים שווים, לכן \L{%
+\[
+b_{l,i}=\overline{a_{i,l}}
+\]
+}%
+ואם ניקח צמוד בשני האגפים, \L{%
+\[
+\forall1\leq i\leq m,\ \forall1\leq l\leq n:\quad a_{i,l}=\overline{b_{l,i}}
+\]
+}%
+
+4. קיבלנו את התנאי \L{$(**)$}, עם האינדקסים \L{$l,i$} במקום \L{$j,k$}.
+לכן \L{%
+\[
+M(T^{*},\mathcal{B}_{W},\mathcal{B}_{V})=A^{*}
+\]
+}%
+כנדרש.
+
+\textcolor{teal}{יבגני: אין כאן רעיון מיוחד, זה חישוב. מחשבים את שני
+האגפים של אותו שוויון ומשווים.} 
+\end{proof}
+\begin{rem*}
+ברשומות של יבגני אין הגדרה נפרדת של מטריצה צמודה, וההוכחה משווה את
+\L{$\langle v_{j},T^{*}(\omega_{k})\rangle_{V}$} ל-\L{$\langle T(v_{j}),\omega_{k}\rangle_{W}$}.
+
+זה אותו חישוב, עם שני הרכיבים של המכפלה הפנימית בסדר ההפוך.
+\end{rem*}
+
+\part{תכונות של ההעתקה הצמודה}
+
+\section{למה - אם \L{$\forall v\in V,\omega\in W:\langle v,T_{1}(\omega)\rangle_{V}=\langle v,T_{2}(\omega)\rangle_{V}$}
+אז \L{$T_{1}=T_{2}$}}
+\begin{rem*}
+יבגני כתב את הלמה הזו באמצע ההוכחה של תכונה \L{$(\text{I})$} שבהמשך,
+כדי לא לחזור על אותו טיעון בכל הוכחה. 
+\end{rem*}
+\begin{lem*}
+יהיו \L{$(V,\langle\cdot,\cdot\rangle_{V})$} ו- \L{$(W,\langle\cdot,\cdot\rangle_{W})$}
+מרחבי מכפלה פנימית ויהיו \L{$T_{1},T_{2}:W\rightarrow V$} העתקות
+כך ש- \L{%
+\[
+\forall v\in V,\ \forall\omega\in W:\quad\langle v,T_{1}(\omega)\rangle_{V}=\langle v,T_{2}(\omega)\rangle_{V}
+\]
+}%
+אז \L{%
+\[
+T_{1}=T_{2}
+\]
+}%
+\end{lem*}
+\begin{proof}
+יהי \L{$\omega\in W$}. לפי אדיטיביות והומוגניות-צמודה ברכיב השני,
+לכל \L{$v\in V$}: \L{%
+\[
+\langle v,T_{1}(\omega)-T_{2}(\omega)\rangle_{V}=\langle v,T_{1}(\omega)\rangle_{V}-\langle v,T_{2}(\omega)\rangle_{V}=0
+\]
+}%
+השוויון נכון לכל \L{$v\in V$}, לכן אפשר לבחור \L{$v=T_{1}(\omega)-T_{2}(\omega)$}
+ונקבל \L{%
+\[
+\langle T_{1}(\omega)-T_{2}(\omega),\ T_{1}(\omega)-T_{2}(\omega)\rangle_{V}=0
+\]
+}%
+לפי אקסיומת הודאות \L{$T_{1}(\omega)-T_{2}(\omega)=0_{V}$}, כלומר
+\L{$T_{1}(\omega)=T_{2}(\omega)$}.
+
+זה נכון לכל \L{$\omega\in W$}, לכן \L{$T_{1}=T_{2}$}, כנדרש.
+
+\textcolor{teal}{יבגני לא הוכיח את הלמה בנפרד. הוא אמר שכבר הוכחנו
+אותה כמה פעמים: זה הטיעון מהוכחת היחידות של \L{$T^{*}$} ומהוכחת הלינאריות
+שלה.} 
+\end{proof}
+
+\section{טענה - תכונות של \L{$T^{*}$}}
+\begin{claim*}
+יהיו \L{$(V,\langle\cdot,\cdot\rangle_{V})$} ו- \L{$(W,\langle\cdot,\cdot\rangle_{W})$}
+מרחבי מכפלה פנימית מעל אותו שדה \L{$\mathbb{F}$} כך ש- \L{%
+\[
+\dim V=n\geq1,\quad\dim W=m\geq1
+\]
+}%
+ותהי \L{$T\in\mathcal{L}(V,W)$}. אז:
+
+\L{$(\text{I})$} לכל \L{$S\in\mathcal{L}(V,W)$}: \L{%
+\[
+(T+S)^{*}=T^{*}+S^{*}
+\]
+}%
+
+\L{$(\text{II})$} לכל \L{$\lambda\in\mathbb{F}$}: \L{%
+\[
+(\lambda T)^{*}=\overline{\lambda}T^{*}
+\]
+}%
+
+\L{$(\text{III})$} \L{%
+\[
+(T^{*})^{*}=T
+\]
+}%
+
+\L{$(\text{IV})$} יהי \L{$(U,\langle\cdot,\cdot\rangle_{U})$} מרחב
+מכפלה פנימית מעל \L{$\mathbb{F}$} כך ש- \L{$\dim U=k\geq1$} ותהי
+\L{$S\in\mathcal{L}(W,U)$}. אז \L{%
+\[
+(S\circ T)^{*}=T^{*}\circ S^{*}
+\]
+}%
+
+\L{$(\text{V})$} עבור אופרטור הזהות \L{$I=\text{Id}_{V}$}: \L{%
+\[
+I^{*}=I
+\]
+}%
+
+\L{$(\text{VI})$} אם \L{$T$} הפיכה, אז \L{$T^{*}$} הפיכה ו- \L{%
+\[
+(T^{-1})^{*}=(T^{*})^{-1}
+\]
+}%
+
+\L{$(\text{VII})$} \L{%
+\[
+\text{Null}(T^{*})=(\text{Range}(T))^{\perp}
+\]
+}%
+\end{claim*}
+\begin{rem*}
+יבגני: יש להעתקה הצמודה הרבה תכונות, ואלה הבסיסיות שבהן.
+
+ההוכחה של כל אחת היא כמה שורות, באותה שיטה.
+\end{rem*}
+\begin{rem*}
+בהרצאה הוכחנו את \L{$(\text{I})$}, את \L{$(\text{III})$} ואת \L{$(\text{VI})$}.
+
+ההוכחות של השאר כתובות ברשומות שלו, והן מובאות בנספח.
+\end{rem*}
+\begin{rem*}
+ברשומות של יבגני יש תכונה נוספת, \L{%
+\[
+\text{Range}(T^{*})=(\text{Null}(T))^{\perp}
+\]
+}%
+\end{rem*}
+
+\subsection{המחשה של \L{$(\text{IV})$}}
+\begin{center}
+\L{\includegraphics[scale=0.25]{lecture13-fig2-composition}} 
+\par\end{center}
+
+ההעתקה הצמודה הולכת בכיוון ההפוך: \L{$S^{*}:U\rightarrow W$} ו-\L{$T^{*}:W\rightarrow V$}:
+\begin{center}
+\L{\includegraphics[scale=0.25]{lecture13-fig3-composition-adjoint}}
+\par\end{center}
+
+לכן הצמודה של \L{$S\circ T:V\rightarrow U$} היא העתקה מ-\L{$U$}
+ל-\L{$V$}, והסדר בהרכבה מתהפך: קודם \L{$S^{*}$} ואחר כך \L{$T^{*}$}.
+
+\subsection{הוכחה של \L{$(\text{I})$}: \L{$(T+S)^{*}=T^{*}+S^{*}$}}
+\begin{proof}
+1. \L{$T+S\in\mathcal{L}(V,W)$}, לכן לפי \L{$(*)$} עבור \L{$T+S$},
+לכל \L{$v\in V$} ולכל \L{$\omega\in W$}: \L{%
+\[
+\langle(T+S)(v),\omega\rangle_{W}=\langle v,(T+S)^{*}(\omega)\rangle_{V}
+\]
+}%
+
+2. נעבוד עם אגף שמאל: \L{%
+\begin{align*}
+\langle(T+S)(v),\omega\rangle_{W} & =\langle T(v)+S(v),\omega\rangle_{W}\\
+ & \underset{(1)}{=}\langle T(v),\omega\rangle_{W}+\langle S(v),\omega\rangle_{W}\\
+ & \underset{(2)}{=}\langle v,T^{*}(\omega)\rangle_{V}+\langle v,S^{*}(\omega)\rangle_{V}\\
+ & \underset{(3)}{=}\langle v,T^{*}(\omega)+S^{*}(\omega)\rangle_{V}
+\end{align*}
+}%
+
+\L{$(1)$} אדיטיביות ברכיב הראשון.
+
+\L{$(2)$} לפי \L{$(*)$} עבור \L{$T$} ועבור \L{$S$}.
+
+\L{$(3)$} אדיטיביות ברכיב השני.
+
+3. לפי שלבים \L{$1$} ו-\L{$2$}, לכל \L{$v\in V$} ולכל \L{$\omega\in W$}:
+\L{%
+\[
+\langle v,(T+S)^{*}(\omega)\rangle_{V}=\langle v,(T^{*}+S^{*})(\omega)\rangle_{V}
+\]
+}%
+ולפי הלמה \L{%
+\[
+(T+S)^{*}=T^{*}+S^{*}
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{III})$}: \L{$(T^{*})^{*}=T$}}
+\begin{proof}
+1. \L{$T^{*}\in\mathcal{L}(W,V)$} לפי המשפט על הלינאריות של ההעתקה
+הצמודה, לכן יש לה העתקה צמודה \L{$(T^{*})^{*}:V\rightarrow W$}.
+
+לפי \L{$(*)$} עבור \L{$T^{*}$}, לכל \L{$\omega\in W$} ולכל \L{$v\in V$}:
+\L{%
+\[
+\langle T^{*}(\omega),v\rangle_{V}=\langle\omega,(T^{*})^{*}(v)\rangle_{W}
+\]
+}%
+
+2. מצד שני, נחשב את אותה מכפלה פנימית בעזרת ההגדרה של \L{$T^{*}$}.
+
+ב-\L{$(*)$} ההעתקה \L{$T^{*}$} נמצאת ברכיב השני, לכן משתמשים גם
+בסימטריית הצמוד: \L{%
+\[
+\langle T^{*}(\omega),v\rangle_{V}=\overline{\langle v,T^{*}(\omega)\rangle_{V}}=\overline{\langle T(v),\omega\rangle_{W}}=\langle\omega,T(v)\rangle_{W}
+\]
+}%
+
+כלומר, לכל \L{$\omega\in W$} ולכל \L{$v\in V$}: \L{%
+\[
+\langle T^{*}(\omega),v\rangle_{V}=\langle\omega,T(v)\rangle_{W}
+\]
+}%
+
+3. לפי שלבים \L{$1$} ו-\L{$2$}, לכל \L{$v\in V$} ולכל \L{$\omega\in W$}:
+\L{%
+\[
+\langle\omega,(T^{*})^{*}(v)\rangle_{W}=\langle\omega,T(v)\rangle_{W}
+\]
+}%
+\L{$(T^{*})^{*}$} ו-\L{$T$} הן העתקות מ-\L{$V$} ל-\L{$W$}, לכן
+לפי הלמה )כאשר \L{$V$} ו-\L{$W$} מחליפים תפקידים( \L{%
+\[
+(T^{*})^{*}=T
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{VI})$}: \L{$(T^{-1})^{*}=(T^{*})^{-1}$}}
+\begin{proof}
+נניח ש-\L{$T$} הפיכה. אז \L{$T^{-1}\in\mathcal{L}(W,V)$} )לינארית
+\L{$1$}, הרצאה \L{$17$}(, ולכן יש לה העתקה צמודה \L{$(T^{-1})^{*}:V\rightarrow W$}.
+
+1. \L{$T^{-1}$} היא ההופכית של \L{$T$}, לכן \L{%
+\[
+T\circ T^{-1}=I
+\]
+}%
+כאשר \L{$I=\text{Id}_{W}$}. לכן \L{%
+\[
+(T\circ T^{-1})^{*}=I^{*}
+\]
+}%
+לפי \L{$(\text{IV})$}, עבור ההרכבה של \L{$T^{-1}:W\rightarrow V$}
+ואחריה \L{$T:V\rightarrow W$}, מתקיים \L{$(T\circ T^{-1})^{*}=(T^{-1})^{*}\circ T^{*}$}.
+
+לפי \L{$(\text{V})$} עבור המרחב \L{$W$} מתקיים \L{$I^{*}=I$}. לכן
+\L{%
+\[
+(T^{-1})^{*}\circ T^{*}=I
+\]
+}%
+
+בנוסף, \L{$T^{-1}\circ T=\text{Id}_{V}$}, לכן לפי \L{$(\text{IV})$}
+עבור ההרכבה של \L{$T$} ואחריה \L{$T^{-1}$}, ולפי \L{$(\text{V})$}
+עבור המרחב \L{$V$}: \L{$T^{*}\circ(T^{-1})^{*}=(T^{-1}\circ T)^{*}=(\text{Id}_{V})^{*}=\text{Id}_{V}$}.
+
+2. לכן \L{$T^{*}$} הפיכה, וההופכית שלה היא \L{$(T^{-1})^{*}$}: \L{%
+\[
+(T^{*})^{-1}=(T^{-1})^{*}
+\]
+}%
+כנדרש. 
+\end{proof}
+\begin{rem*}
+ההוכחה משתמשת ב-\L{$(\text{IV})$} וב-\L{$(\text{V})$}, שההוכחות
+שלהן בנספח. ההוכחות שם לא משתמשות ב-\L{$(\text{VI})$} אז אין מעגליות. 
+\end{rem*}
+
+\section{הערה להמשך}
+
+יבגני: ההעתקה הצמודה היא מעכשיו מושג בסיסי.
+
+בהמשך נשתמש כל הזמן בהעתקות צמודות ובמטריצות צמודות, ונשאל למשל מה
+הקשר בין הערכים העצמיים של \L{$T$} לבין הערכים העצמיים של \L{$T^{*}$}.
+
+\part{נספח - מהרשומות של יבגני}
+
+\section{דוגמה - חישוב \L{$T^{*}$} בדוגמה שברשומות}
+\begin{problem*}
+\L{%
+\[
+V=\mathbb{R}^{3},\quad W=\mathbb{R}^{2}
+\]
+}%
+עם אותן מכפלות פנימיות כמו בדוגמה שבהרצאה. נגדיר \L{$T:\mathbb{R}^{3}\rightarrow\mathbb{R}^{2}$}
+על ידי \L{%
+\[
+T\left((x_{1},x_{2},x_{3})\right)=(x_{1}-2x_{2},\ x_{3}+x_{1})
+\]
+}%
+אז \L{$T\in\mathcal{L}(\mathbb{R}^{3},\mathbb{R}^{2})$}.
+
+חשבו את \L{$T^{*}$}. 
+\end{problem*}
+\begin{sol*}
+1. לפי \L{$(*)$}, לכל \L{$(x_{1},x_{2},x_{3})\in\mathbb{R}^{3}$}
+ולכל \L{$(y_{1},y_{2})\in\mathbb{R}^{2}$}: \L{%
+\[
+\langle T\left((x_{1},x_{2},x_{3})\right),(y_{1},y_{2})\rangle_{\mathbb{R}^{2}}=\langle(x_{1},x_{2},x_{3}),T^{*}\left((y_{1},y_{2})\right)\rangle_{\mathbb{R}^{3}}
+\]
+}%
+
+2. נחשב את אגף שמאל: \L{%
+\begin{align*}
+\langle(x_{1}-2x_{2},\ x_{3}+x_{1}),(y_{1},y_{2})\rangle_{\mathbb{R}^{2}} & =(x_{1}-2x_{2})y_{1}+(x_{3}+x_{1})y_{2}\\
+ & =x_{1}(y_{1}+y_{2})+x_{2}(-2y_{1})+x_{3}y_{2}
+\end{align*}
+}%
+
+3. נסמן \L{$T^{*}\left((y_{1},y_{2})\right)=(z_{1},z_{2},z_{3})$}.
+אז אגף ימין הוא \L{$x_{1}z_{1}+x_{2}z_{2}+x_{3}z_{3}$}, ולכל \L{$x_{1},x_{2},x_{3}\in\mathbb{R}$}:
+\L{%
+\[
+x_{1}z_{1}+x_{2}z_{2}+x_{3}z_{3}=x_{1}(y_{1}+y_{2})+x_{2}(-2y_{1})+x_{3}y_{2}
+\]
+}%
+נציב \L{$(x_{1},x_{2},x_{3})=(1,0,0)$}, אחר כך \L{$(0,1,0)$} ואחר
+כך \L{$(0,0,1)$}, ונקבל \L{%
+\[
+z_{1}=y_{1}+y_{2},\quad z_{2}=-2y_{1},\quad z_{3}=y_{2}
+\]
+}%
+\L{%
+\[
+\therefore\quad\forall(y_{1},y_{2})\in\mathbb{R}^{2}:\quad T^{*}\left((y_{1},y_{2})\right)=(y_{1}+y_{2},\ -2y_{1},\ y_{2})
+\]
+}%
+\end{sol*}
+
+\section{התכונות של \L{$T^{*}$} שלא הוכחו בהרצאה}
+
+ההנחות והסימונים הם כמו בטענה על התכונות של \L{$T^{*}$}.
+
+\subsection{הוכחה של \L{$(\text{II})$}: \L{$(\lambda T)^{*}=\overline{\lambda}T^{*}$}}
+\begin{proof}
+יהי \L{$\lambda\in\mathbb{F}$}.
+
+1. \L{$\lambda T\in\mathcal{L}(V,W)$}, לכן לפי \L{$(*)$} עבור \L{$\lambda T$},
+לכל \L{$v\in V$} ולכל \L{$\omega\in W$}: \L{%
+\[
+\langle(\lambda T)(v),\omega\rangle_{W}=\langle v,(\lambda T)^{*}(\omega)\rangle_{V}
+\]
+}%
+נעבוד עם אגף שמאל: \L{%
+\[
+\langle(\lambda T)(v),\omega\rangle_{W}=\langle\lambda T(v),\omega\rangle_{W}\underset{(1)}{=}\lambda\langle T(v),\omega\rangle_{W}\underset{(2)}{=}\lambda\langle v,T^{*}(\omega)\rangle_{V}\underset{(3)}{=}\langle v,\overline{\lambda}T^{*}(\omega)\rangle_{V}
+\]
+}%
+
+\L{$(1)$} הומוגניות ברכיב הראשון.
+
+\L{$(2)$} לפי \L{$(*)$}.
+
+\L{$(3)$} הומוגניות-צמודה ברכיב השני.
+
+2. לכן לכל \L{$v\in V$} ולכל \L{$\omega\in W$}: \L{%
+\[
+\langle v,(\lambda T)^{*}(\omega)\rangle_{V}=\langle v,(\overline{\lambda}T^{*})(\omega)\rangle_{V}
+\]
+}%
+ולפי הלמה \L{%
+\[
+(\lambda T)^{*}=\overline{\lambda}T^{*}
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{IV})$}: \L{$(S\circ T)^{*}=T^{*}\circ S^{*}$}}
+\begin{proof}
+1. \L{$S\circ T\in\mathcal{L}(V,U)$} )לינארית \L{$1$}, הרצאה \L{$16$}(,
+לכן לפי \L{$(*)$} עבור \L{$S\circ T$}, לכל \L{$v\in V$} ולכל \L{$u\in U$}:
+\L{%
+\[
+\langle(S\circ T)(v),u\rangle_{U}=\langle v,(S\circ T)^{*}(u)\rangle_{V}
+\]
+}%
+נעבוד עם אגף שמאל: \L{%
+\[
+\langle(S\circ T)(v),u\rangle_{U}=\langle S(T(v)),u\rangle_{U}\underset{(1)}{=}\langle T(v),S^{*}(u)\rangle_{W}\underset{(2)}{=}\langle v,T^{*}(S^{*}(u))\rangle_{V}
+\]
+}%
+
+\L{$(1)$} לפי \L{$(*)$} עבור \L{$S$}, עם הוקטורים \L{$T(v)\in W$}
+ו-\L{$u\in U$}.
+
+\L{$(2)$} לפי \L{$(*)$} עבור \L{$T$}, עם הוקטורים \L{$v\in V$}
+ו-\L{$S^{*}(u)\in W$}.
+
+2. לכן לכל \L{$v\in V$} ולכל \L{$u\in U$}: \L{%
+\[
+\langle v,(S\circ T)^{*}(u)\rangle_{V}=\langle v,(T^{*}\circ S^{*})(u)\rangle_{V}
+\]
+}%
+ולפי הלמה )עם \L{$U$} במקום \L{$W$}( \L{%
+\[
+(S\circ T)^{*}=T^{*}\circ S^{*}
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{V})$}: \L{$I^{*}=I$}}
+\begin{proof}
+\L{$I=\text{Id}_{V}\in\mathcal{L}(V)$}, לכן לפי \L{$(*)$} עבור \L{$I$},
+לכל \L{$v,\omega\in V$} )כי \L{$I:V\rightarrow V$}( : \L{%
+\[
+\langle I(v),\omega\rangle_{V}=\langle v,I^{*}(\omega)\rangle_{V}
+\]
+}%
+
+\L{$I(v)=v$} ו-\L{$\omega=I(\omega)$}, לכן \L{%
+\[
+\forall v,\omega\in V:\quad\langle v,I(\omega)\rangle_{V}=\langle v,I^{*}(\omega)\rangle_{V}
+\]
+}%
+ולפי הלמה \L{%
+\[
+I^{*}=I
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{VII})$}: \L{$\text{Null}(T^{*})=(\text{Range}(T))^{\perp}$}}
+\begin{proof}
+נוכיח בעזרת הכלה דו-כיוונית. בשני השלבים משתמשים ב- \L{$(*)$}: \L{%
+\[
+\forall v\in V,\ \forall\omega\in W:\quad\langle T(v),\omega\rangle_{W}=\langle v,T^{*}(\omega)\rangle_{V}
+\]
+}%
+
+1. \L{$\text{Null}(T^{*})\subseteq(\text{Range}(T))^{\perp}$}:
+
+יהי \L{$\omega\in\text{Null}(T^{*})$}, כלומר \L{$T^{*}(\omega)=0_{V}$}.
+אז לכל \L{$v\in V$}: \L{%
+\[
+\langle T(v),\omega\rangle_{W}=\langle v,T^{*}(\omega)\rangle_{V}=\langle v,0_{V}\rangle_{V}=0
+\]
+}%
+ולפי סימטריית הצמוד \L{%
+\[
+\forall v\in V:\quad\langle\omega,T(v)\rangle_{W}=\overline{\langle T(v),\omega\rangle_{W}}=0
+\]
+}%
+כל וקטור ב- \L{$\text{Range}(T)$} הוא מהצורה \L{$T(v)$} עבור \L{$v\in V$},
+לכן לפי הגדרת המשלים האורתוגונלי )הרצאה \L{$11$}( \L{$\omega\in(\text{Range}(T))^{\perp}$}.
+
+2. \L{$(\text{Range}(T))^{\perp}\subseteq\text{Null}(T^{*})$}:
+
+יהי \L{$\omega\in(\text{Range}(T))^{\perp}$}. 
+
+לכל \L{$v\in V$} מתקיים \L{$T(v)\in\text{Range}(T)$}, לכן \L{$\langle\omega,T(v)\rangle_{W}=0$},
+ולפי סימטריית הצמוד \L{%
+\[
+\forall v\in V:\quad\langle T(v),\omega\rangle_{W}=0
+\]
+}%
+אז לפי \L{$(*)$} \L{%
+\[
+\forall v\in V:\quad\langle v,T^{*}(\omega)\rangle_{V}=0
+\]
+}%
+וזה נכון לכל \L{$v\in V$}, לכן בפרט עבור \L{$v=T^{*}(\omega)$} נקבל
+\L{%
+\[
+\langle T^{*}(\omega),T^{*}(\omega)\rangle_{V}=0
+\]
+}%
+ולפי אקסיומת הודאות \L{%
+\[
+T^{*}(\omega)=0_{V}
+\]
+}%
+כלומר \L{$\omega\in\text{Null}(T^{*})$}, כנדרש. 
+\end{proof}
+\begin{rem*}
+ברשומות של יבגני הופיעה גם הטענה \L{$\text{Range}(T^{*})=(\text{Null}(T))^{\perp}$}
+עם הוכחה שלה.
+\end{rem*}
+
+\end{document}
