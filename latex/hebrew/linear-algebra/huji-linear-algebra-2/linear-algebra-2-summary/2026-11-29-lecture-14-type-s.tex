@@ -1,0 +1,1218 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\makeatletter
+
+\providecommand{\tabularnewline}{\\}
+
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{definition}
+\newtheorem*{defn*}{\protect\definitionname}
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{definition}
+\newtheorem*{problem*}{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+\theoremstyle{plain}
+\newtheorem*{cor*}{\protect\corollaryname}
+\theoremstyle{remark}
+\newtheorem*{claim*}{\protect\claimname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\claimname}{Claim}}
+\addto\captionsenglish{\renewcommand{\corollaryname}{Corollary}}
+\addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\claimname}{טענה}}
+\addto\captionshebrew{\renewcommand{\corollaryname}{מסקנה}}
+\addto\captionshebrew{\renewcommand{\definitionname}{הגדרה}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\claimname}{טענה}
+\providecommand{\corollaryname}{מסקנה}
+\providecommand{\definitionname}{הגדרה}
+\providecommand{\problemname}{בעיה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{אלגברה ליניארית {\beginL 2\endL} - הרצאה {\beginL 14\endL}}
+\author{נעם לב}
+\date{\L{$29.11.2026$}}
+
+\maketitle
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\begin{center}
+האוניברסיטה העברית \textbar{} אלגברה ליניארית ){\beginL 2\endL}( -
+\L{$80135$} \textbar{} סמסטר{\small{} }{\beginL 2027\endL}{\small{} }א'
+)תשפ\textquotedblleft ז א'( \textbar{} מרצה: פרופסור יבגני סטרחוב
+\textbar{} מתרגל: מר לזר גוטרמן
+\par\end{center}%
+\end{minipage}}
+\begin{center}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\par\end{center}
+
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+
+\section{הקדמה - ערכים עצמיים של העתקות לינאריות במרחבי מכפלה פנימית}
+
+בהרצאה \L{$13$} הגדרנו את ההעתקה הצמודה \L{$T^{*}$} והוכחנו את התכונות
+שלה.
+
+זו הייתה הכנה לקראת חקר של ה\textquotedblright ל במרחבי מכפלה פנימית,
+וזה מה שנתחיל היום.
+
+ארבע השאלות העיקריות שנשאל על ה\textquotedblright ל במרחבי מכפלה פנימית
+הן: מה אפשר לומר על הערכים העצמיים שלהן, מה אפשר לומר על הוקטורים
+העצמיים שלהן, איזה משפטים ספקטרליים אפשר להגיד עליהן, ומה הערכים הסינגולריים
+שלהם.
+
+על אופרטור לינארי כללי אי אפשר לומר הרבה: אם \L{$V$} מ\textquotedblright ו
+נ\textquotedblright ס מעל \L{$\mathbb{C}$} ו- \L{$V\neq\{0_{V}\}$},
+יש לו ערך עצמי )הרצאה \L{$2$}(, ומעל \L{$\mathbb{R}$} אפילו זה לא
+מובטח.
+
+לכן לא מסתכלים על ה\textquotedblright ל כלשהן, אלא על מחלקות מיוחדות
+שלהן, ועבור כל מחלקה אומרים משהו על הערכים העצמיים ועל הוקטורים העצמיים.
+\begin{rem*}
+יבגני המליץ להיעזר ב-\L{$\text{AI}$} כדי ללמוד את החומר הזה: למשל,
+לשאול מה אפשר לומר על הערכים העצמיים של ה\textquotedblright ל, ולקבל
+רשימה של התכונות עם ההוכחות שלהן. לדבריו, היום הדגש עובר לאיך לשאול
+את השאלות הנכונות.
+\end{rem*}
+
+\part{ערכים עצמיים של אופרטורים לינאריים מסוגים שונים}
+
+\section{אופרטור נורמלי, אופרטור צמוד לעצמו, אופרטור אנטי-צמוד לעצמו, אופרטור
+אוניטרי, אופרטור אורתוגונלי}
+\begin{defn*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle_{V})$} מרחב מכפלה פנימית מעל
+\L{$\mathbb{F}$} )כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}(
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{%
+\[
+T\in\mathcal{L}(V)
+\]
+}%
+את ההנחות האלה נסמן ב-\L{$(*)$}.
+
+\L{$T$} נקרא אופרטור נורמלי \L{$(\text{Normal operator})$} אם \L{%
+\[
+TT^{*}=T^{*}T
+\]
+}%
+
+\textcolor{violet}{אינטואיציה: המקבילה האופרטורית למספר מרוכב רגיל
+)נורמלי...(. \L{$z\overline{z}=\overline{z}z$}. אופרטור נורמלי הוא
+אופרטור \textquotedblleft מנומס\textquotedblright{} שמתחלף עם הצמוד
+שלו. במרחב מרוכב מממד סופי, זו בדיוק המשפחה של האופרטורים שאפשר ללכסן
+בבסיס אורתונורמלי. כלומר, קיימת מערכת צירים מאונכת שבה האופרטור פועל
+על כל ציר בנפרד, בלי לעוות את הזוויות שבין הצירים. שלושת הסוגים הבאים
+הם כולם מקרים פרטיים וחשובים בתוך משפחת האופרטורים הנורמליים.}
+
+\L{$T$} נקרא צמוד לעצמו \L{$(\text{Self-adjoint})$} אם \L{%
+\[
+T^{*}=T
+\]
+}%
+
+\textcolor{violet}{אינטואיציה: המקבילה האופרטורית למספר ממשי רגיל
+\L{$z=\overline{z}$}. כל הערכים העצמיים שלו הם ממשיים. גאומטרית,
+הוא מבצע רק מתיחה, כיווץ או היפוך כיוון לאורך צירים מאונכים\L{$;$}
+בלי שום סיבוב מרוכב.}
+
+\L{$T$} נקרא אנטי-צמוד לעצמו \L{$(\text{Skew-adjoint})$} אם \L{%
+\[
+T^{*}=-T
+\]
+}%
+
+\textcolor{violet}{אינטואיציה: המקבילה האופרטורית למספר מדומה טהור
+\L{$\overline{z}=-z$}. לכן כל הערכים העצמיים של אופרטור אנטי-צמוד
+לעצמו הם מדומים טהורים )או אפס(.}
+
+\L{$T$} נקרא אופרטור אוניטרי \L{$(\text{Unitary operator})$} אם
+\L{%
+\[
+T^{*}T=I
+\]
+}%
+כאשר \L{$I=\text{Id}_{V}$}. 
+
+\textcolor{violet}{אינטואיציה: המקבילה האופרטורית למעגל היחידה, \L{$\overline{z}z=\left|z\right|^{2}=1$}.
+אלה בדיוק המספרים שנמצאים על מעגל היחידה, שערכם המוחלט הוא אחת. כשמכפילים
+מספר מרוכב במספר שנמצא על מעגל היחידה, לא משנים את האורך שלו אלא רק
+מסובבים אותו. באופן זהה, אופרטור אוניטרי הוא טרנספורמציה קשיחה - סיבוב,
+שיקוף או שילוב שלהם - ששומרת על אורכים ועל זוויות בין וקטורים. במימד
+סופי, המשמעות היא גם שההופכי של האופרטור הוא הצמוד שלו.}
+\end{defn*}
+
+\section{\textcolor{blue}{{]}חשוב{[}} טבלה מסכמת - הערכים העצמיים של אופרטורים
+לינאריים מיוחדים}
+
+בהנחה שההנחות \L{$(*)$} מתקיימות ו-\L{$\lambda$} ערך עצמי של \L{$T$}.\\
+
+\begin{center}
+\noindent\begin{minipage}[t]{1\columnwidth}%
+\begin{center}
+\begin{tabular}{|c|c|p{7cm}|}
+\hline 
+\R{סוג האופרטורים} & \R{תנאי מגדיר} & תכונות הערכים העצמיים
+
+)התנאי גורר אותן ולא להפך(\tabularnewline
+\hline 
+\R{אופרטור נורמלי} & \R{\L{$TT^{*}=T^{*}T$}} & \L{$Tv=\lambda v\iff T^{*}v=\overline{\lambda}v$}\tabularnewline
+\hline 
+\R{צמוד לעצמו} & \R{\L{$T^{*}=T$}} & כל הערכים העצמיים הם ממשיים )\L{$\lambda\in\mathbb{R}$}(.\tabularnewline
+\hline 
+\R{אנטי-צמוד לעצמו} & \R{\L{$T^{*}=-T$}} & כל הערכים העצמיים הם מדומים )\L{$\text{Re}(\lambda)=0$}(.\tabularnewline
+\hline 
+\R{אופרטור אוניטרי} & \R{\L{$T^{*}T=I$}} & )א( אם \L{$\mathbb{F}=\mathbb{C}$}, אז \L{$|\lambda|=1$}
+
+)הערכים העצמיים על מעגל היחידה(.
+
+)ב( אם \L{$\mathbb{F}=\mathbb{R}$}, אז \L{$T$} נקרא אופרטור אורתוגונלי,
+
+שזה מקרה פרטי, ומתקיים \L{$\lambda=\pm1$}.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{center}%
+\end{minipage}\medskip{}
+\par\end{center}
+\begin{rem*}
+הטבלה היא בעצם אוסף של משפטים שימושיים, ונוכיח אותם בהמשך ההרצאה.
+
+העמודה האמצעית היא הגדרה והעמודה הימנית נטענת רק בכיוון אחד: למשל,
+אם \L{$T$} צמוד לעצמו אז הערכים העצמיים שלו ממשיים, אבל העתקה שהערכים
+העצמיים שלה ממשיים היא לא בהכרח צמודה לעצמה.
+\end{rem*}
+
+\part{ערכים עצמיים של אופרטור צמוד לעצמו ושל אופרטור אנטי-צמוד לעצמו}
+
+\section{משפט - הערכים העצמיים של אופרטור צמוד לעצמו הם ממשיים, ושל אופרטור
+אנטי-צמוד לעצמו הם מדומים}
+\begin{thm*}
+נניח שההנחות \L{$(*)$} מתקיימות, ויהיו \L{$\lambda\in\mathbb{F}$}
+ו-\L{$v\in V$} כך ש- \L{%
+\[
+Tv=\lambda v,\quad v\neq0_{V}
+\]
+}%
+)כלומר \L{$\lambda$} ערך עצמי של \L{$T$}, ו-\L{$v$} וקטור עצמי
+השייך לו(. אז:
+
+)א( אם \L{$T^{*}=T$}, אז \L{%
+\[
+\lambda\in\mathbb{R}
+\]
+}%
+
+)ב( אם \L{$T^{*}=-T$}, אז \L{%
+\[
+\text{Re}(\lambda)=0
+\]
+}%
+\end{thm*}
+\begin{rem*}
+\L{$\text{Re}(\lambda)=0$} אומר ש-\L{$\lambda$} מדומה טהור, כלומר
+\L{$\lambda=iy$} עבור \L{$y\in\mathbb{R}$}. בפרט, ייתכן ש- \L{$\lambda=0$}.
+
+כאשר \L{$\mathbb{F}=\mathbb{R}$}, חלק )א( מתקיים תמיד, וחלק )ב( אומר
+ש- \L{$\lambda=0$}. 
+\end{rem*}
+
+\subsection{הוכחה של )א(: אם \L{$T^{*}=T$} אז \L{$\lambda\in\mathbb{R}$}}
+\begin{proof}
+1. לפי ההגדרה של ההעתקה הצמודה )הרצאה \L{$13$}( ולפי ההנחה \L{$T^{*}=T$}:
+\L{%
+\[
+\underbrace{\langle Tv,v\rangle_{V}}_{=\lambda\langle v,v\rangle_{V}}=\langle v,T^{*}v\rangle_{V}=\underbrace{\langle v,Tv\rangle_{V}}_{=\overline{\lambda}\langle v,v\rangle_{V}}
+\]
+}%
+כי \L{$Tv=\lambda v$}, ולפי הומוגניות ברכיב הראשון והומוגניות-צמודה
+ברכיב השני: \L{%
+\[
+\langle Tv,v\rangle_{V}=\langle\lambda v,v\rangle_{V}=\lambda\langle v,v\rangle_{V},\quad\langle v,Tv\rangle_{V}=\langle v,\lambda v\rangle_{V}=\overline{\lambda}\langle v,v\rangle_{V}
+\]
+}%
+
+2. אזי נקבל: \L{%
+\[
+\lambda\langle v,v\rangle_{V}=\overline{\lambda}\langle v,v\rangle_{V}
+\]
+}%
+\L{%
+\[
+\therefore\quad(\lambda-\overline{\lambda})\langle v,v\rangle_{V}=0
+\]
+}%
+אבל \L{$v$} וקטור עצמי של \L{$T$}, לכן \L{$v\neq0_{V}$}, ולפי אקסיומת
+הודאות \L{$\langle v,v\rangle_{V}\neq0$}.
+
+לכן \L{$\lambda-\overline{\lambda}=0$}, כלומר \L{$\lambda=\overline{\lambda}$},
+ולכן \L{$\lambda\in\mathbb{R}$}, כנדרש.
+\end{proof}
+
+\subsection{הוכחה של )ב(: אם \L{$T^{*}=-T$} אז \L{$\text{Re}(\lambda)=0$}}
+\begin{proof}
+1. לפי ההגדרה של ההעתקה הצמודה )הרצאה \L{$13$}(, לפי ההנחה \L{$T^{*}=-T$}
+ולפי הומוגניות-צמודה ברכיב השני )הצמוד של \L{$-1$} הוא \L{$-1$}(:
+\L{%
+\[
+\langle Tv,v\rangle_{V}=\langle v,T^{*}v\rangle_{V}=\langle v,-Tv\rangle_{V}=-\langle v,Tv\rangle_{V}
+\]
+}%
+
+2. כמו בהוכחה של )א(, \L{$\langle Tv,v\rangle_{V}=\lambda\langle v,v\rangle_{V}$}
+ו- \L{$\langle v,Tv\rangle_{V}=\overline{\lambda}\langle v,v\rangle_{V}$},
+לכן \L{%
+\[
+\lambda\langle v,v\rangle_{V}=-\overline{\lambda}\langle v,v\rangle_{V}
+\]
+}%
+\L{%
+\[
+\therefore\quad(\lambda+\overline{\lambda})\langle v,v\rangle_{V}=0
+\]
+}%
+\L{$v\neq0_{V}$}, לכן לפי אקסיומת הודאות \L{$\langle v,v\rangle_{V}\neq0$},
+ולכן \L{%
+\[
+\lambda=-\overline{\lambda}
+\]
+}%
+
+3. נכתוב \L{$\lambda=x+iy$} כאשר \L{$x=\text{Re}(\lambda)$} ו- \L{$y=\text{Im}(\lambda)$}.
+
+אז \L{$\overline{\lambda}=x-iy$}, ו- \L{%
+\[
+\lambda=-\overline{\lambda}\iff x+iy=-x+iy
+\]
+}%
+לכן \L{$x=-x$}, כלומר \L{$x=0$}, ולכן \L{%
+\[
+\text{Re}(\lambda)=0
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\section{דוגמה - הערכים העצמיים של מטריצה \L{$2\times2$} צמודה לעצמה}
+\begin{problem*}
+יהיו \L{%
+\[
+A=\begin{pmatrix}\alpha & \beta\\
+\gamma & \delta
+\end{pmatrix}\in\text{Mat}(2\times2,\mathbb{C})
+\]
+}%
+\L{%
+\[
+B=\begin{pmatrix}\gamma & \nu\\
+\psi & \chi
+\end{pmatrix}\in\text{Mat}(2\times2,\mathbb{C})
+\]
+}%
+)א( מתי \L{$A^{*}=A$}?
+
+)ב( נניח ש- \L{$A^{*}=A$}. הראו שהערכים העצמיים של \L{$A$} ממשיים.
+\end{problem*}
+\begin{sol*}
+שלבים \L{$1$} ו-\L{$2$} עונים על )א(, ושלבים \L{$3$} עד \L{$5$}
+עונים על )ב(.
+
+1. לפי ההגדרה של מטריצה צמודה )הרצאה \L{$13$}(, \L{%
+\[
+A^{*}=\begin{pmatrix}\overline{\alpha} & \overline{\gamma}\\
+\overline{\beta} & \overline{\delta}
+\end{pmatrix}
+\]
+}%
+לכן \L{%
+\[
+A^{*}=A\iff\begin{pmatrix}\overline{\alpha} & \overline{\gamma}\\
+\overline{\beta} & \overline{\delta}
+\end{pmatrix}=\begin{pmatrix}\alpha & \beta\\
+\gamma & \delta
+\end{pmatrix}
+\]
+}%
+
+2. השוויון בין המטריצות הוא ארבעה שוויונות בין האיברים: \L{$\overline{\alpha}=\alpha$},
+\L{$\overline{\delta}=\delta$}, \L{$\overline{\gamma}=\beta$} ו-
+\L{$\overline{\beta}=\gamma$}.
+
+שני השוויונות האחרונים שקולים זה לזה )לוקחים צמוד בשני האגפים(, לכן
+יש כאן שלושה תנאים: \L{%
+\[
+\alpha=\overline{\alpha},\quad\delta=\overline{\delta},\quad\beta=\overline{\gamma}
+\]
+}%
+כלומר \L{$\alpha,\delta\in\mathbb{R}$} ו- \L{$\gamma=\overline{\beta}$}.
+קיבלנו פרמטריזציה של המטריצות \L{$2\times2$} הצמודות לעצמן: \L{%
+\[
+A^{*}=A\iff A=\begin{pmatrix}\alpha & \beta\\
+\overline{\beta} & \delta
+\end{pmatrix},\quad\alpha\in\mathbb{R},\ \delta\in\mathbb{R},\ \beta\in\mathbb{C}
+\]
+}%
+
+3. נניח ש- \L{$A^{*}=A$}, כלומר \L{$A$} מהצורה שמצאנו.
+
+לפי המשפט על אפיון ערכים עצמיים באמצעות דטרמיננטה )הרצאה \L{$2$}(,
+\L{$\lambda$} ערך עצמי של \L{$A$} אם\textquotedblright ם \L{$\det(\lambda I_{2}-A)=0$}.
+נחשב: \L{%
+\begin{align*}
+\det(\lambda I_{2}-A) & =\begin{vmatrix}\lambda-\alpha & -\beta\\
+-\overline{\beta} & \lambda-\delta
+\end{vmatrix}=(\lambda-\alpha)(\lambda-\delta)-\beta\overline{\beta}\\
+ & =(\lambda-\alpha)(\lambda-\delta)-|\beta|^{2}
+\end{align*}
+}%
+לכן הערכים העצמיים של \L{$A$} הם הפתרונות של \L{%
+\[
+\lambda^{2}-(\alpha+\delta)\lambda+\alpha\delta-|\beta|^{2}=0
+\]
+}%
+
+4. זו משוואה ריבועית של המשתנה \L{$\lambda$} עם מקדמים ממשיים. נחשב
+את הדיסקרימיננטה: \L{%
+\begin{align*}
+\Delta & =(\alpha+\delta)^{2}-4(\alpha\delta-|\beta|^{2})\\
+ & =\alpha^{2}+2\alpha\delta+\delta^{2}-4\alpha\delta+4|\beta|^{2}\\
+ & =\alpha^{2}-2\alpha\delta+\delta^{2}+4|\beta|^{2}\\
+ & =(\alpha-\delta)^{2}+4|\beta|^{2}
+\end{align*}
+}%
+
+5. \L{$\alpha,\delta\in\mathbb{R}$}, לכן \L{$(\alpha-\delta)^{2}\geq0$},
+וגם \L{$|\beta|^{2}\geq0$}. לכן \L{%
+\[
+\Delta=(\alpha-\delta)^{2}+4|\beta|^{2}\geq0
+\]
+}%
+כלומר ל-\L{$\Delta$} יש שורש ממשי, ולפי נוסחת השורשים \L{%
+\[
+\lambda=\frac{(\alpha+\delta)\pm\sqrt{(\alpha-\delta)^{2}+4|\beta|^{2}}}{2}\in\mathbb{R}
+\]
+}%
+
+\textcolor{teal}{יבגני הגיע לאותה תוצאה אבל עם השלמה לריבוע במקום
+נוסחת השורשים: \L{$\left(\lambda-\frac{\alpha+\delta}{2}\right)^{2}=|\beta|^{2}+\frac{(\alpha-\delta)^{2}}{4}$}.}
+
+\textcolor{teal}{מתחת לשורש יש מספר אי-שלילי, ולכן לא מופיע כאן מספר
+מדומה.}
+\end{sol*}
+
+\section{מסקנה - הצורה של מטריצה הרמיטית}
+\begin{defn*}
+תהי \L{$H\in\text{Mat}(n\times n,\mathbb{C})$}. 
+
+\L{$H$} נקראת מטריצה הרמיטית \L{$(\text{Hermitian matrix})$}, או
+מטריצה צמודה לעצמה, אם \L{%
+\[
+H^{*}=H
+\]
+}%
+כאשר \L{$H^{*}$} היא המטריצה הצמודה של \L{$H$} )הרצאה \L{$13$}(:
+משחלפים את \L{$H$} ולוקחים צמוד מרוכב של כל איבר. כלומר \L{%
+\[
+\forall l,j\in\{1,\dots,n\}:\quad H_{j,l}=\overline{H_{l,j}}
+\]
+}%
+\end{defn*}
+\begin{rem*}
+יבגני: מטריצה כזו מסמנים בדרך כלל ב-\L{$H$}, על שם המתמטיקאי ארמיט
+\L{$(\text{Hermite})$}.
+\end{rem*}
+\begin{cor*}
+תהי \L{$H\in\text{Mat}(n\times n,\mathbb{C})$} כך ש- \L{%
+\[
+H^{*}=H
+\]
+}%
+אם \L{$H_{l,j}=x+yi$}, אז נסמן \L{%
+\[
+H_{l,j}^{R}=x\in\mathbb{R},\quad H_{l,j}^{I}=y\in\mathbb{R}
+\]
+}%
+
+מסיבה זו, \L{$\overline{H_{l,j}}=H_{l,j}^{R}-H_{l,j}^{I}i$}.
+
+אז \L{%
+\[
+H=\begin{pmatrix}H_{1,1} & H_{1,2}^{R}+H_{1,2}^{I}i & \cdots & H_{1,n}^{R}+H_{1,n}^{I}i\\
+H_{1,2}^{R}-H_{1,2}^{I}i & H_{2,2} &  & \vdots\\
+\vdots &  & \ddots\\
+H_{1,n}^{R}-H_{1,n}^{I}i & \cdots &  & H_{n,n}
+\end{pmatrix}
+\]
+}%
+ומתקיים \L{%
+\[
+\forall1\leq l\leq n:\quad H_{l,l}\in\mathbb{R}
+\]
+}%
+\end{cor*}
+\begin{rem*}
+בדוגמה ראינו את הצורה הזו עבור \L{$n=2$}.
+
+לא משנה מה גודל המטריצה, תמיד אפשר לכתוב במפורש מטריצה צמודה לעצמה.
+\end{rem*}
+\begin{rem*}
+המסקנה נובעת מההגדרה של מטריצה צמודה )הרצאה \L{$13$}(, כמו בדוגמה:
+אם \L{$H_{l,j}$} הוא האיבר של \L{$H$} במקום \L{$(l,j)$}, אז \L{$H^{*}=H$}
+אם\textquotedblright ם \L{%
+\[
+\forall l,j\in\{1,\dots,n\}:H_{j,l}=\overline{H_{l,j}}
+\]
+}%
+
+עבור \L{$l=j$} זה אומר ש-\L{$H_{l,l}=\overline{H_{l,l}}$}, כלומר
+האיברים על האלכסון ממשיים.
+
+עבור \L{$l<j$} זה אומר שאם \L{$H_{l,j}=H_{l,j}^{R}+iH_{l,j}^{I}$},
+אז \L{$H_{j,l}=H_{l,j}^{R}-iH_{l,j}^{I}$}.
+
+זה עובד גם בכיוון ההפוך: כל מטריצה מהצורה הזו מקיימת \L{$H^{*}=H$}. 
+\end{rem*}
+
+\section{טענה - כל הערכים העצמיים של מטריצה הרמיטית הם ממשיים}
+\begin{claim*}
+תהי \L{$H\in\text{Mat}(n\times n,\mathbb{C})$} כך ש- \L{%
+\[
+H^{*}=H
+\]
+}%
+אז כל הערכים העצמיים של \L{$H$} הם ממשיים.
+\end{claim*}
+\begin{rem*}
+יבגני אמר שכמעט אין כאן מה להוכיח, אבל כדאי לראות איך עוברים ממשפט
+על ה\textquotedblright ל למטריצות. בהמשך נתרגם כך גם דברים אחרים.
+\end{rem*}
+בהפסקה יבגני אמר ששאלה כזו לא תישאל במבחן.
+\begin{proof}
+1. נסתכל על \L{$V=\mathbb{C}^{n}$} עם המכפלה הפנימית הסטנדרטית )הרצאה
+\L{$9$}(: \L{%
+\[
+\langle\alpha,\beta\rangle_{\mathbb{C}^{n}}=\sum_{l=1}^{n}\alpha_{l}\overline{\beta_{l}}
+\]
+}%
+כאשר \L{$\alpha=(\alpha_{1},\dots,\alpha_{n})$} ו- \L{$\beta=(\beta_{1},\dots,\beta_{n})$},
+ויהי \L{%
+\[
+\mathcal{B}_{V}=(e_{1},\dots,e_{n})
+\]
+}%
+בסיס אורתונורמלי של \L{$V$} )למשל הבסיס הסטנדרטי, שראינו בהרצאה \L{$9$}
+שהוא אורתונורמלי(.
+
+2. נגדיר \L{$T\in\mathcal{L}(\mathbb{C}^{n})$} על ידי \L{%
+\[
+\forall1\leq j\leq n:\quad T(e_{j})=\sum_{l=1}^{n}H_{l,j}e_{l}
+\]
+}%
+כאשר \L{$H_{l,j}$} הוא האיבר של \L{$H$} במקום \L{$(l,j)$} )ה\textquotedblright ל
+מוגדרת ביחידות ע\textquotedblright י הערכים שלה על בסיס: לינארית \L{$1$},
+הרצאה \L{$18$}(.
+
+לפי ההגדרה של המטריצה המייצגת )לינארית \L{$1$}, הרצאה \L{$18$}(,
+העמודה ה-\L{$j$} של \L{$M(T,\mathcal{B}_{V},\mathcal{B}_{V})$} מורכבת
+מהמקדמים של \L{$T(e_{j})$} בבסיס \L{$\mathcal{B}_{V}$}, לכן \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=H
+\]
+}%
+\textcolor{violet}{\L{%
+\[
+T:\mathbb{C}^{n}\rightarrow\mathbb{C}^{n},\quad T\left(e_{i}\right)=H_{1,i}e_{1}+H_{2,i}e_{2}+\dots+H_{n,i}e_{n}
+\]
+}%
+\L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}| &  & |\\
+\left[T\left(e_{1}\right)\right]_{\mathcal{B}_{V}} & \dots & \left[T\left(e_{n}\right)\right]_{\mathcal{B}_{V}}\\
+| &  & |
+\end{pmatrix}=\begin{pmatrix}H_{1,1} & \dots & H_{1,n}\\
+\vdots & \dots & \vdots\\
+H_{n,1} & \dots & H_{n,n}
+\end{pmatrix}=H
+\]
+}%
+}
+
+3. \L{$\mathcal{B}_{V}$} בסיס אורתונורמלי, לכן לפי המשפט על המטריצה
+המייצגת של ההעתקה הצמודה בבסיסים אורתונורמליים )הרצאה \L{$13$}(:
+\L{%
+\[
+M(T^{*},\mathcal{B}_{V},\mathcal{B}_{V})=\left(M(T,\mathcal{B}_{V},\mathcal{B}_{V})\right)^{*}=H^{*}
+\]
+}%
+לפי ההנחה \L{$H^{*}=H$}, לכן \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=H=H^{*}=M(T^{*},\mathcal{B}_{V},\mathcal{B}_{V})
+\]
+}%
+העתקה לינארית נקבעת על ידי המטריצה המייצגת שלה )לינארית \L{$1$},
+הרצאה \L{$18$}(, לכן \L{%
+\[
+T=T^{*}
+\]
+}%
+
+4. \L{$T$} צמוד לעצמו, לכן לפי המשפט מתחילת ההרצאה )הערכים העצמיים
+של אופרטור צמוד לעצמו הם ממשיים( כל הערכים העצמיים של \L{$T$} ממשיים.
+
+לפי המשפט על אפיון ערכים עצמיים באמצעות דטרמיננטה )הרצאה \L{$2$}(,
+\L{$\lambda\in\mathbb{C}$} ערך עצמי של \L{$T$} אם\textquotedblright ם
+\L{$\det(M(T,\mathcal{B}_{V},\mathcal{B}_{V})-\lambda I_{n})=0$},
+כלומר אם\textquotedblright ם \L{$\lambda$} ערך עצמי של \L{$H$}.
+כלומר ל-\L{$T$} ול-\L{$H$} יש אותם ערכים עצמיים.
+
+לכן כל הערכים העצמיים של \L{$H$} ממשיים, כנדרש. 
+\end{proof}
+
+\section{מסקנה - מטריצה אנטי-הרמיטית}
+\begin{cor*}
+נגדיר \L{%
+\[
+H=\begin{pmatrix}iH_{1,1} & H_{1,2}^{R}+iH_{1,2}^{I} & \cdots & H_{1,n}^{R}+iH_{1,n}^{I}\\
+-H_{1,2}^{R}+iH_{1,2}^{I} & iH_{2,2} & \cdots\\
+\vdots &  & \ddots\\
+-H_{1,n}^{R}+iH_{1,n}^{I} & \cdots &  & iH_{n,n}
+\end{pmatrix}\in\text{Mat}(n\times n,\mathbb{C})
+\]
+}%
+כאשר \L{%
+\[
+H_{1,1},\dots,H_{n,n}\in\mathbb{R}
+\]
+}%
+\L{%
+\[
+\forall1\leq l<j\leq n:\quad H_{l,j}^{R}\in\mathbb{R},\ H_{l,j}^{I}\in\mathbb{R},\ H_{l,j}=H_{l,j}^{R}+iH_{l,j}^{I}
+\]
+}%
+אז \L{%
+\[
+H^{*}=-H
+\]
+}%
+וכל הערכים העצמיים של \L{$H$} מדומים, כלומר \L{$\text{Re}(\lambda)=0$}
+לכל ערך עצמי \L{$\lambda$} של \L{$H$}.
+\end{cor*}
+\begin{proof}
+נסמן ב- \L{$h_{l,j}$} את האיבר של \L{$H$} במקום \L{$(l,j)$}.
+
+בפרט, \L{$H_{l,l}$} הוא לא האיבר שעל האלכסון: האיבר שעל האלכסון הוא
+\L{$h_{l,l}=iH_{l,l}$}.
+
+1. נרצה להוכיח ש- \L{$H^{*}=-H$}, כלומר שלכל \L{$l,j\in\{1,\dots,n\}$}
+האיבר במקום \L{$(l,j)$} של \L{$H^{*}$}, שהוא \L{$\overline{h_{j,l}}$}
+)הרצאה \L{$13$}(, שווה ל- \L{$-h_{l,j}$}.
+
+יהי \L{$l\in\{1,\dots,n\}$}.
+
+\L{$H_{l,l}\in\mathbb{R}$}, לכן על האלכסון של \L{$H^{*}$} מתקיים:
+\L{%
+\[
+\overline{h_{l,l}}=\overline{iH_{l,l}}=-iH_{l,l}=-h_{l,l}
+\]
+}%
+יהיו \L{$1\leq l<j\leq n$}.
+
+אז \L{%
+\[
+h_{l,j}=H_{l,j}^{R}+iH_{l,j}^{I}
+\]
+}%
+\L{%
+\[
+h_{j,l}=-H_{l,j}^{R}+iH_{l,j}^{I}
+\]
+}%
+\L{%
+\[
+H_{l,j}^{R},H_{l,j}^{I}\in\mathbb{R}
+\]
+}%
+לכן \L{%
+\[
+\overline{h_{l,j}}=H_{l,j}^{R}-iH_{l,j}^{I}=-h_{j,l}
+\]
+}%
+\L{%
+\[
+\overline{h_{j,l}}=-H_{l,j}^{R}-iH_{l,j}^{I}=-h_{l,j}
+\]
+}%
+לכן בסה\textquotedblright כ קיבלנו ש- \L{$H^{*}=-H$}.
+
+2. נגדיר \L{$T\in\mathcal{L}(\mathbb{C}^{n})$} כמו בהוכחה של הטענה
+הקודמת, עם אותו בסיס אורתונורמלי \L{$\mathcal{B}_{V}$} של \L{$V=\mathbb{C}^{n}$}:
+\L{%
+\[
+\forall1\leq j\leq n:\quad T(e_{j})=\sum_{l=1}^{n}h_{l,j}e_{l}
+\]
+}%
+אז \L{$M(T,\mathcal{B}_{V},\mathcal{B}_{V})=H$}, ולפי המשפט על המטריצה
+המייצגת של ההעתקה הצמודה )הרצאה \L{$13$}( ולפי שלב \L{$1$}: \L{%
+\[
+M(T^{*},\mathcal{B}_{V},\mathcal{B}_{V})=H^{*}=-H\underset{\left(1\right)}{=}M(-T,\mathcal{B}_{V},\mathcal{B}_{V})
+\]
+}%
+\L{$\left(1\right)$} כי \L{%
+\[
+\forall j\in\left\{ 1,\dots,n\right\} :\quad(-T)(e_{j})=-T(e_{j})
+\]
+}%
+העתקה לינארית נקבעת על ידי המטריצה המייצגת שלה )לינארית \L{$1$},
+הרצאה \L{$18$}(, לכן \L{%
+\[
+T^{*}=-T
+\]
+}%
+
+3. לפי המשפט מתחילת ההרצאה )הערכים העצמיים של אופרטור אנטי-צמוד לעצמו
+הם מדומים(, \L{$\text{Re}(\lambda)=0$} לכל ערך עצמי \L{$\lambda$}
+של \L{$T$}.
+
+כמו בהוכחה של הטענה הקודמת, ל-\L{$T$} ול-\L{$H$} יש אותם ערכים עצמיים,
+לכן כל הערכים העצמיים של \L{$H$} מדומים, כנדרש.
+
+\textcolor{teal}{יבגני לא כתב את ההוכחה בהרצאה אלא אמר שזו אותה הוכחה
+כמו בטענה הקודמת.}
+\end{proof}
+
+\section{הערה - למה מטריצה צמודה והעתקה צמודה זו הכללה של הצמוד המרוכב לוקטורים
+ולמטריצות}
+\begin{rem*}
+המשמעות של הכוכבית תלויה באובייקט.
+
+\L{$\bullet$} עבור העתקה לינארית \L{$T$}, \L{$T^{*}$} היא ההעתקה
+הצמודה.
+
+\L{$\bullet$} עבור מטריצה \L{$A$}, \L{$A^{*}$} היא המטריצה הצמודה:
+משחלפים, ואחר כך לוקחים צמוד מרוכב של כל איבר.
+
+\L{$\bullet$} בנוסחה \L{$\langle\alpha,\beta\rangle_{\mathbb{C}^{n}}=\sum\limits_{l=1}^{n}\alpha_{l}\overline{\beta_{l}}$}
+הקו הוא הצמוד של המספר המרוכב \L{$\beta_{l}$}, ולא של וקטור.
+
+\L{$\bullet$} ל-\L{$\overline{v}$}, כאשר \L{$v$} וקטור, אין משמעות.
+זה סתם סימון.
+
+אפשר להסתכל על וקטור כעל מטריצה: \L{%
+\[
+v=\begin{pmatrix}\alpha_{1}\\
+\vdots\\
+\alpha_{n}
+\end{pmatrix}\in\text{Mat}(n\times1,\mathbb{C})
+\]
+}%
+ולמטריצה כזו יש מטריצה צמודה: \L{%
+\[
+v^{*}=(\overline{\alpha_{1}},\dots,\overline{\alpha_{n}})
+\]
+}%
+כאשר \L{$n=1$}, \L{$v^{*}$} הוא פשוט הצמוד המרוכב של המספר.
+
+כלומר הכוכבית היא הכללה של הצמוד המרוכב לוקטורים ולמטריצות, והקו הוא
+המקרה הפרטי של מטריצה \L{$1\times1$}.
+
+צריך להיזהר לא לכתוב \L{$\overline{v}$} על וקטור במבחן, כי זה חסר
+משמעות.
+\end{rem*}
+
+\part{ערכים עצמיים של אופרטור אוניטרי}
+
+\section{משפט - הערכים העצמיים של אופרטור אוניטרי מקיימים \L{$|\lambda|=1$}}
+\begin{thm*}
+נניח שההנחות \L{$(*)$} מתקיימות ו-\L{$T$} אופרטור אוניטרי: \L{%
+\[
+TT^{*}=T^{*}T=I
+\]
+}%
+ויהיו \L{$\lambda\in\mathbb{F}$} ו-\L{$v\in V$} כך ש- \L{%
+\[
+Tv=\lambda v,\quad v\neq0_{V}
+\]
+}%
+אז \L{%
+\[
+|\lambda|=1
+\]
+}%
+\end{thm*}
+\begin{rem*}
+בהגדרה של אופרטור אוניטרי דרשנו רק \L{$T^{*}T=I$}, כי זה כבר גורר
+ש-\L{$TT^{*}=I$}.
+
+\L{$T$} חח\textquotedblright ע: \L{%
+\[
+\forall u\in V\text{ s.t }T\left(u\right)=0_{V},\ u=T^{*}\left(T\left(u\right)\right)=T^{*}\left(0_{V}\right)=0_{V}
+\]
+}%
+\L{$T$} על: \L{$V$} נ\textquotedblright ס, לכן לפי הטענה שה”ל בין
+מרחבים נ”ס מאותו מימד היא חח”ע אם”ם היא על, \L{$T$} גם על )לינארית
+\L{$1$}, הרצאה \L{$16$}(.
+
+\L{%
+\[
+T^{*}T=I
+\]
+}%
+\L{%
+\[
+\therefore T^{*}TT^{*}=IT^{*}
+\]
+}%
+
+אבל \L{$T$} חח\textquotedblright ע ועל, לכן היא הפיכה, כלומר זה אומר
+ש-\L{%
+\[
+T^{-1}=T^{*}
+\]
+}%
+
+לכן\L{%
+\[
+TT^{*}=TT^{-1}=I
+\]
+}%
+\end{rem*}
+\begin{cor*}
+לאופרטור אוניטרי יש הופכי, והוא \L{$T^{*}$}.
+\end{cor*}
+\begin{rem*}
+ההוכחה לא תלויה בשדה, אבל המסקנה ממנה כן.
+
+מעל \L{$\mathbb{C}$} המשפט אומר שהערכים העצמיים הם על מעגל היחידה.
+
+מעל \L{$\mathbb{R}$} הערך העצמי \L{$\lambda$} ממשי ו- \L{$|\lambda|=1$},
+לכן \L{$\lambda=1$} או \L{$\lambda=-1$}.
+\end{rem*}
+\begin{proof}
+1. נחשב:\L{%
+\begin{align*}
+\left\langle v,v\right\rangle  & =\left\langle I\left(v\right),v\right\rangle \\
+ & \underset{\left(1\right)}{=}\left\langle T^{*}\left(T\left(v\right)\right),v\right\rangle \\
+ & \underset{\left(2\right)}{=}\left\langle T\left(v\right),\left(T^{*}\right)^{*}\left(v\right)\right\rangle \\
+ & \underset{\left(3\right)}{=}\left\langle T\left(v\right),T\left(v\right)\right\rangle \\
+ & \underset{\left(4\right)}{=}\left\langle \lambda v,\lambda v\right\rangle \\
+ & \underset{\left(5\right)}{=}\lambda\overline{\lambda}\left\langle v,v\right\rangle =\left|\lambda\right|^{2}\left\langle v,v\right\rangle 
+\end{align*}
+}%
+
+\L{$(1)$} \L{$T^{*}T=I$}
+
+\L{$\left(2\right)$} הגדרת העתקה צמודה
+
+\L{$\left(3\right)$} הרצאה \L{$13$}, טענה: תכונות של העתקה צמודה,
+תכונה שלישית
+
+\L{$\left(4\right)$} הנחנו \L{$Tv=\lambda v$}
+
+\L{$\left(5\right)$} הומוגניות ברכיב הראשון והומוגניות-צמודה ברכיב
+השני
+
+{\beginL 2\endL}. לכן \L{%
+\[
+(|\lambda|^{2}-1)\langle v,v\rangle_{V}=\underset{=\left\langle v,v\right\rangle }{\underbrace{\left|\lambda\right|^{2}\left\langle v,v\right\rangle }}-\left\langle v,v\right\rangle =0
+\]
+}%
+אבל \L{$v\neq0_{V}$}, לכן לפי אקסיומת הודאות \L{$\left\langle v,v\right\rangle \neq0$},
+ולכן \L{%
+\[
+|\lambda|^{2}=1
+\]
+}%
+\L{$|\lambda|\geq0$}, לכן \L{$|\lambda|=1$}, כנדרש.
+\end{proof}
+
+\part{אופרטורים נורמליים}
+
+\section{הערה - אופרטורים צמודים לעצמם, אנטי-צמודים לעצמם ואוניטריים הם גם
+אופרטורים נורמליים}
+
+\L{%
+\[
+T^{*}=T\ \Rightarrow\ T^{*}T=TT=TT^{*}
+\]
+}%
+\L{%
+\[
+T^{*}=-T\ \Rightarrow\ T^{*}T=-TT=T\circ-T=TT^{*}
+\]
+}%
+\L{%
+\begin{align*}
+T^{*}T & =I\ \Rightarrow\ \text{ we have seen that }T^{*}=T^{-1}\\
+ & \Rightarrow\ TT^{*}=TT^{-1}=I=T^{*}T
+\end{align*}
+}%
+
+\section{טענה - אופרטור צמוד לעצמו \L{$S$} שמקיים \L{$\forall v\in V:\ \langle Sv,v\rangle=0$}
+הוא אופרטור האפס}
+\begin{claim*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle_{V})$} מרחב מכפלה פנימית מעל
+\L{$\mathbb{F}$} )כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}(
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$S\in\mathcal{L}(V)$} כך ש- \L{%
+\[
+S^{*}=S
+\]
+}%
+וגם\L{%
+\[
+(**)\quad\forall v\in V:\quad\langle Sv,v\rangle=0
+\]
+}%
+אז \L{%
+\[
+S=0
+\]
+}%
+\end{claim*}
+\begin{proof}
+שלבים \L{$1$} ו-\L{$2$} מוכיחים את הטענה כאשר \L{$\mathbb{F}=\mathbb{C}$},
+ושלבים \L{$3$} ו-\L{$4$} מוכיחים אותה כאשר \L{$\mathbb{F}=\mathbb{R}$}.
+
+\textcolor{teal}{רעיון ההוכחה: ב-\L{$(**)$} מופיע אותו וקטור \L{$v$}
+בשני הרכיבים, ואנחנו רוצים מידע על \L{$\langle Su,w\rangle$} עבור
+שני וקטורים שונים \L{$u,w$}.}
+
+\textcolor{teal}{לכן נציג את \L{$\langle Su,w\rangle$} בעזרת ביטויים
+מהצורה \L{$\langle Sx,x\rangle$} )סימטריזציה(.}
+
+1. נניח ש- \L{$\mathbb{F}=\mathbb{C}$}, ויהיו \L{$u,w\in V$}. לפי
+\L{$(**)$} עם \L{$v=u+w$}, ולפי אדיטיביות בשני הרכיבים: \L{%
+\[
+0=\langle S(u+w),u+w\rangle=\langle Su,u\rangle+\langle Su,w\rangle+\langle Sw,u\rangle+\langle Sw,w\rangle
+\]
+}%
+לפי \L{$(**)$} גם \L{$\langle Su,u\rangle=0$} ו-\L{$\langle Sw,w\rangle=0$},
+לכן \L{%
+\[
+\forall u,w\in V:\quad\langle Su,w\rangle+\langle Sw,u\rangle=0
+\]
+}%
+
+2. השוויון הזה נכון לכל \L{$w\in V$}, ו-\L{$\mathbb{F}=\mathbb{C}$},
+לכן אפשר להציב בו גם את \L{$iw$}: \L{%
+\[
+\langle Su,iw\rangle+\langle S(iw),u\rangle=0
+\]
+}%
+לפי הומוגניות-צמודה ברכיב השני )\L{$\overline{i}=-i$}(, ולפי הלינאריות
+של \L{$S$} והומוגניות ברכיב הראשון: \L{%
+\[
+-i\langle Su,w\rangle+i\langle Sw,u\rangle=0
+\]
+}%
+נכפול ב-\L{$i$}: \L{%
+\[
+\langle Su,w\rangle-\langle Sw,u\rangle=0
+\]
+}%
+נחבר את זה לשוויון משלב \L{$1$} ונקבל \L{$2\langle Su,w\rangle=0$},
+לכן \L{%
+\[
+\forall u,w\in V:\quad\langle Su,w\rangle=0
+\]
+}%
+
+יהי \L{$u\in V$}. נבחר \L{$w=Su$} ונקבל \L{$\langle Su,Su\rangle=0$},
+לכן לפי אקסיומת הודאות \L{$Su=0_{V}$}. זה נכון לכל \L{$u\in V$},
+לכן \L{$S=0$}.
+
+3. נניח ש-\L{$\mathbb{F}=\mathbb{R}$}, ויהיו \L{$u,w\in V$}. החישוב
+בשלב \L{$1$} לא השתמש בכך ש-\L{$\mathbb{F}=\mathbb{C}$}, לכן גם
+כאן \L{%
+\[
+\langle Su,w\rangle+\langle Sw,u\rangle=0
+\]
+}%
+לפי ההגדרה של ההעתקה הצמודה, לפי ההנחה \L{$S^{*}=S$} ולפי הסימטריה
+של המכפלה הפנימית מעל \L{$\mathbb{R}$}: \L{%
+\[
+\langle Sw,u\rangle=\langle w,S^{*}u\rangle=\langle w,Su\rangle=\langle Su,w\rangle
+\]
+}%
+
+4. נציב את זה בשוויון הקודם ונקבל \L{$2\langle Su,w\rangle=0$}, לכן
+\L{%
+\[
+\forall u,w\in V:\quad\langle Su,w\rangle=0
+\]
+}%
+ולכן, כמו בסוף שלב \L{$2$}, \L{$S=0$} כנדרש.
+\end{proof}
+\begin{rem*}
+יבגני הוכיח כאן אחרת.
+\end{rem*}
+
+\section{משפט - \L{$T$} נורמלי אם\textquotedblright ם \L{$\forall v\in V:\quad\|Tv\|=\|T^{*}v\|$}}
+\begin{thm*}
+נניח שההנחות \L{$(*)$} מתקיימות. אז התנאים הבאים שקולים:
+
+\L{$(\text{I})$} \L{$T$} אופרטור נורמלי, כלומר \L{%
+\[
+TT^{*}=T^{*}T
+\]
+}%
+
+\L{$(\text{II})$} \L{%
+\[
+\forall v\in V:\quad\|Tv\|=\|T^{*}v\|
+\]
+}%
+\end{thm*}
+\begin{rem*}
+זו תכונה חשובה כי היא נותנת אפיון מלא לאופרטורים נורמליים. הכיוון
+החשוב בהוכחה הוא \L{$(\text{II})\Rightarrow(\text{I})$}, והוא גם
+הקשה יותר.
+\end{rem*}
+
+\subsection{הוכחה: \L{$(\text{I})\Rightarrow(\text{II})$}}
+\begin{proof}
+1. יהי \L{$v\in V$} ונניח ש-\L{$T$} אופרטור נורמלי. אז \L{%
+\begin{align*}
+\|Tv\|^{2} & =\langle Tv,Tv\rangle\underset{(1)}{=}\langle v,T^{*}Tv\rangle\\
+ & \underset{(2)}{=}\langle v,TT^{*}v\rangle\underset{(3)}{=}\langle T^{*}v,T^{*}v\rangle=\|T^{*}v\|^{2}
+\end{align*}
+}%
+
+\L{$(1)$} לפי ההגדרה של ההעתקה הצמודה.
+
+\L{$(2)$} ההנחה \L{$T^{*}T=TT^{*}$}.
+
+\L{$(3)$} לפי \L{$(T^{*})^{*}=T$} )הרצאה \L{$13$}( ולפי ההגדרה
+של ההעתקה הצמודה של \L{$T^{*}$}: \L{$\langle v,TT^{*}v\rangle=\langle v,(T^{*})^{*}(T^{*}v)\rangle=\langle T^{*}v,T^{*}v\rangle$}.
+
+2. שני האגפים הם ריבועים של מספרים אי-שליליים, לכן אפשר לקחת שורש:\L{%
+\[
+\|Tv\|=\|T^{*}v\|
+\]
+}%
+כלומר בסך הכל קיבלנו ש- \L{%
+\[
+\forall v\in V:\|Tv\|=\|T^{*}v\|
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה: \L{$(\text{II})\Rightarrow(\text{I})$}}
+\begin{proof}
+נניח ש- \L{%
+\[
+\forall v\in V:\quad\|Tv\|=\|T^{*}v\|
+\]
+}%
+ונסמן \L{%
+\[
+S=T^{*}T-TT^{*}
+\]
+}%
+מספיק להראות ש- \L{$S=0$} ונקבל את הנדרש. נראה ש-\L{$S$} מקיים את
+שני התנאים של הטענה הקודמת: אופרטור צמוד לעצמו \L{$S$} שמקיים \L{$\forall v\in V:\ \langle Sv,v\rangle=0$}
+הוא אופרטור האפס.
+
+1. \L{$S^{*}=S$}: לפי התכונות של ההעתקה הצמודה )הרצאה \L{$13$}(,
+\L{%
+\[
+S^{*}=\left(T^{*}T-TT^{*}\right)^{*}=(T^{*}T)^{*}-(TT^{*})^{*}=T^{*}(T^{*})^{*}-(T^{*})^{*}T^{*}=T^{*}T-TT^{*}=S
+\]
+}%
+
+2. נוכיח כי \L{$\forall v\in V:\langle Sv,v\rangle=0$}.
+
+יהי \L{$v\in V$}. אז \L{%
+\begin{align*}
+\langle Sv,v\rangle & =\langle T^{*}Tv,v\rangle-\langle TT^{*}v,v\rangle\\
+ & \underset{(1)}{=}\langle Tv,Tv\rangle-\langle T^{*}v,T^{*}v\rangle\\
+ & =\|Tv\|^{2}-\|T^{*}v\|^{2}\underset{(2)}{=}0
+\end{align*}
+}%
+
+\L{$(1)$} לפי ההגדרה של ההעתקה הצמודה ולפי \L{$(T^{*})^{*}=T$}.
+
+\L{$(2)$} לפי ההנחה.
+
+3. לכן לפי הטענה הקודמת \L{$S=0$}, כלומר \L{$T^{*}T=TT^{*}$}, כנדרש.
+
+\textcolor{teal}{אי אפשר להסיק ש-\L{$S=0$} ישירות, כמו בלמה מהרצאה
+\L{$13$}, כי כאן אותו \L{$v$} מופיע בשני הרכיבים. בשביל זה צריך
+את הטענה הקודמת.} 
+\end{proof}
+
+\section{משפט - ערכים עצמיים ווקטורים עצמיים של אופרטור נורמלי ושל הצמוד שלו}
+\begin{thm*}
+נניח שההנחות \L{$(*)$} מתקיימות ו-\L{$T$} אופרטור נורמלי, ויהיו
+\L{$\lambda\in\mathbb{F}$} ו-\L{$v\in V$} כך ש-\L{$v\neq0_{V}$}.
+אז \L{%
+\[
+Tv=\lambda v\iff T^{*}v=\overline{\lambda}v
+\]
+}%
+\end{thm*}
+\begin{rem*}
+כלומר \L{$v$} וקטור עצמי של \L{$T$} עם ערך עצמי \L{$\lambda$} אם\textquotedblright ם
+\L{$v$} וקטור עצמי של \L{$T^{*}$} עם ערך עצמי \L{$\overline{\lambda}$}.
+זו השורה הראשונה בטבלה. 
+\end{rem*}
+\begin{proof}
+1. נראה ש-\L{$T-\lambda I$} נורמלי. לפי התכונות של ההעתקה הצמודה
+)הרצאה \L{$13$}(, \L{$(T-\lambda I)^{*}=T^{*}-\overline{\lambda}I$},
+לכן \L{%
+\begin{align*}
+(T-\lambda I)^{*}(T-\lambda I) & =T^{*}T-\overline{\lambda}T-\lambda T^{*}+|\lambda|^{2}I\\
+ & \underset{(1)}{=}TT^{*}-\overline{\lambda}T-\lambda T^{*}+|\lambda|^{2}I\\
+ & =(T-\lambda I)(T-\lambda I)^{*}
+\end{align*}
+}%
+
+\L{$(1)$} \L{$T$} נורמלי.
+
+2. לפי המשפט הקודם עבור \L{$T-\lambda I$}, \L{%
+\[
+\forall v\in V:\quad\|(T-\lambda I)v\|=\|(T^{*}-\overline{\lambda}I)v\|
+\]
+}%
+נורמה של וקטור שווה ל-\L{$0$} אם\textquotedblright ם הוא וקטור האפס
+)הרצאה \L{$10$}(, לכן \L{%
+\[
+(T-\lambda I)v=0_{V}\iff(T^{*}-\overline{\lambda}I)v=0_{V}
+\]
+}%
+כלומר \L{$Tv=\lambda v$} אם\textquotedblright ם \L{$T^{*}v=\overline{\lambda}v$},
+כנדרש. 
+\end{proof}
+\begin{rem*}
+יבגני אמר שאלה כל התכונות של ערכים עצמיים שקשורות להעתקה הצמודה שצריך
+בינתיים. עכשיו נעבור להתעסק עם מה אפשר לומר על הוקטורים העצמיים. 
+\end{rem*}
+
+\section{דוגמה - אופרטור נורמלי על \L{$\mathbb{R}^{2}$} בלי ערכים עצמיים}
+\begin{problem*}
+נגדיר \L{$T\in\mathcal{L}(\mathbb{R}^{2})$}, עם המכפלה הפנימית הסטנדרטית,
+על ידי \L{%
+\[
+T\left((x_{1},x_{2})\right)=(2x_{1}-3x_{2},\ 3x_{1}+2x_{2})
+\]
+}%
+הראו ש-\L{$T$} נורמלי, ושאין לו ערכים עצמיים. 
+\end{problem*}
+\begin{sol*}
+1. הבסיס הסטנדרטי אורתונורמלי, לכן המטריצות של \L{$T$} ושל \L{$T^{*}$}
+בבסיס הזה הן )הרצאה \L{$13$}( \L{%
+\[
+A=\begin{pmatrix}2 & -3\\
+3 & 2
+\end{pmatrix},\quad A^{*}=\begin{pmatrix}2 & 3\\
+-3 & 2
+\end{pmatrix}
+\]
+}%
+ומתקיים \L{%
+\[
+A^{*}A=\begin{pmatrix}2 & 3\\
+-3 & 2
+\end{pmatrix}\begin{pmatrix}2 & -3\\
+3 & 2
+\end{pmatrix}=\begin{pmatrix}13 & 0\\
+0 & 13
+\end{pmatrix}
+\]
+}%
+\L{%
+\[
+AA^{*}=\begin{pmatrix}2 & -3\\
+3 & 2
+\end{pmatrix}\begin{pmatrix}2 & 3\\
+-3 & 2
+\end{pmatrix}=\begin{pmatrix}13 & 0\\
+0 & 13
+\end{pmatrix}
+\]
+}%
+לכן \L{$T^{*}T=TT^{*}$}, כלומר \L{$T$} נורמלי.
+
+2. לכל \L{$\lambda\in\mathbb{R}$}, \L{%
+\begin{align*}
+\det(\lambda I_{2}-A) & =\det\left(\begin{pmatrix}\lambda & 0\\
+0 & \lambda
+\end{pmatrix}-\begin{pmatrix}2 & -3\\
+3 & 2
+\end{pmatrix}\right)\\
+ & =\det\begin{pmatrix}\lambda-2 & 3\\
+-3 & \lambda-2
+\end{pmatrix}\\
+ & =(\lambda-2)^{2}+9
+\end{align*}
+}%
+זה ביטוי שתמיד גדול ממש מאפס, כלומר \L{$\det(\lambda I_{2}-A)$} לא
+מתאפסת מעל \L{$\mathbb{R}$} ולפי המשפט על אפיון ערכים עצמיים באמצעות
+דטרמיננטה )הרצאה \L{$2$}(, ל-\L{$T$} אין ערכים עצמיים.
+\end{sol*}
+\begin{rem*}
+הדוגמה נועדה להראות שמעל \L{$\mathbb{R}$} אופרטור נורמלי לא בהכרח
+ניתן ללכסון.
+
+לעומת זאת, נראה בהרצאה הבאה שמעל \L{$\mathbb{C}$}, כל אופרטור נורמלי
+ניתן ללכסון.
+\end{rem*}
+
+\end{document}
