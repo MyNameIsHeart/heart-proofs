@@ -1,0 +1,840 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\makeatletter
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{plain}
+\newtheorem*{cor*}{\protect\corollaryname}
+\theoremstyle{plain}
+\newtheorem*{lem*}{\protect\lemmaname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\corollaryname}{Corollary}}
+\addto\captionsenglish{\renewcommand{\lemmaname}{Lemma}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\corollaryname}{מסקנה}}
+\addto\captionshebrew{\renewcommand{\lemmaname}{למה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\corollaryname}{מסקנה}
+\providecommand{\lemmaname}{למה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{אלגברה ליניארית {\beginL 2\endL} - הרצאה {\beginL 15\endL}}
+\author{נעם לב}
+\date{\L{$02.12.2026$}}
+
+\maketitle
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\begin{center}
+האוניברסיטה העברית \textbar{} אלגברה ליניארית ){\beginL 2\endL}( -
+\L{$80135$} \textbar{} סמסטר{\small{} }{\beginL 2027\endL}{\small{} }א'
+)תשפ\textquotedblleft ז א'( \textbar{} מרצה: פרופסור יבגני סטרחוב
+\textbar{} מתרגל: מר לזר גוטרמן
+\par\end{center}%
+\end{minipage}}
+\begin{center}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\par\end{center}
+
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+
+\section{הקדמה - וקטורים עצמיים ומשפטים ספקטרליים}
+
+בהרצאה \L{$14$} ראינו מה אפשר לומר על הערכים העצמיים של אופרטורים
+במרחבי מכפלה פנימית. בהרצאה הזו עוברים לוקטורים העצמיים, ומתחילים
+את הנושא של משפטים ספקטרליים.
+
+המטרה הראשונה היא משפט שור. כדי להוכיח אותו צריך לדעת מה אפשר לומר
+על מטריצת מעבר בין שני בסיסים אורתונורמליים. אחר כך נוכיח בעזרתו את
+המשפט הספקטרלי המרוכב.
+
+\part{וקטורים עצמיים של אופרטור נורמלי}
+
+\section{משפט - אורתוגונליות של וקטורים עצמיים של אופרטור נורמלי}
+\begin{thm*}
+\L{$(\text{Orthogonality of eigenvectors of normal operators})$}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}$}
+)כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}(
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$T\in\mathcal{L}(V)$} אופרטור נורמלי, כלומר \L{%
+\[
+T^{*}T=TT^{*}
+\]
+}%
+יהיו \L{$v,u\in V$} ו- \L{$\lambda,\mu\in\mathbb{F}$} כך ש- \L{%
+\[
+T(v)=\lambda v,\quad v\neq0_{V}
+\]
+}%
+\L{%
+\[
+T(u)=\mu u,\quad u\neq0_{V}
+\]
+}%
+\L{%
+\[
+\lambda\neq\mu
+\]
+}%
+כלומר, \L{$\lambda$} ו-\L{$\mu$} הם שני ערכים עצמיים שונים של \L{$T$},
+ו-\L{$v$} ו-\L{$u$} הם וקטורים עצמיים שלהם, בהתאמה. אז \L{%
+\[
+\langle v,u\rangle=0
+\]
+}%
+\end{thm*}
+\begin{rem*}
+בהרצאה \L{$2$} ראינו שוקטורים עצמיים השייכים לערכים עצמיים שונים
+הם בת\textquotedblright ל. כשהאופרטור נורמלי אפשר לומר יותר: הם גם
+מאונכים זה לזה. 
+\end{rem*}
+\begin{proof}
+1. \L{$T$} נורמלי, לכן לפי המשפט על ערכים עצמיים ווקטורים עצמיים
+של אופרטור נורמלי ושל הצמוד שלו )הרצאה \L{$14$}( האומר כי \L{$T(v)=\lambda v$}
+אם\textquotedblright ם \L{$T^{*}(v)=\overline{\lambda}v$}, \L{%
+\[
+T^{*}(v)=\overline{\lambda}v,\quad T^{*}(u)=\overline{\mu}u
+\]
+}%
+
+2. נחשב: \L{%
+\begin{align*}
+\lambda\langle v,u\rangle & \underset{(1)}{=}\langle\lambda v,u\rangle=\langle T(v),u\rangle\\
+ & \underset{(2)}{=}\langle v,T^{*}(u)\rangle=\langle v,\overline{\mu}u\rangle\underset{(3)}{=}\mu\langle v,u\rangle
+\end{align*}
+}%
+
+\L{$(1)$} הומוגניות ברכיב הראשון.
+
+\L{$(2)$} לפי ההגדרה של ההעתקה הצמודה )הרצאה \L{$13$}(.
+
+\L{$(3)$} הומוגניות-צמודה ברכיב השני, והצמוד של \L{$\overline{\mu}$}
+הוא \L{$\mu$}.
+
+3. לכן\L{%
+\[
+(\lambda-\mu)\langle v,u\rangle=0
+\]
+}%
+אבל \L{$\lambda\neq\mu$}, לכן \L{$\langle v,u\rangle=0$}, כנדרש. 
+\end{proof}
+
+\section{מסקנה - המשפט נכון גם לאופרטור צמוד לעצמו, אוניטרי ואנטי-צמוד לעצמו}
+\begin{cor*}
+המשפט נכון גם כאשר \L{$T$} צמוד לעצמו \L{$(T^{*}=T)$}, אוניטרי \L{$(T^{*}=T^{-1})$}
+או אנטי-צמוד לעצמו \L{$(T^{*}=-T)$}, כי כל אופרטור כזה הוא גם נורמלי
+)הרצאה \L{$14$}(. 
+\end{cor*}
+
+\part{מטריצת מעבר בין בסיסים אורתונורמליים}
+
+\section{תזכורת מלינארית {\beginL 1\endL} - מטריצת מעבר והחלפת בסיס}
+
+יהי \L{$V$} מ\textquotedblright ו מעל \L{$\mathbb{F}$} כך ש- \L{$\dim V=n\geq1$},
+ויהיו \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$} ו- \L{$\widetilde{\mathcal{B}}_{V}=(\tilde{e}_{1},\dots,\tilde{e}_{n})$}
+בסיסים של \L{$V$}.
+
+מטריצת המעבר מ-\L{$\mathcal{B}_{V}$} ל-\L{$\widetilde{\mathcal{B}}_{V}$}
+היא \L{%
+\[
+U=M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})
+\]
+}%
+כאשר \L{$I=\text{Id}_{V}$}.
+
+המטריצה \L{$U$} הפיכה, וההופכית שלה היא \L{$U^{-1}=M(I,\widetilde{\mathcal{B}}_{V},\mathcal{B}_{V})$}
+)לינארית \L{$1$}, הרצאה \L{$24$}(.
+
+יהי \L{$T\in\mathcal{L}(V)$}.
+
+אז \L{$T=I\circ T\circ I$}, ולכן )לינארית \L{$1$}, הרצאה \L{$25$}(
+\L{%
+\[
+(*)\quad M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=\underbrace{M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})}_{U}\cdot M(T,\mathcal{B}_{V},\mathcal{B}_{V})\cdot\underbrace{M(I,\widetilde{\mathcal{B}}_{V},\mathcal{B}_{V})}_{U^{-1}}
+\]
+}%
+
+\begin{center}
+\L{\includegraphics[scale=0.25]{lecture15-fig1-change-of-basis}} 
+\par\end{center}
+
+באיור מתקדמים משמאל לימין, ובמכפלת המטריצות מימין לשמאל: החץ הראשון
+מתאים ל-\L{$U^{-1}$} והחץ השלישי ל-\L{$U$}.
+\begin{rem*}
+\L{$I$} לא משנה אף וקטור, אבל המטריצה המייצגת תלויה גם בשני הבסיסים:
+העמודה ה-\L{$j$} של \L{$M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})$}
+מורכבת מהמקדמים של \L{$e_{j}$} בבסיס \L{$\widetilde{\mathcal{B}}_{V}$}.
+לכן היא שווה ל-\L{$I_{n}$} רק כאשר \L{$e_{j}=\tilde{e}_{j}$} לכל
+\L{$1\leq j\leq n$}. 
+\end{rem*}
+
+\section{למה - מכפלה פנימית לפי בסיס אורתונורמלי}
+\begin{lem*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}$}
+)כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}(
+ויהי \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$} בסיס אורתונורמלי של
+\L{$V$}. אז \L{%
+\[
+\forall u,v\in V:\quad\langle u,v\rangle=\sum_{j=1}^{n}\langle u,e_{j}\rangle\langle e_{j},v\rangle
+\]
+}%
+\end{lem*}
+\begin{proof}
+יהיו \L{$u,v\in V$}.
+
+1. \L{$\mathcal{B}_{V}$} בסיס, לכן קיימים \L{$\alpha_{1},\dots,\alpha_{n},\beta_{1},\dots,\beta_{n}\in\mathbb{F}$}
+כך ש- \L{%
+\[
+u=\alpha_{1}e_{1}+\dots+\alpha_{n}e_{n}
+\]
+}%
+\L{%
+\[
+v=\beta_{1}e_{1}+\dots+\beta_{n}e_{n}
+\]
+}%
+הבסיס אורתונורמלי, לכן לכל \L{$1\leq j\leq n$} מתקיים \L{$\langle u,e_{j}\rangle=\alpha_{j}$}
+ו- \L{$\langle v,e_{j}\rangle=\beta_{j}$} )הרצאה \L{$11$}, שלב \L{$2$}
+בהוכחת משפט ההצגה של ריס(.
+
+לפי סימטריית הצמוד \L{%
+\[
+\langle e_{j},v\rangle=\overline{\langle v,e_{j}\rangle}=\overline{\beta_{j}}
+\]
+}%
+
+2. נחשב:\L{%
+\[
+\langle u,v\rangle\underset{(1)}{=}\sum_{i=1}^{n}\sum_{j=1}^{n}\alpha_{i}\overline{\beta_{j}}\langle e_{i},e_{j}\rangle\underset{(2)}{=}\sum_{j=1}^{n}\alpha_{j}\overline{\beta_{j}}
+\]
+}%
+
+\L{$(1)$} אדיטיביות והומוגניות ברכיב הראשון, אדיטיביות והומוגניות-צמודה
+ברכיב השני.
+
+\L{$(2)$} הבסיס אורתונורמלי, לכן כאשר \L{$i\neq j$} מתקיים \L{$\langle e_{i},e_{j}\rangle=0$},
+וכאשר \L{$i=j$} מתקיים \L{$\langle e_{i},e_{j}\rangle=1$}.
+
+נציב את מה שקיבלנו בשלב \L{$1$} ונקבל \L{%
+\[
+\langle u,v\rangle=\sum_{j=1}^{n}\langle u,e_{j}\rangle\langle e_{j},v\rangle
+\]
+}%
+כנדרש.
+\end{proof}
+
+\section{משפט - מטריצת מעבר בין בסיסים אורתונורמליים היא אוניטרית}
+\begin{thm*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}$}
+)כאשר \L{$\mathbb{F}=\mathbb{R}$} או \L{$\mathbb{F}=\mathbb{C}$}(
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהיו \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$} ו- \L{$\widetilde{\mathcal{B}}_{V}=(\tilde{e}_{1},\dots,\tilde{e}_{n})$}
+שני בסיסים אורתונורמליים של \L{$V$}.
+
+תהי \L{$U$} מטריצת המעבר מ-\L{$\mathcal{B}_{V}$} ל-\L{$\widetilde{\mathcal{B}}_{V}$}.
+אז \L{%
+\[
+U^{*}U=I_{n}
+\]
+}%
+כלומר \L{$U$} היא מטריצה אוניטרית )הגדרנו בהרצאה \L{$11$}(.
+\end{thm*}
+\begin{rem*}
+מטריצת מעבר היא תמיד הפיכה.
+
+כשהבסיסים אורתונורמליים אפשר לומר יותר: ההופכית שלה היא המטריצה הצמודה,
+\L{$U^{-1}=U^{*}$}.
+
+יבגני אמר שזו טענה מאוד בסיסית וחשובה, וצריך לזכור אותה. 
+\end{rem*}
+\begin{proof}
+1. נסמן \L{%
+\[
+U=(a_{i,j})_{1\leq i,j\leq n}=\begin{pmatrix}a_{1,1} & a_{1,2} & \cdots & a_{1,n}\\
+a_{2,1} & a_{2,2} & \cdots & a_{2,n}\\
+\vdots & \vdots & \ddots & \vdots\\
+a_{n,1} & a_{n,2} & \cdots & a_{n,n}
+\end{pmatrix}
+\]
+}%
+נזכיר ש- \L{$U=M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})$},
+לכן העמודה ה-\L{$j$} של \L{$U$} מורכבת מהמקדמים של \L{$I(e_{j})$}
+בבסיס \L{$\widetilde{\mathcal{B}}_{V}$}: \L{%
+\[
+\forall1\leq j\leq n:\quad e_{j}=I(e_{j})=\sum_{i=1}^{n}a_{i,j}\tilde{e}_{i}
+\]
+}%
+
+2. יהיו \L{$k,j\in\{1,\dots,n\}$}. אז \L{%
+\[
+\langle e_{j},\tilde{e}_{k}\rangle\underset{(1)}{=}\sum_{i=1}^{n}a_{i,j}\langle\tilde{e}_{i},\tilde{e}_{k}\rangle\underset{(2)}{=}a_{k,j}
+\]
+}%
+
+\L{$(1)$} לפי שלב \L{$1$}, ולפי אדיטיביות והומוגניות ברכיב הראשון.
+
+\L{$(2)$} \L{$\widetilde{\mathcal{B}}_{V}$} אורתונורמלי, לכן מהסכום
+נשאר רק המחובר של \L{$i=k$}.
+
+כלומר \L{%
+\[
+U=\begin{pmatrix}\langle e_{1},\tilde{e}_{1}\rangle & \langle e_{2},\tilde{e}_{1}\rangle & \cdots & \langle e_{n},\tilde{e}_{1}\rangle\\
+\langle e_{1},\tilde{e}_{2}\rangle & \langle e_{2},\tilde{e}_{2}\rangle & \cdots & \langle e_{n},\tilde{e}_{2}\rangle\\
+\vdots & \vdots & \ddots & \vdots\\
+\langle e_{1},\tilde{e}_{n}\rangle & \langle e_{2},\tilde{e}_{n}\rangle & \cdots & \langle e_{n},\tilde{e}_{n}\rangle
+\end{pmatrix}
+\]
+}%
+
+3. נסמן \L{%
+\[
+U^{*}=(b_{i,j})_{1\leq i,j\leq n}=\begin{pmatrix}b_{1,1} & b_{1,2} & \cdots & b_{1,n}\\
+b_{2,1} & b_{2,2} & \cdots & b_{2,n}\\
+\vdots & \vdots & \ddots & \vdots\\
+b_{n,1} & b_{n,2} & \cdots & b_{n,n}
+\end{pmatrix}
+\]
+}%
+לפי ההגדרה של מטריצה צמודה )הרצאה \L{$13$}(, השורות של \L{$U^{*}$}
+הן העמודות של \L{$U$}, עם צמוד על כל איבר: \L{%
+\[
+U^{*}=\begin{pmatrix}\overline{a_{1,1}} & \overline{a_{2,1}} & \cdots & \overline{a_{n,1}}\\
+\overline{a_{1,2}} & \overline{a_{2,2}} & \cdots & \overline{a_{n,2}}\\
+\vdots & \vdots & \ddots & \vdots\\
+\overline{a_{1,n}} & \overline{a_{2,n}} & \cdots & \overline{a_{n,n}}
+\end{pmatrix}
+\]
+}%
+לכן, לפי שלב \L{$2$} ולפי סימטריית הצמוד \L{%
+\[
+\forall1\leq i,j\leq n:\quad b_{i,j}=\overline{a_{j,i}}=\overline{\langle e_{i},\tilde{e}_{j}\rangle}=\langle\tilde{e}_{j},e_{i}\rangle
+\]
+}%
+כלומר \L{%
+\[
+U^{*}=\begin{pmatrix}\langle\tilde{e}_{1},e_{1}\rangle & \langle\tilde{e}_{2},e_{1}\rangle & \cdots & \langle\tilde{e}_{n},e_{1}\rangle\\
+\langle\tilde{e}_{1},e_{2}\rangle & \langle\tilde{e}_{2},e_{2}\rangle & \cdots & \langle\tilde{e}_{n},e_{2}\rangle\\
+\vdots & \vdots & \ddots & \vdots\\
+\langle\tilde{e}_{1},e_{n}\rangle & \langle\tilde{e}_{2},e_{n}\rangle & \cdots & \langle\tilde{e}_{n},e_{n}\rangle
+\end{pmatrix}
+\]
+}%
+
+4. נרצה להוכיח ש- \L{$UU^{*}=I_{n}$}.
+
+יהיו \L{$k,l\in\{1,\dots,n\}$}.
+
+האיבר של \L{$UU^{*}$} במקום \L{$(k,l)$} הוא השורה ה-\L{$k$} של
+\L{$U$} כפול העמודה ה-\L{$l$} של \L{$U^{*}$}: \L{%
+\[
+\begin{pmatrix}\langle e_{1},\tilde{e}_{k}\rangle & \langle e_{2},\tilde{e}_{k}\rangle & \cdots & \langle e_{n},\tilde{e}_{k}\rangle\end{pmatrix}\begin{pmatrix}\langle\tilde{e}_{l},e_{1}\rangle\\
+\langle\tilde{e}_{l},e_{2}\rangle\\
+\vdots\\
+\langle\tilde{e}_{l},e_{n}\rangle
+\end{pmatrix}
+\]
+}%
+כלומר האיבר של \L{$UU^{*}$} במקום \L{$(k,l)$} הוא\L{%
+\begin{align*}
+\sum_{j=1}^{n}a_{k,j}b_{j,l} & \underset{(3)}{=}\sum_{j=1}^{n}\langle e_{j},\tilde{e}_{k}\rangle\langle\tilde{e}_{l},e_{j}\rangle=\sum_{j=1}^{n}\langle\tilde{e}_{l},e_{j}\rangle\langle e_{j},\tilde{e}_{k}\rangle\\
+ & \underset{(4)}{=}\langle\tilde{e}_{l},\tilde{e}_{k}\rangle\underset{(5)}{=}\delta_{k,l}
+\end{align*}
+}%
+כאשר \L{$\delta_{k,l}=1$} אם \L{$k=l$}, ו- \L{$\delta_{k,l}=0$}
+אם \L{$k\neq l$}.
+
+\L{$(3)$} לפי שלבים \L{$2$} ו-\L{$3$}.
+
+\L{$(4)$} לפי הלמה הקודמת, עם \L{$\tilde{e}_{l}$} במקום \L{$u$}
+ו-\L{$\tilde{e}_{k}$} במקום \L{$v$}.
+
+\L{$(5)$} \L{$\widetilde{\mathcal{B}}_{V}$} אורתונורמלי.
+
+כלומר \L{%
+\[
+UU^{*}=\begin{pmatrix}1 & 0 & \cdots & 0\\
+0 & 1 & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & 1
+\end{pmatrix}=I_{n}
+\]
+}%
+
+5. \L{$U$} ו-\L{$U^{*}$} הן מטריצות ריבועיות, לכן מ- \L{$UU^{*}=I_{n}$}
+נובע גם ש- \L{$U^{*}U=I_{n}$} )לינארית \L{$1$}, הרצאה \L{$21$}(,
+כנדרש. 
+\end{proof}
+\begin{rem*}
+בשלב \L{$2$} קיבלנו נוסחה מפורשת לאיברים של מטריצת המעבר, שלא הייתה
+לנו בלינארית \L{$1$}: כאשר \L{$\widetilde{\mathcal{B}}_{V}$} אורתונורמלי,
+\L{$a_{k,j}=\langle e_{j},\tilde{e}_{k}\rangle$}. 
+\end{rem*}
+
+\part{משפט שור}
+
+\section{משפט שור - \L{$\text{Schur decomposition }$}}
+\begin{thm*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+אז:
+
+\L{$(\text{I})$} גרסה אופרטורית: 
+
+לכל \L{$T\in\mathcal{L}(V)$} קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$}
+של \L{$V$} כך ש- \L{$M(T,\mathcal{B}_{V},\mathcal{B}_{V})$} משולשית
+עליונה.
+
+\L{$(\text{II})$} גרסה מטריציאלית:
+
+לכל \L{$A\in\text{Mat}(n\times n,\mathbb{C})$} קיימות מטריצה אוניטרית
+\L{$Q\in\text{Mat}(n\times n,\mathbb{C})$} ומטריצה משולשית עליונה
+\L{%
+\[
+U=\begin{pmatrix}z_{1} & * & \cdots & *\\
+0 & z_{2} & \cdots & *\\
+\vdots &  & \ddots & \vdots\\
+0 & 0 & \cdots & z_{n}
+\end{pmatrix}
+\]
+}%
+
+כך ש-\L{%
+\[
+A=QUQ^{-1}
+\]
+}%
+
+)נזכיר ש- \L{$Q^{-1}=Q^{*}$}(. כלומר, קיימת מטריצה משולשית עליונה
+ש-\L{$A$} דומה אליה עם מטריצת מעבר בסיס אוניטרית.
+\end{thm*}
+\begin{cor*}
+\L{$z_{1},\dots,z_{n}$} הם הערכים העצמיים של \L{$A$}: \L{$A=QUQ^{-1}$},
+לכן \L{$A$} ו-\L{$U$} דומות ויש להן אותם ערכים עצמיים, והערכים העצמיים
+של מטריצה משולשית עליונה הם איברי האלכסון שלה )הרצאה \L{$4$}(.
+\end{cor*}
+\begin{rem*}
+בהרצאה \L{$3$} ראינו שמעל \L{$\mathbb{C}$} לכל אופרטור יש בסיס שבו
+המטריצה שלו משולשית עליונה.
+
+החידוש הוא שאפשר לבחור בסיס אורתונורמלי, ולכן בגרסה המטריציאלית \L{$Q$}
+היא אוניטרית ולא סתם הפיכה.
+
+אין כאן שום תנאי על \L{$T$} ועל \L{$A$}: הם אפילו לא חייבים להיות
+נורמליים. 
+\end{rem*}
+\begin{rem*}
+למה זה חשוב ש-\L{$Q$} אוניטרית? כי אופרטור אוניטרי \L{$Q\in\mathcal{L}(V)$}
+שומר על הנורמה. לכל \L{$v\in V$}: \L{%
+\[
+\|Qv\|^{2}=\langle Qv,Qv\rangle=\langle v,\underbrace{Q^{*}Q}_{=I}v\rangle=\langle v,v\rangle=\|v\|^{2}
+\]
+}%
+כלומר האורך של \L{$v$} לא משתנה, כמו בסיבוב של המישור. זה נכון גם
+למטריצה אוניטרית, עם המכפלה הפנימית הסטנדרטית על \L{$\mathbb{C}^{n}$}. 
+\end{rem*}
+\begin{rem*}
+משפט שור פורסם ב-\L{$1909$}.
+
+יש הרואים בו את ההתחלה של תחום האנליזה הפונקציונלית, שאלגברה לינארית
+היא בעצם בסיס שלה.
+
+באנליזה פונקציונלית המימד לא חייב להיות סופי: הוקטורים הם למשל פונקציות,
+והאופרטורים הם למשל גזירה, או האופרטור ששולח פונקציה רציפה \L{$f$}
+לפונקציית האינטגרל הצובר שלה.
+\end{rem*}
+\begin{rem*}
+גם משפט ז'ורדן מוצא לכל אופרטור מעל \L{$\mathbb{C}$} בסיס שבו המטריצה
+פשוטה: הערכים העצמיים על האלכסון, \L{$0$} או \L{$1$} בכל מקום מיד
+מעליו, ואפסים בכל שאר המקומות. אבל הבסיס הזה לא בהכרח אורתונורמלי.
+זה כיוון אחר לגמרי, ומבחינת הבנה של הערכים העצמיים של אופרטור במימד
+סופי, יש הרואים במשפט שור את הפסגה.
+\end{rem*}
+\begin{rem*}
+יבגני סיפר שהמשפט הזה חשוב לו, כי הרבה ממה שהוא עשה בחיים קשור לתוצאות
+של שור.
+\end{rem*}
+
+\subsection{הוכחה של הגרסה האופרטורית: קיים בסיס אורתונורמלי שבו המטריצה של \L{$T$}
+משולשית עליונה}
+\begin{proof}
+יהי \L{$T\in\mathcal{L}(V)$}.
+
+1. \L{$V$} הוא מ\textquotedblright ו מעל \L{$\mathbb{C}$}, לכן לפי
+המשפט שמעל \L{$\mathbb{C}$} כל אופרטור ניתן לייצוג על ידי מטריצה
+משולשית עליונה )הרצאה \L{$3$}( קיים בסיס \L{$\widetilde{\mathcal{B}}_{V}=(v_{1},\dots,v_{n})$}
+של \L{$V$} כך ש- \L{$M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})$}
+משולשית עליונה.
+
+לפי הלמה על אפיון מטריצה משולשית עליונה )הרצאה \L{$3$}( התנאים הבאים
+שקולים לכל בסיס של \L{$V$}, ובפרט ל-\L{$\widetilde{\mathcal{B}}_{V}$}.
+
+תנאי )א( מתקיים, לכן שלושתם מתקיימים:
+
+)א( \L{$M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})$}
+משולשית עליונה.
+
+)ב( לכל \L{$1\leq j\leq n$} מתקיים \L{$T(v_{j})\in\text{Span}(v_{1},\dots,v_{j})$}.
+
+)ג( לכל \L{$1\leq j\leq n$}, \L{$\text{Span}(v_{1},\dots,v_{j})$}
+הוא תמ\textquotedblright ו שמור תחת \L{$T$}.
+
+2. נפעיל על \L{$\widetilde{\mathcal{B}}_{V}$} את תהליך גרם-שמידט
+)הרצאה \L{$10$}( ונקבל רשימה אורתונורמלית \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$}
+כך ש- \L{%
+\[
+\forall1\leq j\leq n:\quad\text{Span}(e_{1},\dots,e_{j})=\text{Span}(v_{1},\dots,v_{j})
+\]
+}%
+עבור \L{$j=n$} זה אומר ש-\L{$\mathcal{B}_{V}$} פורשת את \L{$V$}.
+יש בה \L{$n=\dim V$} וקטורים, לכן היא בסיס אורתונורמלי של \L{$V$}.
+
+3. לפי )ג( ולפי שלב \L{$2$}, לכל \L{$1\leq j\leq n$} גם \L{$\text{Span}(e_{1},\dots,e_{j})$}
+הוא תמ\textquotedblright ו שמור תחת \L{$T$}.
+
+כלומר תנאי )ג( מתקיים גם עבור הבסיס \L{$\mathcal{B}_{V}$}.
+
+הלמה נכונה לכל בסיס, לכן גם תנאי )א( מתקיים עבורו: \L{$M(T,\mathcal{B}_{V},\mathcal{B}_{V})$}
+משולשית עליונה, כנדרש. 
+\end{proof}
+
+\subsection{הוכחה של הגרסה המטריציאלית: הצגה של \L{$A$} בעזרת מטריצה אוניטרית
+ומטריצה משולשית עליונה}
+\begin{proof}
+תהי \L{%
+\[
+A=(a_{i,j})_{1\leq i,j\leq n}=\begin{pmatrix}a_{1,1} & a_{1,2} & \cdots & a_{1,n}\\
+a_{2,1} & a_{2,2} & \cdots & a_{2,n}\\
+\vdots & \vdots & \ddots & \vdots\\
+a_{n,1} & a_{n,2} & \cdots & a_{n,n}
+\end{pmatrix}\in\text{Mat}(n\times n,\mathbb{C})
+\]
+}%
+
+1. יהי \L{$\widetilde{\mathcal{B}}_{V}=(\tilde{e}_{1},\dots,\tilde{e}_{n})$}
+בסיס אורתונורמלי כלשהו של \L{$V$} )קיים לפי המסקנה מתהליך גרם-שמידט,
+הרצאה \L{$10$}(.
+
+נגדיר \L{$T\in\mathcal{L}(V)$} על ידי \L{%
+\[
+\forall1\leq j\leq n:\quad T(\tilde{e}_{j})\overset{\text{def}}{=}\sum_{i=1}^{n}a_{i,j}\tilde{e}_{i}
+\]
+}%
+)ה\textquotedblright ל מוגדרת ביחידות ע\textquotedblright י הערכים
+שלה על בסיס: לינארית \L{$1$}, הרצאה \L{$18$}(. לפי ההגדרה של המטריצה
+המייצגת \L{%
+\[
+M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=A
+\]
+}%
+
+)זה חישוב שראינו בהרצאה \L{$14$}(.
+
+2. לפי \L{$(\text{I})$} קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$}
+של \L{$V$} כך ש- \L{$M(T,\mathcal{B}_{V},\mathcal{B}_{V})$} משולשית
+עליונה. נסמן \L{%
+\[
+U=M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}z_{1} & * & \cdots & *\\
+0 & z_{2} & \cdots & *\\
+\vdots &  & \ddots & \vdots\\
+0 & 0 & \cdots & z_{n}
+\end{pmatrix}
+\]
+}%
+ונסמן ב-\L{$Q$} את מטריצת המעבר מ-\L{$\mathcal{B}_{V}$} ל-\L{$\widetilde{\mathcal{B}}_{V}$}
+)המטריצה שסומנה ב-\L{$U$} בנוסחת החלפת הבסיס \L{$(*)$}(: \L{%
+\[
+Q=M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})
+\]
+}%
+לפי נוסחת החלפת הבסיס \L{$(*)$} \L{%
+\[
+A=M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=\underbrace{M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})}_{Q}\cdot\underbrace{M(T,\mathcal{B}_{V},\mathcal{B}_{V})}_{U}\cdot\underbrace{M(I,\widetilde{\mathcal{B}}_{V},\mathcal{B}_{V})}_{Q^{-1}}=QUQ^{-1}
+\]
+}%
+
+3. שני הבסיסים אורתונורמליים, לכן לפי המשפט האומר כי מטריצת מעבר בין
+שני בסיסים אורתונורמליים היא אוניטרית, \L{$Q$} אוניטרית.
+
+כלומר \L{$(\text{II})$} מתקיים, כנדרש.
+\end{proof}
+
+\part{המשפט הספקטרלי המרוכב}
+
+\section{המשפט הספקטרלי המרוכב - הגרסה האופרטורית}
+\begin{thm*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$T\in\mathcal{L}(V)$}. אז התנאים הבאים שקולים:
+
+\L{$(\text{I})$} \L{$T$} אופרטור נורמלי, כלומר \L{%
+\[
+TT^{*}=T^{*}T
+\]
+}%
+
+\L{$(\text{II})$} קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$}
+של \L{$V$} שבו המטריצה של \L{$T$} אלכסונית, כלומר קיימים \L{$\lambda_{1},\dots,\lambda_{n}\in\mathbb{C}$}
+כך ש- \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}\lambda_{1} & 0 & \cdots & 0\\
+0 & \lambda_{2} & \cdots & 0\\
+\vdots &  & \ddots & \vdots\\
+0 & 0 & \cdots & \lambda_{n}
+\end{pmatrix}
+\]
+}%
+\end{thm*}
+\begin{rem*}
+\L{$(\text{II})$} אומר ש-\L{%
+\[
+\forall1\le j\le n:\quad T(e_{j})=\lambda_{j}e_{j}
+\]
+}%
+כלומר יש ל-\L{$V$} בסיס אורתונורמלי של וקטורים עצמיים של \L{$T$},
+ו- \L{$\lambda_{1},\dots,\lambda_{n}$} הם הערכים העצמיים של \L{$T$}.
+
+הם לא בהכרח שונים זה מזה. 
+\end{rem*}
+\begin{rem*}
+הספקטרום של אופרטור הוא אוסף הערכים העצמיים שלו, והמשפט הספקטרלי מציג
+את האופרטור בעזרת הספקטרום שלו.
+\end{rem*}
+\begin{rem*}
+לכל משפט ספקטרלי יש שלוש גרסאות: אופרטורית, מטריציאלית וגרסה עם אופרטורים
+של הטלה.
+\end{rem*}
+\begin{rem*}
+המשפט לא נכון מעל \L{$\mathbb{R}$}: בסוף הרצאה \L{$14$} ראינו אופרטור
+נורמלי על \L{$\mathbb{R}^{2}$} בלי ערכים עצמיים, ולכן אין בסיס שבו
+המטריצה שלו אלכסונית. 
+\end{rem*}
+
+\subsection{הוכחה: \L{$(\text{II})\Rightarrow(\text{I})$}}
+\begin{proof}
+נניח שקיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}$} כמו ב-\L{$(\text{II})$},
+ונרצה להוכיח ש- \L{$TT^{*}=T^{*}T$}.
+
+\textcolor{teal}{את השלבים הבאים יבגני לא כתב.}
+
+\textcolor{teal}{על הלוח הוא כתב רק שהכיוון הזה ברור, ואמר בקצרה:
+מכפילים את המטריצה במטריצה הצמודה שלה ורואים שהסדר לא משנה.}
+
+1. נסמן \L{$D=M(T,\mathcal{B}_{V},\mathcal{B}_{V})$}. 
+
+הבסיס אורתונורמלי, לכן המטריצה של \L{$T^{*}$} בבסיס הזה היא המטריצה
+הצמודה \L{$D^{*}$} )הרצאה \L{$13$}(.
+
+\L{$D$} אלכסונית עם \L{$\lambda_{1},\dots,\lambda_{n}$} על האלכסון,
+ולכן \L{$D^{*}$} אלכסונית עם \L{$\overline{\lambda_{1}},\dots,\overline{\lambda_{n}}$}
+על האלכסון.
+
+שתי המכפלות \L{$DD^{*}$} ו-\L{$D^{*}D$} הן המטריצה האלכסונית עם
+\L{$|\lambda_{1}|^{2},\dots,|\lambda_{n}|^{2}$} על האלכסון, לכן \L{%
+\[
+DD^{*}=D^{*}D
+\]
+}%
+
+2. המטריצה של הרכבה היא מכפלת המטריצות )לינארית \L{$1$}, הרצאה \L{$19$}(,
+לכן ל-\L{$TT^{*}$} ול-\L{$T^{*}T$} יש אותה מטריצה מייצגת בבסיס \L{$\mathcal{B}_{V}$}.
+
+ה\textquotedblright ל נקבעת על ידי המטריצה המייצגת שלה )לינארית \L{$1$},
+הרצאה \L{$18$}(, לכן \L{$TT^{*}=T^{*}T$}, כנדרש. 
+\end{proof}
+
+\subsection{הוכחה: \L{$(\text{I})\Rightarrow(\text{II})$}}
+\begin{proof}
+נניח ש-\L{$T$} נורמלי, ונרצה להוכיח שיש בסיס אורתונורמלי שבו המטריצה
+של \L{$T$} אלכסונית.
+
+\textcolor{teal}{רעיון ההוכחה: משפט שור נותן בסיס אורתונורמלי שבו
+המטריצה משולשית עליונה.}
+
+\textcolor{teal}{נשתמש בנורמליות כדי להראות שכל האיברים שמעל האלכסון
+הם אפס.}
+
+1. לפי משפט שור קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$}
+של \L{$V$} כך ש- \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}a_{1,1} & a_{1,2} & \cdots & a_{1,n}\\
+0 & a_{2,2} & \cdots & a_{2,n}\\
+\vdots &  & \ddots & \vdots\\
+0 & 0 & \cdots & a_{n,n}
+\end{pmatrix}
+\]
+}%
+
+2. בהרצאה \L{$14$} ראינו ש-\L{$T$} נורמלי אם\textquotedblright ם\L{%
+\[
+\forall v\in V:\quad\|T(v)\|=\|T^{*}(v)\|
+\]
+}%
+לפי ההנחה \L{$T$} נורמלי, לכן בפרט \L{%
+\[
+\forall1\leq j\leq n:\quad\|T(e_{j})\|^{2}=\|T^{*}(e_{j})\|^{2}
+\]
+}%
+
+3. יהי \L{$j\in\{1,\dots,n\}$}. 
+
+נחשב את שני האגפים. 
+
+כיוון שהבסיס אורתונורמלי, אם \L{$v=\alpha_{1}e_{1}+\dots+\alpha_{n}e_{n}$}
+אז \L{$\|v\|^{2}=|\alpha_{1}|^{2}+\dots+|\alpha_{n}|^{2}$} )טענת
+העזר מהרצאה \L{$12$}(.
+
+המטריצה של \L{$T$} משולשית עליונה, לכן \L{%
+\[
+T(e_{j})=\sum_{i=1}^{n}a_{i,j}e_{i}=a_{1,j}e_{1}+a_{2,j}e_{2}+\dots+a_{j,j}e_{j}
+\]
+}%
+\L{%
+\[
+\therefore\quad\|T(e_{j})\|^{2}=|a_{1,j}|^{2}+|a_{2,j}|^{2}+\dots+|a_{j,j}|^{2}
+\]
+}%
+הבסיס אורתונורמלי, לכן המטריצה של \L{$T^{*}$} היא המטריצה הצמודה
+)הרצאה \L{$13$}(: \L{%
+\[
+M(T^{*},\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}\overline{a_{1,1}} & 0 & \cdots & 0\\
+\overline{a_{1,2}} & \overline{a_{2,2}} & \cdots & 0\\
+\vdots &  & \ddots & \vdots\\
+\overline{a_{1,n}} & \overline{a_{2,n}} & \cdots & \overline{a_{n,n}}
+\end{pmatrix}
+\]
+}%
+לכן \L{%
+\[
+T^{*}(e_{j})=\sum_{i=1}^{n}\overline{a_{j,i}}e_{i}=\overline{a_{j,j}}e_{j}+\overline{a_{j,j+1}}e_{j+1}+\dots+\overline{a_{j,n}}e_{n}
+\]
+}%
+\L{%
+\[
+\therefore\quad\|T^{*}(e_{j})\|^{2}=|a_{j,j}|^{2}+|a_{j,j+1}|^{2}+\dots+|a_{j,n}|^{2}
+\]
+}%
+לפי שלב \L{$2$} קיבלנו שלכל \L{$1\leq j\leq n$} \L{%
+\[
+(**)\quad|a_{1,j}|^{2}+|a_{2,j}|^{2}+\dots+|a_{j,j}|^{2}=|a_{j,j}|^{2}+|a_{j,j+1}|^{2}+\dots+|a_{j,n}|^{2}
+\]
+}%
+
+4. אם \L{$n=1$} המטריצה כבר אלכסונית, לכן נניח ש- \L{$n\geq2$}.
+
+נוכיח באינדוקציה על \L{$j$} שלכל \L{$1\leq j\leq n$} כל האיברים
+בשורה ה-\L{$j$} שמימין לאלכסון הם אפס, כלומר \L{%
+\[
+a_{j,j+1}=\dots=a_{j,n}=0
+\]
+}%
+)עבור \L{$j=n$} אין איברים כאלה, ואין מה להוכיח(.
+
+עבור \L{$j=1$}, לפי \L{$(**)$} \L{%
+\[
+|a_{1,1}|^{2}=|a_{1,1}|^{2}+|a_{1,2}|^{2}+\dots+|a_{1,n}|^{2}
+\]
+}%
+לכן \L{$|a_{1,2}|^{2}+\dots+|a_{1,n}|^{2}=0$}. סכום של מספרים ממשיים
+אי-שליליים שווה ל-\L{$0$} רק אם כולם שווים ל-\L{$0$}, לכן \L{%
+\[
+a_{1,2}=\dots=a_{1,n}=0
+\]
+}%
+
+5. עבור \L{$j=2$}, כבר ידוע ש- \L{$a_{1,2}=0$}, לכן לפי \L{$(**)$}
+\L{%
+\[
+\underbrace{|a_{1,2}|^{2}}_{=0}+|a_{2,2}|^{2}=|a_{2,2}|^{2}+|a_{2,3}|^{2}+\dots+|a_{2,n}|^{2}
+\]
+}%
+ולכן \L{%
+\[
+a_{2,3}=\dots=a_{2,n}=0
+\]
+}%
+
+6. באופן כללי, יהי \L{$2\leq j\leq n$} ונניח שהטענה נכונה לכל השורות
+שמעל השורה ה-\L{$j$}. 
+
+האיברים \L{$a_{1,j},\dots,a_{j-1,j}$} נמצאים בשורות האלה, מימין לאלכסון,
+לכן כולם אפס. נציב ב-\L{$(**)$}: \L{%
+\[
+|a_{j,j}|^{2}=|a_{j,j}|^{2}+|a_{j,j+1}|^{2}+\dots+|a_{j,n}|^{2}
+\]
+}%
+ולכן, כמו בשלב \L{$4$}, \L{%
+\[
+a_{j,j+1}=\dots=a_{j,n}=0
+\]
+}%
+
+7. קיבלנו שכל האיברים שמחוץ לאלכסון הם אפס.
+
+נסמן \L{$\lambda_{j}=a_{j,j}$} לכל \L{$1\leq j\leq n$} ונקבל את
+\L{$(\text{II})$}, כנדרש. 
+\end{proof}
+
+\section{הערה - המשך הקורס}
+
+יבגני לא הספיק להראות שתי מסקנות חשובות של המשפט הספקטרלי, והן יופיעו
+בהרצאה הבאה.
+\end{document}
