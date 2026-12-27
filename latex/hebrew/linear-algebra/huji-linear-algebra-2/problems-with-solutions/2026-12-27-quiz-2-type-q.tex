@@ -1,0 +1,266 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\makeatletter
+\theoremstyle{plain}
+\newtheorem{thm}{\protect\theoremname}
+\theoremstyle{definition}
+\newtheorem{problem}[thm]{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{draft}{טיוטה}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\problemname}{בעיה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{סמסטר {\beginL 2027\endL}א, בוחן {\beginL 2\endL}}
+\date{{\beginL 19.11.2026\endL}}
+\maketitle
+\begin{abstract}
+בוחן \L{$2$} בקורס אלגברה לינארית \L{$2$}, סמסטר תשפ”ז א’. השאלות
+נכתבו על ידי צוות הקורס באוניברסיטה העברית. הפתרון הוא שלי ולא רשמי.
+\end{abstract}
+\begin{problem}
+תהי \L{$A$} מטריצה ממשית מסדר \L{$4\times4$} כך שסכום הריבועים של
+כל \L{$16$} רכיביה שווה ל-\L{$36$}. הוכיחו כי \L{%
+\[
+\text{trace}(A)\leq12
+\]
+}%
+\end{problem}
+
+\begin{draft}
+\L{$12=2\cdot\sqrt{36}$}.
+
+א\textquotedblright ש קושי שוורץ אומר כי: \L{%
+\[
+\left|\left\langle v_{1},v_{2}\right\rangle \right|\leq\left\Vert v_{1}\right\Vert \cdot\left\Vert v_{2}\right\Vert 
+\]
+}%
+
+נחפש מכפלה פנימית ו-וקטורים \L{$v_{1},v_{2}$} כך ש- \L{%
+\[
+\left\langle v_{1},v_{2}\right\rangle =\sum_{i=1}^{4}a_{i,i}=a_{1,1}+a_{2,2}+a_{3,3}+a_{4,4}
+\]
+}%
+\end{draft}
+\begin{sol*}
+מהנתון, \L{%
+\[
+A=\begin{pmatrix}a_{1,1} & \cdots & a_{1,4}\\
+\vdots &  & \vdots\\
+a_{4,1} & \cdots & a_{4,4}
+\end{pmatrix}\text{ s.t }\sum_{i=1}^{4}\sum_{j=1}^{4}a_{i,j}^{2}=36
+\]
+}%
+
+נסתכל על המכפלה הפנימית הסטנדרטית עם הבסיס הסטנדרטי על \L{$\mathbb{R}^{4}$}.
+\L{%
+\[
+B=\left(\underbrace{\begin{pmatrix}1\\
+0\\
+0\\
+0
+\end{pmatrix}}_{e_{1}},\underbrace{\begin{pmatrix}0\\
+1\\
+0\\
+0
+\end{pmatrix}}_{e_{2}},\underbrace{\begin{pmatrix}0\\
+0\\
+1\\
+0
+\end{pmatrix}}_{e_{3}},\underbrace{\begin{pmatrix}0\\
+0\\
+0\\
+1
+\end{pmatrix}}_{e_{4}}\right)
+\]
+}%
+\L{%
+\[
+\left\langle v,u\right\rangle =\alpha_{1}\beta_{1}+\dots+\alpha_{4}\beta_{4}
+\]
+}%
+\L{%
+\[
+v=\alpha_{1}e_{1}+\dots+\alpha_{4}e_{4}
+\]
+}%
+\L{%
+\[
+u=\beta_{1}e_{1}+\dots+\beta_{4}e_{4}
+\]
+}%
+\L{%
+\[
+v_{1}=\begin{pmatrix}a_{1,1}\\
+a_{2,2}\\
+a_{3,3}\\
+a_{4,4}
+\end{pmatrix}\quad v_{2}=\begin{pmatrix}1\\
+1\\
+1\\
+1
+\end{pmatrix}
+\]
+}%
+\L{%
+\begin{align*}
+\text{trace}(A) & =a_{1,1}+a_{2,2}+a_{3,3}+a_{4,4}=\left\langle v_{1},v_{2}\right\rangle \\
+ & \leq\left|\left\langle v_{1},v_{2}\right\rangle \right|\overset{\left(*\right)}{\le}\left\Vert v_{1}\right\Vert \cdot\left\Vert v_{2}\right\Vert =\left\Vert v_{2}\right\Vert \cdot\left\Vert v_{1}\right\Vert \\
+ & =\sqrt{\left\langle v_{2},v_{2}\right\rangle }\cdot\sqrt{\left\langle v_{1},v_{1}\right\rangle }=\sqrt{4}\cdot\sqrt{a_{1,1}^{2}+\dots+a_{4,4}^{2}}\\
+ & =2\cdot\sqrt{a_{1,1}^{2}+\dots+a_{4,4}^{2}}\underset{\left(**\right)}{\leq}2\cdot\sqrt{\sum_{i=1}^{4}\sum_{j=1}^{4}a_{i,j}^{2}}=2\cdot\sqrt{36}=2\cdot6=12
+\end{align*}
+}%
+
+\L{$\left(*\right)$} לפי א\textquotedblright ש קושי-שוורץ, לכל שני
+וקטורים במרחב מכפלה פנימית מתקיים \L{$\left|\left\langle v,w\right\rangle \right|\le\|v\|\cdot\|w\|$}.
+
+\L{$\left(**\right)$} כל המחוברים בצד ימין גדולים או שווים לאפס )ערכים
+ממשיים בריבוע(, לכן זה מתקיים ממונוטוניות השורש. 
+
+כנדרש.
+\end{sol*}
+\begin{problem}
+תהי \L{$A$} מטריצה ממשית מסדר \L{$n\times n$} המקיימת את המשוואה
+\L{$A^{3}=A$}. האם \L{$A$} בהכרח לכסינה? נמקו.
+\end{problem}
+
+\begin{sol*}
+מהנתון מתקיים \L{$A^{3}-A=0$}. כלומר, הפולינום \L{$p(z)=z^{3}-z$}
+הוא פולינום המאפס את \L{$A$}. נסמן ב-\L{$P_{min}$} את הפולינום המינימלי
+של \L{$A$}.
+
+הפולינום המינימלי של ה\textquotedblright ל מחלק כל פולינום המאפס את
+ה-ה\textquotedblright ל לכן בפרט \L{$P_{min}$} מחלק את \L{$p(z)$}.
+נשים לב: \L{$p(z)=z(z^{2}-1)=z(z+1)(z-1)$}
+
+מכאן, ב-\L{$P_{min}$} מופיעים חלק או כל הגורמים \L{$(z-0),(z+1),(z-1)$}
+וכל אחד מהם לכל היותר פעם אחת )אחרת הוא לא היה מחלק את \L{$p(z)$}
+וזו סתירה(, כלומר אפשר לכתוב את \L{$P_{min}$} כמכפלה של גורמים לינאריים
+שונים עם ערכים עצמיים מהשדה.
+
+ניזכר במשפט לפיו אם ניתן לכתוב את הפולינום המינימלי כמכפלה של גורמים
+לינאריים שונים זה מזה עם ערכים עצמיים מהשדה אז ה-ה\textquotedblright ל
+לכסינה, ונקבל ש-\L{$A$} לכסינה.
+
+)השתמשנו בכך שמטריצה שקולה ל-ה\textquotedblright ל \L{$T_{A}(x)=Ax$}(. 
+\end{sol*}
+\begin{problem}
+עבור איזה ערך של הפרמטר הממשי \L{$c$} המטריצה \L{$A$} לכסינה? \L{%
+\[
+A=\begin{pmatrix}3 & c & 0\\
+0 & 3 & 0\\
+0 & 0 & 4
+\end{pmatrix}
+\]
+}%
+\end{problem}
+
+\begin{sol*}
+כאשר \L{$c=0$} המטריצה אלכסונית, לכן ברור שהיא לכסינה. נניח כי \L{$c\neq0$}.
+
+נשתמש באלגוריתם הפולינום האופייני למציאת הערכים העצמיים של המטריצה.
+\L{%
+\begin{align*}
+\det(I\lambda-A) & =\det\begin{pmatrix}\lambda-3 & -c & 0\\
+0 & \lambda-3 & 0\\
+0 & 0 & \lambda-4
+\end{pmatrix}=(\lambda-3)\cdot\begin{vmatrix}\lambda-3 & 0\\
+0 & \lambda-4
+\end{vmatrix}+c\cdot\begin{vmatrix}0 & 0\\
+0 & \lambda-4
+\end{vmatrix}+0\cdot\left(\dots\right)\\
+ & =(\lambda-3)^{2}(\lambda-4)
+\end{align*}
+}%
+
+כלומר, הערכים העצמיים הם \L{$3,4$}.
+
+הריבויים האלגבריים הם\L{%
+\[
+a_{\lambda=3}=2,\quad a_{\lambda=4}=1
+\]
+}%
+
+נמצא את הריבויים הגיאומטריים. הריבוי הגיאומטרי של \L{$\lambda=3$}
+הוא מימד התמ\textquotedblright ו שהוא משרה. התמ\textquotedblright ו
+שהוא משרה הוא הוקטורים המקיימים \L{%
+\[
+(A-\lambda I)v=0
+\]
+}%
+\L{%
+\[
+\begin{pmatrix}0 & c & 0\\
+0 & 0 & 0\\
+0 & 0 & 1
+\end{pmatrix}\begin{pmatrix}x\\
+y\\
+z
+\end{pmatrix}=\begin{pmatrix}0\\
+0\\
+0
+\end{pmatrix}
+\]
+}%
+\L{%
+\[
+yc=0\xrightarrow{c\neq0}y=0
+\]
+}%
+\L{%
+\[
+z=0
+\]
+}%
+
+כלומר \L{$\text{span}\begin{pmatrix}1\\
+0\\
+0
+\end{pmatrix}$} לכן הריבוי הגיאומטרי שלו הוא \L{$1$}.
+
+ניזכר במשפט לפיו ה\textquotedblright ל לכסינה אם\textquotedblright ם
+סכום הריבויים האלגבריים של הערכים העצמיים שלה שווה למימד של המ\textquotedblright ו
+וגם הריבוי האלגברי של כל ערך עצמי שלה שווה לריבוי הגיאומטרי שלו.
+
+ראינו כעת שהתנאי השני לא מתקיים, לכן המטריצה לכסינה רק כאשר \L{$c=0$}. 
+\end{sol*}
+
+\end{document}
