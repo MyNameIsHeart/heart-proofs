@@ -1,0 +1,446 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\makeatletter
+\theoremstyle{plain}
+\newtheorem{thm}{\protect\theoremname}
+\theoremstyle{definition}
+\newtheorem{problem}[thm]{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\problemname}{בעיה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{סמסטר {\beginL 2027\endL}א, בוחן לדוגמה על הרצאות \L{$1$} עד \L{$9$}}
+\maketitle
+\begin{abstract}
+בוחן לדוגמה בקורס אלגברה לינארית \L{$2$}, סמסטר תשפ”ז א’. 
+
+שאלות {\beginL \L{$1$}\endL} עד \L{$3$} נכתבו על ידי קלוד לפי חומר
+הקורס, ושאלה \L{$4$} היא טענה מתרגול.
+
+הן על החומר שבהרצאות \L{$1$} עד \L{$9$} מהסמסטר הזה.
+
+זמן מומלץ לבוחן: שעה ורבע. 
+\end{abstract}
+\begin{problem}
+תהי \L{$A$} מטריצה ממשית מסדר \L{$3\times3$} כך ש-\L{$\text{trace}(A)=6$}.
+
+א. הוכיחו כי סכום הריבועים של כל \L{$9$} רכיביה גדול או שווה ל-\L{$12$}.
+
+ב. מצאו את כל המטריצות \L{$A$} כאלה שעבורן סכום הריבועים שווה בדיוק
+ל-\L{$12$}, והוכיחו שאין אחרות. 
+\end{problem}
+
+\begin{sol*}
+\L{%
+\[
+A=\begin{pmatrix}a_{1,1} & a_{1,2} & a_{1,3}\\
+a_{2,1} & a_{2,2} & a_{2,3}\\
+a_{3,1} & a_{3,2} & a_{3,3}
+\end{pmatrix}
+\]
+}%
+\L{%
+\[
+\text{Trace}(A)=a_{1,1}+a_{2,2}+a_{3,3}=6
+\]
+}%
+
+נגדיר \L{%
+\[
+v_{1}=\begin{pmatrix}a_{1,1}\\
+a_{2,2}\\
+a_{3,3}
+\end{pmatrix}\in\mathbb{R}^{3},\quad v_{2}=\begin{pmatrix}1\\
+1\\
+1
+\end{pmatrix}\in\mathbb{R}^{3}
+\]
+}%
+
+נסתכל על מרחב המכפלה הפנימית \L{$(\mathbb{R}^{3},\left\langle \cdot,\cdot\right\rangle )$}
+עם המכפלה הפנימית הסטנדרטית לפי הבסיס הסטנדרטי של \L{$\mathbb{R}^{3}$}.
+
+לפי א\textquotedblright ש קושי-שוורץ, לכל שני וקטורים \L{$v,w$} ב-\L{$V$}
+כאשר \L{$\left(V,\left\langle \cdot,\cdot\right\rangle \right)$}
+מרחב מכפלה פנימית, מתקיים \L{$\left|\left\langle v,w\right\rangle \right|\le\|v\|\cdot\|w\|$},
+לכן בפרט
+
+\L{%
+\begin{align*}
+6 & =a_{1,1}+\dots+a_{3,3}=a_{1,1}\cdot1+a_{2,2}\cdot1+a_{3,3}\cdot1=\left\langle v_{1},v_{2}\right\rangle =\left|\left\langle v_{1},v_{2}\right\rangle \right|\leq\left\Vert v_{1}\right\Vert \cdot\left\Vert v_{2}\right\Vert =\sqrt{\left\langle v_{1},v_{1}\right\rangle }\cdot\sqrt{\left\langle v_{2},v_{2}\right\rangle }\\
+ & =\sqrt{a_{1,1}^{2}+a_{2,2}^{2}+a_{3,3}^{2}}\cdot\sqrt{1^{2}+1^{2}+1^{2}}=\sqrt{a_{1,1}^{2}+a_{2,2}^{2}+a_{3,3}^{2}}\cdot\sqrt{3}=\sqrt{3\left(a_{1,1}^{2}+a_{2,2}^{2}+a_{3,3}^{2}\right)}
+\end{align*}
+}%
+
+כלומר בסה\textquotedblright כ קיבלנו \L{%
+\[
+\sqrt{36}\leq\sqrt{3\left(a_{1,1}^{2}+a_{2,2}^{2}+a_{3,3}^{2}\right)}
+\]
+}%
+
+נעלה את שני הצדדים בריבוע ונקבל \L{%
+\[
+36\leq3\left(a_{1,1}^{2}+a_{2,2}^{2}+a_{3,3}^{2}\right)
+\]
+}%
+\L{%
+\[
+\therefore\quad12\leq a_{1,1}^{2}+a_{2,2}^{2}+a_{3,3}^{2}\leq\underbrace{\sum_{i=1}^{3}\sum_{j=1}^{3}a_{i,j}^{2}}
+\]
+}%
+
+זה הסכום מצד שמאל ועוד סכום של מספרים אי-שליליים )מספרים ממשיים בריבוע(
+
+כנדרש. 
+
+ב. בסעיף א' הוכחנו שסכום ריבועי האלכסון גדול או שווה ל-\L{$12$}.
+
+סכום ריבועי המטריצה שווה לסכום ריבועי האלכסון ועוד סכום ריבועי שאר
+הערכים.
+
+מכאן, סכום ריבועי המטריצה שווה ל-\L{$12$} אם\textquotedblright ם
+סכום ריבועי האלכסון שווה ל-\L{$12$} ושאר ערכי המטריצה שווים ל-\L{$0$}.
+
+זו מטריצה אלכסונית.
+
+לפי אי-שוויון קושי-שוורץ, סכום ריבועי האלכסון שווה ל-\L{$12$} אם\textquotedblright ם
+אחד מהוקטורים הוא צ\textquotedblright ל של השני.
+
+כלומר, אם\textquotedblright ם קיים \L{$\lambda\in\mathbb{R}$} כך
+ש- \L{$v_{2}=\lambda\cdot v_{1}$}.
+
+מבחירת הוקטורים זה שקול לכך ש- \L{%
+\[
+a_{1,1}=a_{2,2}=a_{3,3}
+\]
+}%
+\L{%
+\begin{align*}
+ & \therefore a_{1,1}+\dots+a_{3,3}=6\iff3a_{1,1}=6\\
+ & \iff a_{1,1}=a_{2,2}=a_{3,3}=2
+\end{align*}
+}%
+כלומר, המטריצה היחידה בה השוויון מתקיים היא המטריצה\L{%
+\[
+A=\begin{pmatrix}2 & 0 & 0\\
+0 & 2 & 0\\
+0 & 0 & 2
+\end{pmatrix}
+\]
+}%
+\end{sol*}
+\begin{problem}
+תהי \L{$A$} מטריצה ממשית מסדר \L{$n\times n$} המקיימת \L{$A^{3}=8I_{n}$}.
+
+א. הוכיחו: אם \L{$A$} לכסינה מעל \L{$\mathbb{R}$}, אז \L{$A=2I_{n}$}.
+
+ב. האם \L{$A$} בהכרח לכסינה מעל \L{$\mathbb{C}$}? נמקו. 
+\end{problem}
+
+\begin{sol*}
+א. נניח כי \L{$A$} לכסינה מעל \L{$\mathbb{R}$}. מהנתון, \L{$A^{3}-8I_{n}=0$}.
+
+כלומר, הפולינום \L{$x^{3}-8$} הוא פולינום המאפס את \L{$A$}.
+
+למדנו שהפולינום המינימלי מחלק כל פולינום מאפס, לכן \L{$P_{min}$}
+מחלק את \L{%
+\[
+(x-2)\underbrace{(x^{2}+2x+4)}=x^{3}-8
+\]
+}%
+
+הדסקרימיננטה שלילית לכן אין שורשים לביטוי זה ב-\L{$\mathbb{R}$}.
+
+למדנו שמטריצה לכסינה אם\textquotedblright ם הפולינום המינימלי שלה
+ניתן לפירוק של גורמים לינאריים שונים מעל השדה.
+
+היות ו- \L{$(x^{2}+2x+4)$} לא ניתן לפירוק של גורמים לינאריים מעל
+השדה, אבל \L{$P_{min}$} ניתן וגם הוא מחלק של \L{$(x-2)(x^{2}+2x+4)$},
+נקבל \L{$P_{min}=x-2$}.
+
+בפרט, \L{$P_{min}(A)=0$}, לכן \L{$A-2I_{n}=0$} כלומר \L{$A=2I_{n}$}
+כנדרש.
+
+ב. הביטוי \L{$(x^{2}+2x+4)$} ניתן לפירוק של גורמים לינאריים מעל השדה
+\L{$\mathbb{C}$}: \L{%
+\[
+x_{1,2}=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}=\frac{-2\pm\sqrt{4-16}}{2}=\frac{-2\pm\sqrt{-12}}{2}
+\]
+}%
+\L{%
+\[
+x_{1}=\frac{-2+i\sqrt{12}}{2},\quad x_{2}=\frac{-2-i\sqrt{12}}{2}
+\]
+}%
+
+כלומר, הביטוי \L{$x^{3}-8$} מתפרק לשלושה גורמים לינאריים שונים מעל
+\L{$\mathbb{C}$}, ומכאן שגם \L{$P_{min}$} מתפרק לגורמים לינאריים
+כלשהם השונים זה מזה מעל \L{$\mathbb{C}$}, אחרת היינו מקבלים סתירה
+לכך שהוא מחלק את \L{$x^{3}-8$}. לכן לפי האפיון ללכסינות שהזכרנו,
+\L{$A$} בהכרח לכסינה מעל \L{$\mathbb{C}$}. 
+\end{sol*}
+\begin{problem}
+יהי \L{$c$} פרמטר ממשי, ותהי \L{%
+\[
+A=\begin{pmatrix}2 & 1 & c\\
+0 & 3 & 1\\
+0 & 0 & 2
+\end{pmatrix}
+\]
+}%
+
+א. עבור אילו ערכים של \L{$c$} המטריצה \L{$A$} לכסינה מעל \L{$\mathbb{R}$}?
+נמקו.
+
+ב. עבור כל ערך של \L{$c$} שמצאתם בסעיף א, מצאו מטריצה הפיכה \L{$Q$}
+ומטריצה אלכסונית \L{$D$} כך ש-\L{$A=QDQ^{-1}$}. 
+\end{problem}
+
+\begin{sol*}
+א. נשתמש באלגוריתם למציאת הערכים העצמיים של מטריצה בעזרת הפולינום
+האופייני. \L{%
+\[
+\text{Det}(I\lambda-A)=0
+\]
+}%
+\L{%
+\[
+\longleftrightarrow\begin{vmatrix}\lambda-2 & -1 & -c\\
+0 & \lambda-3 & -1\\
+0 & 0 & \lambda-2
+\end{vmatrix}=0
+\]
+}%
+\L{%
+\[
+\longleftrightarrow(\lambda-2)\cdot\begin{vmatrix}\lambda-3 & -1\\
+0 & \lambda-2
+\end{vmatrix}+\begin{vmatrix}0 & -1\\
+0 & \lambda-2
+\end{vmatrix}-c\begin{vmatrix}0 & \lambda-3\\
+0 & 0
+\end{vmatrix}=0
+\]
+}%
+\L{%
+\[
+\longleftrightarrow(\lambda-2)(\lambda-3)(\lambda-2)=0\longleftrightarrow(\lambda-3)(\lambda-2)^{2}=0
+\]
+}%
+
+כלומר, יש שני ערכים עצמיים: \L{$\lambda=2,\lambda=3$} עם הריבויים
+האלגבריים: \L{%
+\[
+a_{\lambda=2}=2\quad a_{\lambda=3}=1
+\]
+}%
+
+נשים לב: המטריצה פועלת על וקטורים מ- \L{$\mathbb{R}^{3}$} ומתקיים\L{%
+\[
+a_{\lambda=2}+a_{\lambda=3}=2+1=3=\dim\left(\mathbb{R}^{3}\right)
+\]
+}%
+
+נמצא את הריבויים הגיאומטריים שלהם: נחפש בסיס לתמ\textquotedblright וים
+שהם משרים.
+
+\L{$v\in\mathbb{R}^{3}$} שייך לתמ\textquotedblright ו שמשרה \L{$\lambda=2$}
+אם\textquotedblright ם \L{%
+\[
+(A-2I)v=0
+\]
+}%
+
+כלומר אם\textquotedblright ם \L{%
+\[
+\begin{pmatrix}0 & 1 & c\\
+0 & 1 & 1\\
+0 & 0 & 0
+\end{pmatrix}\begin{pmatrix}x\\
+y\\
+z
+\end{pmatrix}=\begin{pmatrix}0\\
+0\\
+0
+\end{pmatrix}
+\]
+}%
+\L{%
+\[
+\longleftrightarrow\begin{array}{llll}
+y+cz=0 & y-cy=0 & y(1-c)=0\\
+y+z=0 & \leftrightarrow y=-z
+\end{array}
+\]
+}%
+
+אם \L{$c=1$} נקבל שהתמ\textquotedblright ו שווה ל- \L{%
+\[
+\text{span}\left(\begin{pmatrix}0\\
+1\\
+-1
+\end{pmatrix},\begin{pmatrix}1\\
+0\\
+0
+\end{pmatrix}\right)
+\]
+}%
+
+ובמקרה זה \L{%
+\[
+g_{\lambda=2}=2
+\]
+}%
+
+אם \L{$c\ne1$} נקבל ש- \L{$y=0$} ומכאן גם \L{$z=0$}, לכן התמ\textquotedblright ו
+שווה ל- \L{%
+\[
+\text{span}\begin{pmatrix}1\\
+0\\
+0
+\end{pmatrix}
+\]
+}%
+
+ו- \L{%
+\[
+g_{\lambda=2}=1
+\]
+}%
+
+ועבור \L{$\lambda=3$}: \L{%
+\[
+\begin{pmatrix}-1 & 1 & c\\
+0 & 0 & 1\\
+0 & 0 & -1
+\end{pmatrix}\begin{pmatrix}x\\
+y\\
+z
+\end{pmatrix}=\begin{pmatrix}0\\
+0\\
+0
+\end{pmatrix}
+\]
+}%
+\L{%
+\[
+\begin{array}{ll}
+-x+y+cz=0 & -x+y=0\\
+z=0 & y=x\\
+-z=0
+\end{array}
+\]
+}%
+\L{%
+\[
+\text{span}\begin{pmatrix}1\\
+1\\
+0
+\end{pmatrix}\quad g_{\lambda=3}=1
+\]
+}%
+
+ולפי המשפט שמטריצה לכסינה אם\textquotedblright ם סכום הריבויים האלגבריים
+שלה שווה למימד המ\textquotedblright ו וגם כל ריבוי אלגברי של ע\textquotedblright ע
+שווה לריבוי הגיאומטרי שלו, המטריצה לכסינה אם\textquotedblright ם \L{$c=1$}.
+
+ב. לפי האלגוריתם שלמדנו בכיתה, המטריצה לכסינה עם מטריצה שהאלכסון שלה
+הוא הערכים העצמיים שלה ומטריצת מעבר בסיס בה כל עמודה היא איבר של בסיס
+של התמ\textquotedblright ו שמשרה כל ערך עצמי בהתאמה. אז\L{%
+\[
+D=\begin{pmatrix}2 & 0 & 0\\
+0 & 2 & 0\\
+0 & 0 & 3
+\end{pmatrix}\quad Q=\begin{pmatrix}0 & 1 & 1\\
+1 & 0 & 1\\
+-1 & 0 & 0
+\end{pmatrix}
+\]
+}%
+\end{sol*}
+\begin{problem}
+יהי \L{$V$} מ\textquotedblright ו נ\textquotedblright ס מעל שדה \L{$\mathbb{F}$},
+ויהי \L{$T\in\mathcal{L}(V)$} אופרטור לכסין.
+
+יהי \L{$U\subseteq V$} תמ\textquotedblright ו שמור תחת \L{$T$} כך
+ש-\L{$\dim U\geq1$}.
+
+הוכיחו שגם הצמצום \L{$T|_{U}\in\mathcal{L}(U)$} לכסין. 
+\end{problem}
+
+\begin{sol*}
+1. יהיו \L{$\lambda_{1},\dots,\lambda_{n}$} הערכים העצמיים השונים
+של \L{$T$}.
+
+ניזכר במשפט לפיו אופרטור לכסין אם\textquotedblright ם הפולינום המינימלי
+שלו ניתן לכתיבה כמכפלה של גורמים לינאריים שונים מהשדה )והשורש של כל
+אחד מהם הוא ערך עצמי של האופרטור(.
+
+\L{$T$} לכסין, לכן הפולינום המינימלי שלו מקיים זאת.
+
+נסמן \L{%
+\[
+p_{\min,T}\left(z\right)=\left(z-\lambda_{1}\right)\cdot\dots\cdot\left(z-\lambda_{n}\right)
+\]
+}%
+
+{\beginL 2\endL}. נסתכל על הפולינום המינימלי של \L{$T|_{U}$}.
+
+יהי \L{$u\in U$}. \L{$U$} תמ\textquotedblright ו שמור תחת \L{$T$},
+לכן \L{$T|_{U}\left(u\right)=T\left(u\right)$}.
+
+אז \L{%
+\[
+p_{\min,T}\left(T|_{U}\right)\left(u\right)=p_{\min,T}\left(T\right)\left(u\right)=0
+\]
+}%
+
+כלומר, הפולינום המינימלי של \L{$T$} מאפס גם את \L{$T|_{U}$}.
+
+{\beginL 3\endL}. הפולינום המינימלי של אופרטור מחלק כל פולינום שמאפס
+אותו, לכן \L{$p_{\min,T|_{U}}\left(z\right)$} מחלק את \L{$p_{\min,T}\left(z\right)$}.
+
+מכאן, \L{$p_{\min,T|_{U}}\left(z\right)$} הוא מכפלה של גורמים לינאריים
+שונים מהשדה )אחרת נקבל סתירה לכך שהוא מחלק ביטוי כזה(, ומהמשפט שציינו
+\L{$T|_{U}$} לכסין כנדרש.
+\end{sol*}
+
+\end{document}
