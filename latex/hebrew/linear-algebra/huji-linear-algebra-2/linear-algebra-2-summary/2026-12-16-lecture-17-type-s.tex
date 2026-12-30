@@ -1,0 +1,906 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\makeatletter
+\theoremstyle{definition}
+\newtheorem*{problem*}{\protect\problemname}
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{plain}
+\newtheorem*{cor*}{\protect\corollaryname}
+\theoremstyle{definition}
+\newtheorem*{defn*}{\protect\definitionname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\corollaryname}{Corollary}}
+\addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\corollaryname}{מסקנה}}
+\addto\captionshebrew{\renewcommand{\definitionname}{הגדרה}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\corollaryname}{מסקנה}
+\providecommand{\definitionname}{הגדרה}
+\providecommand{\problemname}{בעיה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{אלגברה ליניארית {\beginL 2\endL} - הרצאה {\beginL 17\endL}}
+\author{נעם לב}
+\date{\L{$16.12.2026$}}
+
+\maketitle
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\begin{center}
+האוניברסיטה העברית \textbar{} אלגברה ליניארית ){\beginL 2\endL}( -
+\L{$80135$} \textbar{} סמסטר{\small{} }{\beginL 2027\endL}{\small{} }א'
+)תשפ\textquotedblleft ז א'( \textbar{} מרצה: פרופסור יבגני סטרחוב
+\textbar{} מתרגל: מר לזר גוטרמן
+\par\end{center}%
+\end{minipage}}
+\begin{center}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\par\end{center}
+
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+
+\section{הקדמה - סיום המשפט הספקטרלי המרוכב}
+
+בהרצאה הזו משלימים את הדוגמה מהרצאה \L{$16$}, ומוכיחים את הגרסה השלישית
+של המשפט הספקטרלי המרוכב: הגרסה המטריציאלית.
+
+אחר כך מתחילים נושא חדש: אופרטורים חיוביים.
+
+\part{המשך הדוגמה לפירוק ספקטרלי}
+
+\section{דוגמה - הפירוק הספקטרלי והשורש של \L{$T\left((z_{1},z_{2})\right)=(-z_{2},z_{1})$}}
+\begin{problem*}
+נמשיך את הדוגמה מהרצאה \L{$16$}: \L{$V=\mathbb{C}^{2}$} עם המכפלה
+הפנימית הסטנדרטית, ו-\L{$T\in\mathcal{L}(\mathbb{C}^{2})$} מוגדר
+על ידי \L{%
+\[
+T\left((z_{1},z_{2})\right)=(-z_{2},z_{1})
+\]
+}%
+
+)א( כתבו את הפירוק הספקטרלי של \L{$T$} בצורה אופרטורית, בבסיס הסטנדרטי
+ובבסיס של וקטורים עצמיים.
+
+)ב( חשבו את \L{$\sqrt{T}$}. 
+\end{problem*}
+\begin{rem*}
+יבגני: זה תרגיל טיפוסי, ואין סיכוי שהוא לא יופיע במבחן באחד המועדים.
+
+נותנים מטריצה נורמלית \L{$2\times2$} או אופרטור נורמלי שקל לחשב את
+הערכים העצמיים שלהם, ומבקשים את הפירוק הספקטרלי בכל אחת מהצורות, ופונקציות
+של \L{$T$} כמו \L{$\sqrt{T}$}, \L{$T^{3}$} או \L{$T^{5}$}.
+
+כל סעיף שווה שתיים או שלוש נקודות. 
+\end{rem*}
+\begin{sol*}
+שלבים \L{$1$} עד \L{$3$} עונים על )א(, ושלב \L{$4$} עונה על )ב(.
+
+1. בהרצאה \L{$16$} מצאנו את הערכים העצמיים \L{$\lambda_{1}=i$} ו-
+\L{$\lambda_{2}=-i$}, ובסיס אורתונורמלי \L{$\widetilde{\mathcal{B}}_{V}=(v_{1},v_{2})$}
+של וקטורים עצמיים של \L{$T$}: \L{%
+\[
+v_{1}=\left(\frac{1}{\sqrt{2}},-\frac{i}{\sqrt{2}}\right),\quad v_{2}=\left(\frac{1}{\sqrt{2}},\frac{i}{\sqrt{2}}\right)
+\]
+}%
+הפירוק הספקטרלי בצורה אופרטורית, שלא תלויה בבסיס, הוא \L{%
+\[
+\forall v\in V:\quad T(v)=i\cdot P_{\lambda_{1}}(v)+(-i)\cdot P_{\lambda_{2}}(v)
+\]
+}%
+כאשר \L{$P_{\lambda_{j}}:V\rightarrow\text{Null}(T-\lambda_{j}I)$}
+הוא אופרטור ההטלה על תת-המרחב \L{$\text{Null}(T-\lambda_{j}I)$}.
+
+2. בבסיס הסטנדרטי \L{$\mathcal{B}_{V}=((1,0),(0,1))$} נציב את המטריצות
+של \L{$P_{\lambda_{1}}$} ו-\L{$P_{\lambda_{2}}$} שחישבנו בהרצאה
+\L{$16$}: \L{%
+\begin{align*}
+M(T,\mathcal{B}_{V},\mathcal{B}_{V}) & =i\cdot M(P_{\lambda_{1}},\mathcal{B}_{V},\mathcal{B}_{V})+(-i)\cdot M(P_{\lambda_{2}},\mathcal{B}_{V},\mathcal{B}_{V})\\
+ & =i\cdot\frac{1}{2}\begin{pmatrix}1 & i\\
+-i & 1
+\end{pmatrix}+(-i)\cdot\frac{1}{2}\begin{pmatrix}1 & -i\\
+i & 1
+\end{pmatrix}=\begin{pmatrix}0 & -1\\
+1 & 0
+\end{pmatrix}
+\end{align*}
+}%
+
+3. נעבור לבסיס \L{$\widetilde{\mathcal{B}}_{V}$}.
+
+\L{$P_{\lambda_{j}}$} הוא ההטלה על \L{$\text{Span}(v_{j})$}, ו-
+\L{$v_{1},v_{2}$} מאונכים זה לזה, לכן לפי הטענה על התכונות של אופרטור
+ההטלה )הרצאה \L{$12$}( \L{%
+\[
+P_{\lambda_{1}}(v_{1})=v_{1},\quad P_{\lambda_{1}}(v_{2})=0_{V},\quad P_{\lambda_{2}}(v_{1})=0_{V},\quad P_{\lambda_{2}}(v_{2})=v_{2}
+\]
+}%
+ולכן \L{%
+\begin{align*}
+M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V}) & =i\cdot M(P_{\lambda_{1}},\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})+(-i)\cdot M(P_{\lambda_{2}},\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})\\
+ & =i\cdot\begin{pmatrix}1 & 0\\
+0 & 0
+\end{pmatrix}+(-i)\cdot\begin{pmatrix}0 & 0\\
+0 & 1
+\end{pmatrix}=\begin{pmatrix}i & 0\\
+0 & -i
+\end{pmatrix}
+\end{align*}
+}%
+
+4. קודם צריך להגדיר שורש של מספר מרוכב.
+
+לכל \L{$z=re^{i\varphi}$} כאשר \L{$r>0$} ו- \L{$\varphi\in(-\pi,\pi]$}
+נגדיר \L{%
+\[
+\sqrt{z}\overset{\text{def}}{=}\sqrt{r}\cdot e^{\frac{i\varphi}{2}},\quad\sqrt{r}>0
+\]
+}%
+ו- \L{$\sqrt{0}=0$}.
+
+ההצגה \L{$z=re^{i\varphi}$} עם \L{$\varphi\in(-\pi,\pi]$} יחידה,
+לכן השורש מוגדר היטב.
+
+בפרט, השורש של מספר ממשי חיובי הוא חיובי.
+
+\L{$i=e^{\frac{i\pi}{2}}$} ו- \L{$-i=e^{-\frac{i\pi}{2}}$}, לכן
+\L{%
+\begin{align*}
+\sqrt{i} & =e^{\frac{i\pi}{4}}=\cos\frac{\pi}{4}+i\sin\frac{\pi}{4}=\frac{\sqrt{2}+i\sqrt{2}}{2}=\frac{1+i}{\sqrt{2}}\\
+\sqrt{-i} & =e^{-\frac{i\pi}{4}}=\cos\frac{\pi}{4}-i\sin\frac{\pi}{4}=\frac{1-i}{\sqrt{2}}
+\end{align*}
+}%
+ולפי ההגדרה של \L{$\sqrt{T}$} )הרצאה \L{$16$}(, עם השורש שהגדרנו
+כאן, \L{%
+\begin{align*}
+\forall v\in V:\quad\sqrt{T}(v) & =\sqrt{i}\cdot P_{\lambda_{1}}(v)+\sqrt{-i}\cdot P_{\lambda_{2}}(v)\\
+ & =e^{\frac{i\pi}{4}}\cdot P_{\lambda_{1}}(v)+e^{-\frac{i\pi}{4}}\cdot P_{\lambda_{2}}(v)
+\end{align*}
+}%
+
+ובבסיס הסטנדרטי \L{%
+\begin{align*}
+M(\sqrt{T},\mathcal{B}_{V},\mathcal{B}_{V}) & =\frac{1+i}{\sqrt{2}}\cdot\frac{1}{2}\begin{pmatrix}1 & i\\
+-i & 1
+\end{pmatrix}+\frac{1-i}{\sqrt{2}}\cdot\frac{1}{2}\begin{pmatrix}1 & -i\\
+i & 1
+\end{pmatrix}\\
+ & =\frac{1}{\sqrt{2}}\begin{pmatrix}1 & -1\\
+1 & 1
+\end{pmatrix}
+\end{align*}
+}%
+
+\textcolor{teal}{בהרצאה \L{$16$} בחרנו \L{$\varphi\in[0,2\pi)$},
+ולכן שם \L{$\sqrt{-i}$} הוא השורש השני של \L{$-i$}. }
+
+\textcolor{teal}{בשתי הבחירות מתקיים \L{$\forall v\in V:\quad\sqrt{T}\left(\sqrt{T}(v)\right)=T(v)$}.}
+\end{sol*}
+
+\part{הגרסה המטריציאלית של המשפט הספקטרלי המרוכב}
+
+\section{המשפט הספקטרלי המרוכב - הגרסה המטריציאלית}
+\begin{thm*}
+\L{$(\text{Matrix version of the complex spectral theorem})$}
+
+תהי \L{%
+\[
+A=(a_{i,j})_{1\leq i,j\leq n}=\begin{pmatrix}a_{1,1} & \cdots & a_{1,n}\\
+\vdots &  & \vdots\\
+a_{n,1} & \cdots & a_{n,n}
+\end{pmatrix}\in\text{Mat}(n\times n,\mathbb{C})
+\]
+}%
+אז התנאים הבאים שקולים:
+
+\L{$(\text{I})$} \L{$A$} מטריצה נורמלית, כלומר \L{%
+\[
+AA^{*}=A^{*}A
+\]
+}%
+
+\L{$(\text{II})$} קיימות מטריצה אוניטרית \L{$U\in\text{Mat}(n\times n,\mathbb{C})$},
+כלומר \L{$U^{*}U=UU^{*}=I_{n}$}, ומטריצה אלכסונית \L{$D\in\text{Mat}(n\times n,\mathbb{C})$}
+כך ש- \L{%
+\[
+A=UDU^{*},\quad D=\begin{pmatrix}\lambda_{1} &  & 0\\
+ & \ddots\\
+0 &  & \lambda_{n}
+\end{pmatrix}
+\]
+}%
+\end{thm*}
+\begin{rem*}
+לפי יבגני, מבין שלוש הגרסאות החשובה ביותר היא האופרטורית )הרצאה \L{$15$}(,
+כי אותה הוכחנו מההתחלה, בעזרת משפט שור.
+
+שתי האחרות נובעות ממנה. 
+\end{rem*}
+\begin{rem*}
+גם מטריצה ממשית אפשר לראות כמטריצה מרוכבת ולהשתמש במשפט, אבל אז \L{$U$}
+ו-\L{$D$} לא בהכרח ממשיות. 
+\end{rem*}
+
+\subsection{הוכחה: \L{$(\text{II})\Rightarrow(\text{I})$}}
+\begin{proof}
+נניח ש- \L{$A=UDU^{*}$} כמו ב-\L{$(\text{II})$}, ונרצה להוכיח ש-
+\L{$AA^{*}=A^{*}A$}.
+
+1. הצמודה של מכפלת מטריצות היא מכפלת הצמודות בסדר הפוך, כמו בטענה
+על התכונות של \L{$T^{*}$} )הרצאה \L{$13$}(, ו- \L{$(U^{*})^{*}=U$}.
+לכן \L{%
+\[
+A^{*}=UD^{*}U^{*}
+\]
+}%
+כאשר \L{$D^{*}$} אלכסונית עם \L{$\overline{\lambda_{1}},\dots,\overline{\lambda_{n}}$}
+על האלכסון.
+
+2. מטריצות אלכסוניות מתחלפות: שתי המכפלות \L{$DD^{*}$} ו-\L{$D^{*}D$}
+הן המטריצה האלכסונית עם \L{$|\lambda_{1}|^{2},\dots,|\lambda_{n}|^{2}$}
+על האלכסון.
+
+בנוסף \L{$U^{*}U=I_{n}$}, לכן \L{%
+\begin{align*}
+AA^{*} & =(UDU^{*})(UD^{*}U^{*})=UDD^{*}U^{*}\\
+ & =UD^{*}DU^{*}=(UD^{*}U^{*})(UDU^{*})=A^{*}A
+\end{align*}
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה: \L{$(\text{I})\Rightarrow(\text{II})$}}
+\begin{proof}
+נניח ש- \L{$AA^{*}=A^{*}A$}, ונרצה למצוא \L{$U$} ו-\L{$D$} כמו
+ב-\L{$(\text{II})$}.
+
+\textcolor{teal}{נסתכל על \L{$A$} כעל מטריצה של אופרטור \L{$T$}. }
+
+\textcolor{teal}{\L{$A$} נורמלית, לכן גם \L{$T$} נורמלי, ואפשר להפעיל
+עליו את הגרסה האופרטורית ולתרגם את התוצאה בחזרה למטריצות.}
+
+1. יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל
+\L{$\mathbb{C}$} כך ש- \L{$\dim V=n$}, ויהי \L{$\widetilde{\mathcal{B}}_{V}=(\tilde{e}_{1},\dots,\tilde{e}_{n})$}
+בסיס אורתונורמלי שלו )למשל \L{$\mathbb{C}^{n}$} והבסיס הסטנדרטי(.
+
+נגדיר \L{$T\in\mathcal{L}(V)$} על ידי \L{%
+\[
+\forall1\leq j\leq n:\quad T(\tilde{e}_{j})=\sum_{i=1}^{n}a_{i,j}\tilde{e}_{i}
+\]
+}%
+אז \L{$M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=A$}.
+
+2. הבסיס אורתונורמלי, לכן לפי המשפט שהמטריצה המייצגת של ההעתקה הצמודה
+בבסיסים אורתונורמליים היא המטריצה הצמודה )הרצאה \L{$13$}( המטריצה
+של \L{$T^{*}$} בבסיס הזה היא \L{$A^{*}$}.
+
+לפי המשפט שהמטריצה של הרכבה היא מכפלת המטריצות )לינארית \L{$1$},
+הרצאה \L{$19$}(, המטריצות של \L{$TT^{*}$} ושל \L{$T^{*}T$} הן \L{$AA^{*}$}
+ו-\L{$A^{*}A$}, והן שוות לפי ההנחה.
+
+ה\textquotedblright ל נקבעת על ידי המטריצה המייצגת שלה )לינארית \L{$1$},
+הרצאה \L{$18$}(, לכן \L{$TT^{*}=T^{*}T$}, כלומר \L{$T$} נורמלי.
+
+3. לפי הגרסה האופרטורית של המשפט הספקטרלי המרוכב )הרצאה \L{$15$}(
+קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}$} של \L{$V$} כך ש- \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}\lambda_{1} &  & 0\\
+ & \ddots\\
+0 &  & \lambda_{n}
+\end{pmatrix}=D
+\]
+}%
+
+\textcolor{teal}{יבגני: חשוב לכתוב ש-\L{$\mathcal{B}_{V}$} אורתונורמלי.
+בלי זה, מטריצת המעבר שבשלב \L{$4$} לא בהכרח אוניטרית.}
+
+4. נסמן \L{$U=M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})$}.
+
+לפי המשפט שמטריצת מעבר בין בסיסים אורתונורמליים היא אוניטרית )הרצאה
+\L{$15$}(, \L{$U$} אוניטרית ו- \L{$U^{-1}=U^{*}$}.
+
+לפי נוסחת החלפת הבסיס \L{%
+\[
+A=M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=\underbrace{M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})}_{U}\cdot\underbrace{M(T,\mathcal{B}_{V},\mathcal{B}_{V})}_{D}\cdot\underbrace{M(I,\widetilde{\mathcal{B}}_{V},\mathcal{B}_{V})}_{U^{*}}
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\section{משפט - העמודות של \L{$U$} הן בסיס אורתונורמלי של וקטורים עצמיים
+של \L{$A$}}
+\begin{thm*}
+תהי \L{$A\in\text{Mat}(n\times n,\mathbb{C})$} מטריצה נורמלית, כלומר
+\L{%
+\[
+AA^{*}=A^{*}A
+\]
+}%
+תהי \L{$U\in\text{Mat}(n\times n,\mathbb{C})$} מטריצה אוניטרית, כלומר
+\L{%
+\[
+U^{*}U=UU^{*}=I_{n}
+\]
+}%
+ותהי \L{$D\in\text{Mat}(n\times n,\mathbb{C})$} מטריצה אלכסונית \L{%
+\[
+D=\begin{pmatrix}\lambda_{1} &  & 0\\
+ & \ddots\\
+0 &  & \lambda_{n}
+\end{pmatrix}
+\]
+}%
+כך ש- \L{%
+\[
+A=UDU^{*}
+\]
+}%
+
+נסמן ב-\L{$u_{1},\dots,u_{n}$} את העמודות של \L{$U$}: \L{%
+\[
+U=\begin{pmatrix}u_{1} & \cdots & u_{n}\end{pmatrix}
+\]
+}%
+ונסתכל עליהן כעל וקטורים ב-\L{$\mathbb{C}^{n}$} עם המכפלה הפנימית
+הסטנדרטית \L{%
+\[
+\forall\alpha,\beta\in\mathbb{C}^{n}:\quad\langle\alpha,\beta\rangle=\alpha_{1}\overline{\beta_{1}}+\dots+\alpha_{n}\overline{\beta_{n}}
+\]
+}%
+אז:
+
+\L{$(\text{I})$} \L{%
+\[
+\forall1\leq j\leq n:\quad Au_{j}=\lambda_{j}u_{j}
+\]
+}%
+
+\L{$(\text{II})$} \L{%
+\[
+\forall1\leq k,l\leq n:\quad\langle u_{k},u_{l}\rangle=\delta_{k,l}
+\]
+}%
+כאשר \L{%
+\[
+\delta_{k,l}=\begin{cases}
+0 & k\neq l\\
+1 & k=l
+\end{cases}
+\]
+}%
+\end{thm*}
+\begin{rem*}
+לפי הגרסה המטריציאלית של המשפט הספקטרלי המרוכב, לכל מטריצה נורמלית
+\L{$A\in\text{Mat}(n\times n,\mathbb{C})$} קיימות \L{$U$} ו-\L{$D$}
+כאלה. 
+\end{rem*}
+\begin{cor*}
+תהי \L{$A\in\text{Mat}(n\times n,\mathbb{C})$} מטריצה נורמלית, תהי
+\L{$U\in\text{Mat}(n\times n,\mathbb{C})$} מטריצה אוניטרית ותהי \L{$D\in\text{Mat}(n\times n,\mathbb{C})$}
+מטריצה אלכסונית כך ש- \L{%
+\[
+A=UDU^{*}
+\]
+}%
+אז הרשימה \L{$(u_{1},\dots,u_{n})$} של העמודות של \L{$U$} היא בסיס
+אורתונורמלי של \L{$\mathbb{C}^{n}$}, עם המכפלה הפנימית הסטנדרטית,
+שמורכב מוקטורים עצמיים של \L{$A$}. 
+\end{cor*}
+\begin{proof}
+לפי \L{$(\text{II})$} במשפט הרשימה אורתונורמלית, לכן לפי הטענה שכל
+רשימה אורתונורמלית היא בת\textquotedblright ל )הרצאה \L{$10$}( היא
+בת\textquotedblright ל.
+
+אלה \L{$n$} וקטורים ב-\L{$\mathbb{C}^{n}$}, לכן הם בסיס אורתונורמלי
+של \L{$\mathbb{C}^{n}$}.
+
+בפרט כולם שונים מוקטור האפס, ולפי \L{$(\text{I})$} כולם וקטורים עצמיים
+של \L{$A$}, כנדרש. 
+\end{proof}
+\begin{rem*}
+כך מוצאים את \L{$U$} ואת \L{$D$} עבור מטריצה נורמלית \L{$A\in\text{Mat}(n\times n,\mathbb{C})$}:
+מחשבים בסיס אורתונורמלי של \L{$\mathbb{C}^{n}$} שמורכב מוקטורים עצמיים
+של \L{$A$}, שמים אותו בעמודות של \L{$U$}, ואת הערכים העצמיים המתאימים,
+באותו סדר, על האלכסון של \L{$D$}.
+
+אז \L{$U$} אוניטרית ו- \L{$AU=UD$}, ולכן \L{$A=UDU^{*}$}.
+
+בעזרת \L{$U$} ו-\L{$D$} אפשר לחשב פונקציות של \L{$A$}, למשל \L{$e^{A}=Ue^{D}U^{*}$}
+)הרצאה \L{$8$}(. 
+\end{rem*}
+
+\subsection{הוכחה של \L{$(\text{I})$}: \L{$Au_{j}=\lambda_{j}u_{j}$}}
+\begin{proof}
+נכפול את \L{$A=UDU^{*}$} מימין ב-\L{$U$}.
+
+\L{$U^{*}U=I_{n}$}, לכן \L{$AU=UD$}. נכתוב את שני האגפים לפי עמודות:
+\L{%
+\[
+AU=A\begin{pmatrix}u_{1} & \cdots & u_{n}\end{pmatrix}=\begin{pmatrix}Au_{1} & \cdots & Au_{n}\end{pmatrix}
+\]
+}%
+\L{%
+\[
+UD=\begin{pmatrix}u_{1} & \cdots & u_{n}\end{pmatrix}\begin{pmatrix}\lambda_{1} &  & 0\\
+ & \ddots\\
+0 &  & \lambda_{n}
+\end{pmatrix}=\begin{pmatrix}\lambda_{1}u_{1} & \cdots & \lambda_{n}u_{n}\end{pmatrix}
+\]
+}%
+לכן \L{%
+\[
+\forall1\leq j\leq n:\quad Au_{j}=\lambda_{j}u_{j}
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה של \L{$(\text{II})$}: \L{$\langle u_{k},u_{l}\rangle=\delta_{k,l}$}}
+\begin{proof}
+1. נסמן ב-\L{$u_{i,j}$} את האיבר של \L{$U$} במקום \L{$(i,j)$},
+כלומר את הרכיב ה-\L{$i$} של \L{$u_{j}$}.
+
+השורות של \L{$U^{*}$} הן \L{$u_{1}^{*},\dots,u_{n}^{*}$}, כאשר \L{$u_{l}^{*}=(\overline{u_{1,l}},\dots,\overline{u_{n,l}})$}.
+לכן \L{%
+\[
+I_{n}=U^{*}U=\begin{pmatrix}u_{1}^{*}\\
+\vdots\\
+u_{n}^{*}
+\end{pmatrix}\begin{pmatrix}u_{1} & \cdots & u_{n}\end{pmatrix}=\begin{pmatrix}u_{1}^{*}u_{1} & \cdots & u_{1}^{*}u_{n}\\
+\vdots &  & \vdots\\
+u_{n}^{*}u_{1} & \cdots & u_{n}^{*}u_{n}
+\end{pmatrix}
+\]
+}%
+
+2. יהיו \L{$1\leq k,l\leq n$}. נשווה את האיברים במקום \L{$(l,k)$}
+בשני האגפים: \L{%
+\[
+\delta_{k,l}=u_{l}^{*}u_{k}=\begin{pmatrix}\overline{u_{1,l}} & \cdots & \overline{u_{n,l}}\end{pmatrix}\begin{pmatrix}u_{1,k}\\
+\vdots\\
+u_{n,k}
+\end{pmatrix}=\sum_{i=1}^{n}u_{i,k}\overline{u_{i,l}}=\langle u_{k},u_{l}\rangle
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\part{אופרטורים חיוביים}
+
+\section{הקדמה - הצגה פולארית של אופרטורים}
+
+כל מספר מרוכב אפשר לכתוב בהצגה פולארית, \L{$z=re^{i\varphi}$} כאשר
+\L{$r\geq0$}.
+
+בהמשך נראה שגם לכל אופרטור מעל \L{$\mathbb{C}$} יש הצגה כזו: את \L{$e^{i\varphi}$}
+מחליף אופרטור אוניטרי, ואת \L{$r$} מחליף אופרטור חיובי.
+
+לכן נתחיל מההגדרה של אופרטור חיובי.
+
+\section{הגדרה - אופרטור חיובי \L{$(\text{Positive operator})$}}
+\begin{defn*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$T\in\mathcal{L}(V)$}.
+
+\L{$T$} נקרא אופרטור חיובי אם \L{%
+\[
+\forall v\in V:\quad\langle T(v),v\rangle\geq0
+\]
+}%
+\end{defn*}
+\begin{rem*}
+למשל, \L{$I=\text{Id}_{V}$} חיובי, כי \L{%
+\[
+\forall v\in V:\quad\langle I(v),v\rangle=\|v\|^{2}\geq0
+\]
+}%
+\end{rem*}
+
+\section{דוגמה - \L{$A^{*}A$} חיובי לכל \L{$A\in\mathcal{L}(V)$}}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$A\in\mathcal{L}(V)$}.
+
+נסמן \L{$T=A^{*}A$}, כלומר \L{%
+\[
+\forall v\in V:\quad T(v)=A^{*}(A(v))
+\]
+}%
+אז \L{%
+\[
+\forall v\in V:\quad\langle T(v),v\rangle=\langle A^{*}(A(v)),v\rangle\underset{(1)}{=}\langle A(v),A(v)\rangle=\|A(v)\|^{2}\geq0
+\]
+}%
+
+\L{$(1)$} לפי סימטריית הצמוד ולפי ההגדרה של ההעתקה הצמודה )הרצאה
+\L{$13$}( \L{%
+\[
+\forall u,v\in V:\quad\langle A^{*}(u),v\rangle=\overline{\langle v,A^{*}(u)\rangle}=\overline{\langle A(v),u\rangle}=\langle u,A(v)\rangle
+\]
+}%
+וכאן \L{$u=A(v)$}.
+
+לכן \L{$T$} חיובי.
+
+זה דומה למספרים מרוכבים: \L{$\overline{z}z=|z|^{2}\geq0$}.
+
+\section{דוגמה: \L{$T\left((z_{1},z_{2})\right)=(2z_{1}-z_{2},-z_{1}+z_{2})$}
+חיובי}
+
+נגדיר \L{$T\in\mathcal{L}(\mathbb{C}^{2})$}, עם המכפלה הפנימית הסטנדרטית,
+על ידי \L{%
+\[
+T\left((z_{1},z_{2})\right)=(2z_{1}-z_{2},-z_{1}+z_{2})
+\]
+}%
+אז \L{%
+\begin{align*}
+\forall(z_{1},z_{2})\in\mathbb{C}^{2}:\quad\left\langle T\left((z_{1},z_{2})\right),(z_{1},z_{2})\right\rangle  & =(2z_{1}-z_{2})\overline{z_{1}}+(-z_{1}+z_{2})\overline{z_{2}}\\
+ & =2|z_{1}|^{2}+|z_{2}|^{2}-(z_{1}\overline{z_{2}}+\overline{z_{1}}z_{2})\\
+ & \underset{(1)}{\geq}2|z_{1}|^{2}+|z_{2}|^{2}-2|z_{1}||z_{2}|\\
+ & =|z_{1}|^{2}+(|z_{1}|-|z_{2}|)^{2}\geq0
+\end{align*}
+}%
+
+\L{$(1)$} \L{$z_{1}\overline{z_{2}}+\overline{z_{1}}z_{2}=2\text{Re}(z_{1}\overline{z_{2}})\leq2|z_{1}\overline{z_{2}}|=2|z_{1}||z_{2}|$}.
+
+לכן \L{$T$} חיובי.
+\begin{rem*}
+יבגני: במבחן לא כדאי לבדוק חיוביות לפי ההגדרה.
+
+כותבים את המטריצה של \L{$T$} בבסיס אורתונורמלי, בודקים שהיא צמודה
+לעצמה ושהערכים העצמיים שלה אי-שליליים, ומשתמשים במשפט הבא.
+\end{rem*}
+\begin{rem*}
+בנספח בודקים כך את \L{$T$} מהדוגמה הזו. 
+\end{rem*}
+
+\section{משפט - אפיון של אופרטורים חיוביים}
+\begin{thm*}
+\L{$(\text{Characterization of positive operators})$}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$T\in\mathcal{L}(V)$}.
+
+אז התנאים הבאים שקולים:
+
+\L{$(\text{I})$} \L{$T$} אופרטור חיובי.
+
+\L{$(\text{II})$} מתקיימים שני התנאים הבאים:
+
+)א( \L{$T$} צמוד לעצמו, כלומר \L{%
+\[
+T^{*}=T
+\]
+}%
+
+)ב( כל הערכים העצמיים של \L{$T$} שייכים ל- \L{$\mathbb{R}_{\geq0}$}. 
+\end{thm*}
+\begin{rem*}
+מ-)א( כבר נובע שהערכים העצמיים של \L{$T$} ממשיים, לפי המשפט על הערכים
+העצמיים של אופרטור צמוד לעצמו )הרצאה \L{$14$}(.
+
+)ב( דורש בנוסף שהם לא יהיו שליליים, ומותר שהם יהיו \L{$0$}. 
+\end{rem*}
+\begin{rem*}
+בהרצאה הוכחנו רק את \L{$(\text{I})\Rightarrow(\text{II})$}.
+
+הכיוון השני יהיה בהרצאה הבאה, וההוכחה שלו מהרשומות נמצאת בנספח. 
+\end{rem*}
+
+\subsection{הוכחה: \L{$(\text{I})\Rightarrow(\text{II})$}}
+\begin{proof}
+נניח ש- \L{%
+\[
+\forall v\in V:\quad\langle T(v),v\rangle\geq0
+\]
+}%
+ונרצה להוכיח ש- \L{$T^{*}=T$} ושכל הערכים העצמיים של \L{$T$} שייכים
+ל-\L{$\mathbb{R}_{\geq0}$}.
+
+שלב \L{$1$} מוכיח את )ב(, ושלבים \L{$2$} עד \L{$4$} מוכיחים את
+)א(.
+
+1. יהי \L{$\lambda$} ערך עצמי של \L{$T$}, ויהי \L{$v\neq0_{V}$}
+וקטור עצמי השייך לו. אז \L{%
+\[
+0\leq\langle T(v),v\rangle=\langle\lambda v,v\rangle=\lambda\|v\|^{2}
+\]
+}%
+\L{$\|v\|^{2}>0$}, לכן \L{$\lambda\in\mathbb{R}_{\geq0}$}, כלומר
+)ב( מתקיים.
+
+2. יהי \L{$v\in V$}. אז \L{%
+\[
+\langle T^{*}(v),v\rangle\underset{(1)}{=}\langle v,T(v)\rangle=\overline{\langle T(v),v\rangle}\underset{(2)}{=}\langle T(v),v\rangle
+\]
+}%
+
+\L{$(1)$} לפי סימטריית הצמוד ולפי ההגדרה של ההעתקה הצמודה )הרצאה
+\L{$13$}(.
+
+\L{$(2)$} \L{$\langle T(v),v\rangle\geq0$}, ובפרט הוא ממשי.
+
+נסמן \L{$S=T-T^{*}$}. קיבלנו \L{%
+\[
+(*)\quad\forall v\in V:\quad\langle S(v),v\rangle=0
+\]
+}%
+ונרצה להוכיח ש- \L{$S=0$}.
+
+\textcolor{teal}{בהרצאה \L{$14$} הוכחנו את זה כאשר \L{$S$} צמוד
+לעצמו. עבור \L{$\mathbb{F}=\mathbb{C}$} ההוכחה משם לא השתמשה בזה,
+ולכן היא עובדת גם כאן.}
+
+3. יהיו \L{$u,w\in V$}.
+
+לפי \L{$(*)$} עם \L{$v=u+w$}, ולפי אדיטיביות בשני הרכיבים \L{%
+\[
+0=\langle S(u+w),u+w\rangle=\langle S(u),u\rangle+\langle S(u),w\rangle+\langle S(w),u\rangle+\langle S(w),w\rangle
+\]
+}%
+לפי \L{$(*)$} גם \L{$\langle S(u),u\rangle=0$} ו- \L{$\langle S(w),w\rangle=0$},
+לכן \L{%
+\[
+\forall u,w\in V:\quad\langle S(u),w\rangle+\langle S(w),u\rangle=0
+\]
+}%
+
+4. \L{$\mathbb{F}=\mathbb{C}$}, לכן אפשר להציב בשוויון הזה \L{$iw$}
+במקום \L{$w$}: \L{%
+\[
+\forall u,w\in V:\quad\langle S(u),iw\rangle+\langle S(iw),u\rangle=0
+\]
+}%
+לפי הומוגניות-צמודה ברכיב השני )\L{$\overline{i}=-i$}(, ולפי הלינאריות
+של \L{$S$} והומוגניות ברכיב הראשון \L{%
+\[
+\forall u,w\in V:\quad-i\langle S(u),w\rangle+i\langle S(w),u\rangle=0
+\]
+}%
+נכפול ב-\L{$i$}: \L{%
+\[
+\forall u,w\in V:\quad\langle S(u),w\rangle-\langle S(w),u\rangle=0
+\]
+}%
+נחבר את זה לשוויון משלב \L{$3$} ונקבל \L{$2\langle S(u),w\rangle=0$},
+לכן \L{%
+\[
+\forall u,w\in V:\quad\langle S(u),w\rangle=0
+\]
+}%
+
+יהי \L{$u\in V$}. 
+
+נבחר \L{$w=S(u)$} ונקבל \L{$\langle S(u),S(u)\rangle=0$}, לכן לפי
+אקסיומת הודאות \L{$S(u)=0_{V}$}.
+
+זה נכון לכל \L{$u\in V$}, לכן \L{$S=0$}, כלומר \L{$T^{*}=T$} ו-)א(
+מתקיים, כנדרש. 
+\end{proof}
+\begin{rem*}
+יבגני הוכיח כאן אחרת. 
+\end{rem*}
+\begin{rem*}
+יבגני: זה טריק חשוב. אם \L{$V$} מרחב מכפלה פנימית מעל \L{$\mathbb{C}$}
+ו-\L{$S\in\mathcal{L}(V)$} כך ש- \L{%
+\[
+\forall v\in V:\quad\langle S(v),v\rangle=0
+\]
+}%
+אז \L{$S=0$}.
+
+זה לא מובן מאליו, וזה לא נכון אם השוויון מתקיים רק עבור \L{$v$} מסוים.
+
+למשל, אם \L{$S\left((z_{1},z_{2})\right)=(0,z_{2})$} ו- \L{$v=(1,0)$},
+אז \L{$\langle S(v),v\rangle=0$} אבל \L{$S\neq0$}. 
+\end{rem*}
+
+\section{הערה - המשפטים למבחן}
+
+יבגני מוסיף לאורך הקורס משפטים לקובץ המשפטים למבחן.
+
+לדבריו יהיו בו עד \L{$30$} משפטים בערך, ורק הם יכולים להופיע בחלק
+הראשון של המבחן, שבו צריך להוכיח.
+
+\part{נספח - מהרשומות של יבגני}
+
+\section{דוגמה - אופרטור ההטלה \L{$P_{U}$} חיובי}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+ויהי \L{$U$} תמ\textquotedblright ו של \L{$V$} כך ש- \L{%
+\[
+1\leq\dim U<\dim V=n
+\]
+}%
+
+יהי \L{$v\in V$}. 
+
+נרשום \L{$v=u+\omega$} כאשר \L{$u\in U$} ו- \L{$\omega\in U^{\perp}$}.
+
+לפי ההגדרה של אופרטור ההטלה )הרצאה \L{$12$}( \L{$P_{U}(v)=u$}, לכן
+\L{%
+\[
+\langle P_{U}(v),v\rangle=\langle u,u+\omega\rangle=\|u\|^{2}+\underbrace{\langle u,\omega\rangle}_{0}=\|u\|^{2}\geq0
+\]
+}%
+כלומר \L{$P_{U}$} חיובי.
+
+\section{דוגמה - בדיקת חיוביות בעזרת המשפט}
+
+נבדוק שוב את \L{$T\in\mathcal{L}(\mathbb{C}^{2})$}, עם המכפלה הפנימית
+הסטנדרטית, שמוגדר על ידי \L{%
+\[
+T\left((z_{1},z_{2})\right)=(2z_{1}-z_{2},-z_{1}+z_{2})
+\]
+}%
+
+המטריצה של \L{$T$} בבסיס הסטנדרטי \L{$\mathcal{B}_{V}=((1,0),(0,1))$}
+היא \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}2 & -1\\
+-1 & 1
+\end{pmatrix}
+\]
+}%
+היא שווה למטריצה הצמודה שלה.
+
+הבסיס הסטנדרטי אורתונורמלי, לכן לפי המשפט שהמטריצה המייצגת של ההעתקה
+הצמודה בבסיסים אורתונורמליים היא המטריצה הצמודה )הרצאה \L{$13$}(
+זו גם המטריצה של \L{$T^{*}$}.
+
+ה\textquotedblright ל נקבעת על ידי המטריצה המייצגת שלה )לינארית \L{$1$},
+הרצאה \L{$18$}(, לכן \L{$T^{*}=T$}.
+
+נחשב את הערכים העצמיים: \L{%
+\[
+\det\left(\lambda I_{2}-M(T,\mathcal{B}_{V},\mathcal{B}_{V})\right)=\det\begin{pmatrix}\lambda-2 & 1\\
+1 & \lambda-1
+\end{pmatrix}=(\lambda-2)(\lambda-1)-1=\lambda^{2}-3\lambda+1=0
+\]
+}%
+\L{%
+\[
+\therefore\quad\lambda_{1,2}=\frac{3\pm\sqrt{5}}{2}>0
+\]
+}%
+לכן לפי המשפט על אפיון של אופרטורים חיוביים \L{$T$} חיובי.
+
+\section{הוכחה: \L{$(\text{II})\Rightarrow(\text{I})$} במשפט על אופרטורים
+חיוביים}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$T\in\mathcal{L}(V)$}.
+\begin{proof}
+נניח ש- \L{$T^{*}=T$} ושכל הערכים העצמיים של \L{$T$} שייכים ל-\L{$\mathbb{R}_{\geq0}$},
+ונרצה להוכיח ש- \L{%
+\[
+\forall v\in V:\quad\langle T(v),v\rangle\geq0
+\]
+}%
+
+1. \L{$T$} צמוד לעצמו, לכן הוא גם נורמלי )הרצאה \L{$14$}(.
+
+לפי גרסת ההטלות של המשפט הספקטרלי המרוכב )הרצאה \L{$16$}( \L{%
+\[
+\forall v\in V:\quad T(v)=\sum_{\lambda\in\text{Spec}(T)}\lambda\cdot P_{\lambda}(v)
+\]
+}%
+
+2. נסמן \L{$R=\sqrt{T}$}. 
+
+לפי ההגדרה של \L{$\sqrt{T}$} )הרצאה \L{$16$}( \L{%
+\[
+\forall v\in V:\quad R(v)=\sum_{\lambda\in\text{Spec}(T)}\sqrt{\lambda}\cdot P_{\lambda}(v)
+\]
+}%
+ושם ראינו גם ש- \L{%
+\[
+\forall v\in V:\quad R(R(v))=T(v)
+\]
+}%
+
+לפי ההנחה \L{%
+\[
+\forall\lambda\in\text{Spec}(T):\quad\lambda\geq0
+\]
+}%
+לכן \L{$\sqrt{\lambda}$} ממשי.
+
+לפי הטענה על התכונות של \L{$T^{*}$} )הרצאה \L{$13$}( ולפי תכונה
+\L{$(\text{III})$} מהטענה על התכונות של ההטלות \L{$P_{\lambda}$}
+)הרצאה \L{$16$}( \L{%
+\[
+\forall v\in V:\quad R^{*}(v)=\sum_{\lambda\in\text{Spec}(T)}\overline{\sqrt{\lambda}}\cdot P_{\lambda}^{*}(v)=\sum_{\lambda\in\text{Spec}(T)}\sqrt{\lambda}\cdot P_{\lambda}(v)=R(v)
+\]
+}%
+מכאן \L{%
+\[
+\forall v\in V:\quad T(v)=R(R(v))=R^{*}(R(v))
+\]
+}%
+
+3. לכן, כמו בדוגמה של \L{$A^{*}A$}, \L{%
+\[
+\forall v\in V:\quad\langle T(v),v\rangle=\langle R^{*}(R(v)),v\rangle=\langle R(v),R(v)\rangle=\|R(v)\|^{2}\geq0
+\]
+}%
+כלומר \L{$T$} חיובי, כנדרש. 
+\end{proof}
+\begin{rem*}
+לפי \L{$(\text{I})\Rightarrow(\text{II})$}, כל אופרטור חיובי \L{$T$}
+מקיים את ההנחות של ההוכחה הזו.
+
+לכן כל אופרטור חיובי הוא מהצורה \L{$A^{*}A$}, עם \L{$A=\sqrt{T}$}. 
+\end{rem*}
+
+\end{document}
