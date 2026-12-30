@@ -1,0 +1,1129 @@
+\documentclass[english,hebrew]{article}
+\usepackage[HE8,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{-2}
+\setlength{\parindent}{0bp}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\makeatletter
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{remark}
+\newtheorem*{claim*}{\protect\claimname}
+\theoremstyle{definition}
+\newtheorem*{problem*}{\protect\problemname}
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+
+\@ifundefined{date}{}{\date{}}
+\usepackage{graphicx}
+\usepackage{geometry}
+\newcommand{\limi}{\underset{n\rightarrow\infty}{\lim}}
+\newcommand{\limxz}{\underset{x\rightarrow x_{0}}{\lim}}
+\newcommand{\limfxz}{\underset{x\rightarrow x_{0}}{\lim}f(x)}
+\newcommand{\limfxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}f(x)}
+\newcommand{\limfxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}f(x)}
+\newcommand{\limxm}{\underset{x\rightarrow x_{0}^{-}}{\lim}}
+\newcommand{\limxp}{\underset{x\rightarrow x_{0}^{+}}{\lim}}
+\newcommand{\sqrm}{M_{m\times m}(\mathbb{F})}
+\newcommand{\seqa}{(a_{n})_{n=1}^{\infty}}
+\newcommand{\seqx}{(x_{n})_{n=1}^{\infty}}
+\newcommand{\funcdr}{f:D\rightarrow\mathbb{R}}
+\newcommand{\der}{\limxz\frac{f(x)-f(x_{0})}{x-x_{0}}}
+\usepackage[all]{pdfprivacy}
+
+\makeatother
+
+\usepackage{babel}
+\addto\captionsenglish{\renewcommand{\claimname}{Claim}}
+\addto\captionsenglish{\renewcommand{\problemname}{Problem}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionshebrew{\renewcommand{\claimname}{טענה}}
+\addto\captionshebrew{\renewcommand{\problemname}{בעיה}}
+\addto\captionshebrew{\renewcommand{\remarkname}{הערה}}
+\addto\captionshebrew{\renewcommand{\solutionname}{פתרון}}
+\addto\captionshebrew{\renewcommand{\theoremname}{משפט}}
+\providecommand{\claimname}{טענה}
+\providecommand{\problemname}{בעיה}
+\providecommand{\remarkname}{הערה}
+\providecommand{\solutionname}{פתרון}
+\providecommand{\theoremname}{משפט}
+
+\begin{document}
+\newgeometry{top=1cm, bottom=2cm, left=1cm, right=1cm}
+\title{אלגברה ליניארית {\beginL 2\endL} - הרצאה {\beginL 16\endL}}
+\author{נעם לב}
+\date{\L{$13.12.2026$}}
+
+\maketitle
+\noindent\fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
+\begin{center}
+האוניברסיטה העברית \textbar{} אלגברה ליניארית ){\beginL 2\endL}( -
+\L{$80135$} \textbar{} סמסטר{\small{} }{\beginL 2027\endL}{\small{} }א'
+)תשפ\textquotedblleft ז א'( \textbar{} מרצה: פרופסור יבגני סטרחוב
+\textbar{} מתרגל: מר לזר גוטרמן
+\par\end{center}%
+\end{minipage}}
+\begin{center}
+הסיכום הוא לא רשמי ולא עבר אישור של הסגל, על כן אין להשתמש בו )ובין
+השאר במספור שלו ובשמות הטענות שבו( כמקור רשמי. אם ישנן טעויות, הן
+שלי ולא של הסגל.
+\par\end{center}
+
+\medskip{}
+
+\tableofcontents{}
+
+\newpage{}
+
+\section{הקדמה - מהגרסה האופרטורית לגרסת ההטלות}
+
+בהרצאה \L{$15$} הוכחנו את הגרסה האופרטורית של המשפט הספקטרלי המרוכב.
+נזכיר אותה:
+\begin{thm*}
+\L{$(\text{Operator version of the spectral theorem})$}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{$\dim V=n\geq1$}, ויהי \L{$T\in\mathcal{L}(V)$}. 
+
+אז התנאים הבאים שקולים:
+
+\L{$(\text{I})$} \L{$T$} אופרטור נורמלי, כלומר \L{$TT^{*}=T^{*}T$}.
+
+\L{$(\text{II})$} קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}$} של
+\L{$V$} כך ש- \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}\lambda_{1} & 0 & \cdots & 0\\
+0 & \lambda_{2} & \cdots & 0\\
+\vdots &  & \ddots & \vdots\\
+0 & 0 & \cdots & \lambda_{n}
+\end{pmatrix}
+\]
+}%
+\end{thm*}
+תנאי \L{$(\text{II})$} מדבר על מטריצה, ולכן הוא תלוי בבסיס.
+
+בהרצאה הזו נוכיח גרסה נוספת, שמדברת על האופרטור עצמו ולא תלויה בבסיס,
+ונראה איך מחשבים בעזרתה פונקציות של אופרטור.
+
+\part{גרסת ההטלות של המשפט הספקטרלי המרוכב}
+
+\section{המשפט הספקטרלי המרוכב - גרסת ההטלות}
+\begin{thm*}
+\L{$(\text{Projection version of the spectral theorem})$}
+
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$T\in\mathcal{L}(V)$}.
+
+נסמן ב- \L{$\text{Spec}(T)$} את קבוצת כל הערכים העצמיים של \L{$T$}
+)הספקטרום של \L{$T$}(. 
+
+אז התנאים הבאים שקולים:
+
+\L{$(\text{I})$} \L{$T$} אופרטור נורמלי, כלומר \L{%
+\[
+TT^{*}=T^{*}T
+\]
+}%
+
+\L{$(\text{II})$} קיים בסיס אורתונורמלי של \L{$V$} שמורכב מוקטורים
+עצמיים של \L{$T$}.
+
+\L{$(\text{III})$} מתקיים \L{%
+\[
+(*)\quad\forall v\in V:\quad T\left(v\right)=\sum_{\lambda\in\text{Spec}(T)}\lambda\cdot P_{\lambda}\left(v\right)
+\]
+}%
+כאשר \L{$P_{\lambda}:V\rightarrow\text{Null}(T-\lambda I)$} הוא אופרטור
+ההטלה על תת-המרחב \L{$\text{Null}(T-\lambda I)$} )הרצאה \L{$12$}(. 
+\end{thm*}
+\begin{rem*}
+\L{$(*)$} נקרא הפירוק הספקטרלי של \L{$T$} \L{$(\text{Spectral decomposition})$}.
+
+הוא מציג אופרטור נורמלי כצירוף לינארי של אופרטורי הטלה, והמקדם של
+\L{$P_{\lambda}$} הוא הערך העצמי \L{$\lambda$}. 
+\end{rem*}
+\begin{rem*}
+\L{$(*)$} לא תלוי בבסיס של \L{$V$}, ואין בו מטריצות. 
+\end{rem*}
+\begin{rem*}
+\L{$\text{Spec}(T)$} היא קבוצה, לכן כל ערך עצמי מופיע בה פעם אחת.
+
+היא לא ריקה, כי מעל \L{$\mathbb{C}$} לכל אופרטור יש ערך עצמי )הרצאה
+\L{$2$}(.
+\end{rem*}
+\begin{rem*}
+בהרצאה \L{$12$} הגדרנו את ההטלה \L{$P_{U}$} רק עבור תמ\textquotedblright ו
+\L{$U$} כך ש- \L{$\dim U<\dim V$}, כלומר \L{$U\neq V$}.
+
+כאן \L{$U=\text{Null}(T-\lambda I)$}, ואם \L{$T=\lambda I$} אז \L{%
+\[
+\forall v\in V:\quad T(v)=\lambda v
+\]
+}%
+כלומר \L{$U=V$}.
+
+במקרה הזה נגדיר \L{$P_{\lambda}=I$}, וכל התכונות של הטלה מהרצאה \L{$12$}
+מתקיימות גם עבורו.
+\end{rem*}
+
+\section{טענה - תכונות של ההטלות \L{$P_{\lambda}$}}
+\begin{claim*}
+יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל \L{$\mathbb{F}=\mathbb{C}$}
+כך ש- \L{%
+\[
+\dim V=n\geq1
+\]
+}%
+ויהי \L{$T\in\mathcal{L}(V)$} אופרטור נורמלי.
+
+אז:
+
+\L{$(\text{I})$} לכל \L{$\lambda,\mu\in\text{Spec}(T)$}: \L{%
+\[
+\forall v\in V:\quad P_{\lambda}\left(P_{\mu}(v)\right)=\delta_{\lambda,\mu}\cdot P_{\lambda}(v)
+\]
+}%
+כאשר\L{%
+\[
+\delta_{\lambda,\mu}=\begin{cases}
+0 & \lambda\neq\mu\\
+1 & \lambda=\mu
+\end{cases}
+\]
+}%
+
+\L{$(\text{II})$} \L{%
+\[
+\forall v\in V:\quad\sum_{\lambda\in\text{Spec}(T)}P_{\lambda}(v)=v
+\]
+}%
+
+\L{$(\text{III})$} לכל \L{$\lambda\in\text{Spec}(T)$}: \L{%
+\[
+P_{\lambda}^{*}=P_{\lambda}
+\]
+}%
+\L{%
+\[
+\therefore\quad\forall v,w\in V:\quad\langle P_{\lambda}(v),w\rangle=\langle v,P_{\lambda}(w)\rangle
+\]
+}%
+\end{claim*}
+\begin{rem*}
+\L{$(\text{I})$} אומר מה קורה כשמטילים וקטור פעמיים: קודם על המרחב
+העצמי של \L{$\mu$}, ואז על המרחב העצמי של \L{$\lambda$}.
+
+אם \L{$\lambda=\mu$}, אז לכל \L{$v\in V$} \L{%
+\[
+P_{\lambda}\left(P_{\lambda}(v)\right)=P_{\lambda}(v)
+\]
+}%
+כי אחרי ההטלה הראשונה כבר נמצאים במרחב העצמי של \L{$\lambda$}, והטלה
+נוספת עליו לא משנה כלום.
+
+אם \L{$\lambda\neq\mu$}, אז לכל \L{$v\in V$} \L{%
+\[
+P_{\lambda}\left(P_{\mu}(v)\right)=0_{V}
+\]
+}%
+כי אחרי ההטלה הראשונה, נמצאים במרחב העצמי של \L{$\mu$}.
+
+\L{$T$} נורמלי, לכן לפי המשפט על אורתוגונליות של וקטורים עצמיים של
+אופרטור נורמלי )הרצאה \L{$15$}( המרחב הזה מאונך למרחב העצמי של \L{$\lambda$},
+ולפי הטענה על התכונות של אופרטור ההטלה )הרצאה \L{$12$}( ההטלה של
+וקטור מאונך היא \L{$0_{V}$}.
+\end{rem*}
+\begin{rem*}
+\L{$(\text{II})$} אומר שכל וקטור ב-\L{$V$} הוא סכום ההטלות שלו על
+המרחבים העצמיים של \L{$T$}.
+\end{rem*}
+\begin{rem*}
+\L{$(\text{III})$} אומר שבמכפלה פנימית לא משנה על איזה משני הוקטורים
+מפעילים את ההטלה \L{$P_{\lambda}$}.
+
+לכל \L{$v,w\in V$}, לפי ההגדרה של אופרטור ההטלה )הרצאה \L{$12$}(,
+הוקטורים \L{$v-P_{\lambda}(v)$} ו- \L{$w-P_{\lambda}(w)$} מאונכים
+לכל וקטור במרחב העצמי של \L{$\lambda$}, לכן
+
+\L{%
+\begin{align*}
+\langle P_{\lambda}(v),w\rangle & =\langle P_{\lambda}(v),P_{\lambda}(w)\rangle+\underbrace{\langle P_{\lambda}(v),w-P_{\lambda}(w)\rangle}_{0}=\langle P_{\lambda}(v),P_{\lambda}(w)\rangle\\
+\langle v,P_{\lambda}(w)\rangle & =\langle P_{\lambda}(v),P_{\lambda}(w)\rangle+\underbrace{\langle v-P_{\lambda}(v),P_{\lambda}(w)\rangle}_{0}=\langle P_{\lambda}(v),P_{\lambda}(w)\rangle
+\end{align*}
+}%
+\L{%
+\[
+\therefore\quad\langle P_{\lambda}(v),w\rangle=\langle v,P_{\lambda}(w)\rangle
+\]
+}%
+\end{rem*}
+\begin{proof}
+1. יהיו \L{$\lambda_{1},\dots,\lambda_{m}$} כל הערכים העצמיים של
+\L{$T$} )שונים זה מזה(.
+
+\L{$T$} נורמלי, לכן לפי הגרסה האופרטורית של המשפט הספקטרלי המרוכב
+)הרצאה \L{$15$}( קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}$} שבו
+המטריצה של \L{$T$} אלכסונית, כלומר בסיס של וקטורים עצמיים של \L{$T$}.
+
+נסדר אותו לפי הערכים העצמיים: קודם \L{$n_{1}$} וקטורים עצמיים של
+\L{$\lambda_{1}$}, אחריהם \L{$n_{2}$} וקטורים עצמיים של \L{$\lambda_{2}$},
+וכך הלאה עד \L{$\lambda_{m}$}.
+
+2. יהי \L{$1\leq l\leq m$} ויהי \L{$e$} וקטור בבסיס.
+
+אם \L{$e$} שייך לערך העצמי \L{$\lambda_{l}$}, אז \L{$e\in\text{Null}(T-\lambda_{l}I)$},
+לכן לפי הטענה על התכונות של אופרטור ההטלה )הרצאה \L{$12$}( \L{$P_{\lambda_{l}}(e)=e$}.
+
+אם \L{$e$} שייך לערך עצמי אחר, אז לפי המשפט על אורתוגונליות של וקטורים
+עצמיים של אופרטור נורמלי )הרצאה \L{$15$}( הוא מאונך לכל וקטור ב-\L{$\text{Null}(T-\lambda_{l}I)$},
+ולפי הטענה על התכונות של אופרטור ההטלה )הרצאה \L{$12$}( \L{$P_{\lambda_{l}}(e)=0_{V}$}.
+כלומר \L{%
+\[
+M(P_{\lambda_{l}},\mathcal{B}_{V},\mathcal{B}_{V})=\left(\begin{array}{c|c|c}
+0 & 0 & 0\\
+\hline 0 & I_{n_{l}} & 0\\
+\hline 0 & 0 & 0
+\end{array}\right)
+\]
+}%
+הבלוק \L{$I_{n_{l}}$} מתאים לוקטורים העצמיים של \L{$\lambda_{l}$}.
+
+לפניו על האלכסון יש \L{$n_{1}+\dots+n_{l-1}$} אפסים, ואחריו \L{$n_{l+1}+\dots+n_{m}$}
+אפסים.
+
+3. המטריצה הזו שווה למטריצה הצמודה שלה. 
+
+הבסיס אורתונורמלי, לכן לפי המשפט שהמטריצה המייצגת של ההעתקה הצמודה
+בבסיסים אורתונורמליים היא המטריצה הצמודה )הרצאה \L{$13$}( זו גם המטריצה
+של \L{$P_{\lambda_{l}}^{*}$}.
+
+ה\textquotedblright ל נקבעת על ידי המטריצה המייצגת שלה )לינארית \L{$1$},
+הרצאה \L{$18$}(, לכן \L{$P_{\lambda_{l}}^{*}=P_{\lambda_{l}}$},
+כלומר \L{$(\text{III})$} מתקיים.
+
+4. נשתמש במשפט שהמטריצה של הרכבה היא מכפלת המטריצות )לינארית \L{$1$},
+הרצאה \L{$19$}(. 
+
+המטריצה של \L{$P_{\lambda_{l}}$} שווה לריבוע שלה, לכן \L{%
+\[
+\forall v\in V:\quad P_{\lambda_{l}}\left(P_{\lambda_{l}}(v)\right)=P_{\lambda_{l}}(v)
+\]
+}%
+
+אם \L{$j\neq l$}, הבלוקים \L{$I_{n_{j}}$} ו-\L{$I_{n_{l}}$} נמצאים
+במקומות שונים על האלכסון, לכן מכפלת המטריצות היא \L{$0$}, ו- \L{$P_{\lambda_{j}}\left(P_{\lambda_{l}}(v)\right)=0_{V}$}
+לכל \L{$v\in V$}.
+
+כלומר \L{$(\text{I})$} מתקיים.
+
+5. סכום המטריצות של \L{$P_{\lambda_{1}},\dots,P_{\lambda_{m}}$} הוא
+\L{$I_{n}$}, לכן \L{$P_{\lambda_{1}}(v)+\dots+P_{\lambda_{m}}(v)=v$}
+לכל \L{$v\in V$}, כלומר \L{$(\text{II})$} מתקיים, כנדרש. 
+\end{proof}
+
+\part{פונקציות של אופרטור נורמלי}
+
+\section{דוגמאות - פונקציות של אופרטור נורמלי בעזרת הפירוק הספקטרלי}
+
+יהי \L{$T$} אופרטור נורמלי כמו במשפט, עם הפירוק הספקטרלי \L{%
+\[
+\forall v\in V:\quad T(v)=\sum_{\lambda\in\text{Spec}(T)}\lambda\cdot P_{\lambda}(v)
+\]
+}%
+נשתמש בטענה על התכונות של ההטלות \L{$P_{\lambda}$}.\\
+
+1. ריבוע: לכל \L{$v\in V$} \L{%
+\begin{align*}
+T^{2}(v)=T\left(T(v)\right) & =\sum_{\lambda\in\text{Spec}(T)}\lambda\cdot P_{\lambda}\left(\sum_{\mu\in\text{Spec}(T)}\mu\cdot P_{\mu}(v)\right)\\
+ & \underset{(1)}{=}\sum_{\lambda\in\text{Spec}(T)}\sum_{\mu\in\text{Spec}(T)}\lambda\mu\cdot P_{\lambda}\left(P_{\mu}(v)\right)\\
+ & \underset{(2)}{=}\sum_{\lambda,\mu\in\text{Spec}(T)}\lambda\mu\cdot\delta_{\lambda,\mu}\cdot P_{\lambda}(v)=\sum_{\lambda\in\text{Spec}(T)}\lambda^{2}\cdot P_{\lambda}(v)
+\end{align*}
+}%
+
+\L{$(1)$} \L{$P_{\lambda}$} לינארי.
+
+\L{$(2)$} תכונה \L{$(\text{I})$} מהטענה על התכונות של ההטלות \L{$P_{\lambda}$}.\\
+
+2. חזקה: באינדוקציה על \L{$m$}, לפי אותו חישוב עבור \L{$T^{m+1}(v)=T^{m}\left(T(v)\right)$},
+\L{%
+\[
+\forall v\in V:\quad T^{m}(v)=\sum_{\lambda\in\text{Spec}(T)}\lambda^{m}\cdot P_{\lambda}(v)
+\]
+}%
+השוויון נכון גם עבור \L{$m=0$} )עם \L{$0^{0}=1$}(, כי לפי תכונה
+\L{$(\text{II})$} מהטענה על התכונות של ההטלות \L{$P_{\lambda}$},
+\L{%
+\[
+T^{0}(v)=v=\sum\limits_{\lambda\in\text{Spec}(T)}P_{\lambda}(v)
+\]
+}%
+\\
+
+3. פולינום: אם \L{%
+\[
+p_{m}(z)=c_{m}z^{m}+c_{m-1}z^{m-1}+\dots+c_{1}z+c_{0}
+\]
+}%
+אז \L{%
+\[
+\forall v\in V:\quad\left(p_{m}(T)\right)(v)=\sum_{\lambda\in\text{Spec}(T)}p_{m}(\lambda)\cdot P_{\lambda}(v)
+\]
+}%
+
+4. טור חזקות: אם \L{$f(z)=\sum\limits_{m=0}^{\infty}c_{m}z^{m}$}
+והטור מתכנס לכל \L{$z\in\mathbb{C}$}, אז לכל \L{$v\in V$} \L{%
+\begin{align*}
+\left(f(T)\right)(v) & \overset{\text{def}}{=}\lim_{N\to\infty}\left(\sum_{m=0}^{N}c_{m}\cdot T^{m}(v)\right)\\
+ & =\lim_{N\to\infty}\left[\sum_{\lambda\in\text{Spec}(T)}\left(\sum_{m=0}^{N}c_{m}\lambda^{m}\right)\cdot P_{\lambda}(v)\right]\\
+ & \underset{(1)}{=}\sum_{\lambda\in\text{Spec}(T)}\lim_{N\to\infty}\left(\sum_{m=0}^{N}c_{m}\lambda^{m}\right)\cdot P_{\lambda}(v)=\sum_{\lambda\in\text{Spec}(T)}f(\lambda)\cdot P_{\lambda}(v)
+\end{align*}
+}%
+
+\L{$(1)$} \L{$\text{Spec}(T)$} קבוצה סופית, לכן אפשר להחליף בין
+הגבול לסכום.
+
+גבול של וקטורים ב-\L{$V$} פירושו הגבול של כל אחד מהמקדמים שלהם בבסיס
+קבוע של \L{$V$}.
+
+למשל, \L{$e^{z}=\sum\limits_{m=0}^{\infty}\frac{z^{m}}{m!}$}, לכן
+\L{%
+\[
+\forall v\in V:\quad e^{T}(v)=\sum_{\lambda\in\text{Spec}(T)}e^{\lambda}\cdot P_{\lambda}(v)
+\]
+}%
+
+5. הופכי: אם \L{$T$} הפיך, אז לפי המשפט שאופרטור הוא הפיך אם\textquotedblright ם
+\L{$0$} הוא לא ערך עצמי שלו )הרצאה \L{$1$}(, \L{$0\notin\text{Spec}(T)$}. 
+
+נרצה להוכיח ש- \L{%
+\[
+\forall v\in V:\quad T^{-1}(v)=\sum_{\lambda\in\text{Spec}(T)}\frac{1}{\lambda}\cdot P_{\lambda}(v)
+\]
+}%
+נפעיל את \L{$T$} על אגף ימין.
+
+לפי תכונות \L{$(\text{I})$} ו-\L{$(\text{II})$} מהטענה על התכונות
+של ההטלות \L{$P_{\lambda}$} נקבל \L{%
+\begin{align*}
+T\left(\sum_{\mu\in\text{Spec}(T)}\frac{1}{\mu}\cdot P_{\mu}(v)\right) & =\sum_{\lambda,\mu\in\text{Spec}(T)}\frac{\lambda}{\mu}\cdot P_{\lambda}\left(P_{\mu}(v)\right)\\
+ & =\sum_{\lambda,\mu\in\text{Spec}(T)}\frac{\lambda}{\mu}\cdot\delta_{\lambda,\mu}\cdot P_{\lambda}(v)=\sum_{\lambda\in\text{Spec}(T)}P_{\lambda}(v)=v
+\end{align*}
+}%
+
+6. ערך מוחלט: כאן אין טור חזקות, לכן פשוט נגדיר \L{%
+\[
+\forall v\in V:\quad|T|(v)\overset{\text{def}}{=}\sum_{\lambda\in\text{Spec}(T)}|\lambda|\cdot P_{\lambda}(v)
+\]
+}%
+
+7. שורש: קודם צריך להגדיר שורש של מספר מרוכב.
+
+לכל \L{$z=re^{i\varphi}$} כאשר \L{$r>0$} ו- \L{$\varphi\in[0,2\pi)$}
+נגדיר \L{%
+\[
+\sqrt{z}\overset{\text{def}}{=}\sqrt{r}\cdot e^{\frac{i\varphi}{2}}
+\]
+}%
+ו- \L{$\sqrt{0}=0$}.
+
+ההצגה \L{$z=re^{i\varphi}$} עם \L{$\varphi\in[0,2\pi)$} יחידה, לכן
+השורש מוגדר היטב. אז \L{%
+\[
+\forall v\in V:\quad\sqrt{T}(v)\overset{\text{def}}{=}\sum_{\lambda\in\text{Spec}(T)}\sqrt{\lambda}\cdot P_{\lambda}(v)
+\]
+}%
+ולפי אותו חישוב כמו בריבוע, \L{%
+\[
+\forall v\in V:\quad\sqrt{T}\left(\sqrt{T}(v)\right)=\sum_{\lambda\in\text{Spec}(T)}(\sqrt{\lambda})^{2}\cdot P_{\lambda}(v)=T(v)
+\]
+}%
+
+\begin{rem*}
+כלומר, כדי לחשב פונקציה \L{$f$} של אופרטור נורמלי מספיק למצוא את
+הפירוק הספקטרלי שלו, ולכתוב \L{$f(\lambda)$} במקום \L{$\lambda$}. 
+\end{rem*}
+\begin{rem*}
+יבגני: תרגיל אופייני הוא לקבל אופרטור, לבדוק שהוא נורמלי, לכתוב במפורש
+את הפירוק הספקטרלי שלו )כלומר לחשב את המטריצות של \L{$P_{\lambda}$}
+בבסיס הסטנדרטי(, ואז לחשב בעזרתו למשל את \L{$\sqrt{T}$} או את \L{$e^{T}$}. 
+\end{rem*}
+
+\part{הוכחה של גרסת ההטלות}
+
+\section{הוכחה - התנאים בגרסת ההטלות שקולים}
+
+נוכיח \L{$(\text{I})\Leftrightarrow(\text{II})$}, ואז \L{$(\text{II})\Rightarrow(\text{III})\Rightarrow(\text{I})$}.
+
+לפי יבגני, אפשר לחשוב על המשפט הזה כמסקנה מהגרסה האופרטורית של המשפט
+הספקטרלי המרוכב )הרצאה \L{$15$}(: אלה ניסוחים שונים של אותה תופעה.
+
+\subsection{הוכחה: \L{$(\text{I})\Rightarrow(\text{II})$}}
+\begin{proof}
+נניח ש-\L{$T$} נורמלי, ונרצה להוכיח שקיים בסיס אורתונורמלי של וקטורים
+עצמיים של \L{$T$}.
+
+1. לפי הגרסה האופרטורית של המשפט הספקטרלי המרוכב )הרצאה \L{$15$}(
+קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$} של
+\L{$V$} כך ש- \L{$M(T,\mathcal{B}_{V},\mathcal{B}_{V})$} אלכסונית,
+עם \L{$\lambda_{1},\dots,\lambda_{n}$} על האלכסון.
+
+2. לכן לכל \L{$1\leq j\leq n$}: \L{%
+\[
+T(e_{j})=0\cdot e_{1}+\dots+\lambda_{j}e_{j}+\dots+0\cdot e_{n}=\lambda_{j}e_{j}
+\]
+}%
+בנוסף, \L{$e_{j}\neq0_{V}$} כי הוא וקטור בבסיס. לכן \L{$e_{1},\dots,e_{n}$}
+הם וקטורים עצמיים של \L{$T$}, כנדרש. 
+\end{proof}
+
+\subsection{הוכחה: \L{$(\text{II})\Rightarrow(\text{I})$}}
+\begin{proof}
+נניח ש- \L{$\mathcal{B}_{V}=(e_{1},\dots,e_{n})$} בסיס אורתונורמלי
+של \L{$V$} כך ש-\L{%
+\[
+\forall1\le j\le n:\quad T(e_{j})=\lambda_{j}e_{j}
+\]
+}%
+ונרצה להוכיח ש- \L{$TT^{*}=T^{*}T$}.
+
+1. \L{$M(T,\mathcal{B}_{V},\mathcal{B}_{V})$} אלכסונית, עם \L{$\lambda_{1},\dots,\lambda_{n}$}
+על האלכסון.
+
+גם המטריצה הצמודה שלה אלכסונית, ומטריצות אלכסוניות מתחלפות: \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})\left(M(T,\mathcal{B}_{V},\mathcal{B}_{V})\right)^{*}=\left(M(T,\mathcal{B}_{V},\mathcal{B}_{V})\right)^{*}M(T,\mathcal{B}_{V},\mathcal{B}_{V})
+\]
+}%
+
+2. הבסיס אורתונורמלי, לכן לפי המשפט שהמטריצה המייצגת של ההעתקה הצמודה
+בבסיסים אורתונורמליים היא המטריצה הצמודה )הרצאה \L{$13$}( \L{$\left(M(T,\mathcal{B}_{V},\mathcal{B}_{V})\right)^{*}=M(T^{*},\mathcal{B}_{V},\mathcal{B}_{V})$}.
+נציב ונקבל \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})M(T^{*},\mathcal{B}_{V},\mathcal{B}_{V})=M(T^{*},\mathcal{B}_{V},\mathcal{B}_{V})M(T,\mathcal{B}_{V},\mathcal{B}_{V})
+\]
+}%
+לפי המשפט שהמטריצה של הרכבה היא מכפלת המטריצות )לינארית \L{$1$},
+הרצאה \L{$19$}(, אלה המטריצות של \L{$TT^{*}$} ושל \L{$T^{*}T$}
+בבסיס \L{$\mathcal{B}_{V}$}. 
+
+ה\textquotedblright ל נקבעת על ידי המטריצה המייצגת שלה )לינארית \L{$1$},
+הרצאה \L{$18$}(, לכן \L{$TT^{*}=T^{*}T$}, כנדרש. 
+\end{proof}
+
+\subsection{הוכחה: \L{$(\text{II})\Rightarrow(\text{III})$}}
+\begin{proof}
+נניח שקיים בסיס אורתונורמלי של \L{$V$} שמורכב מוקטורים עצמיים של
+\L{$T$}, ונרצה להוכיח ש- \L{%
+\[
+\forall v\in V:\quad T(v)=\sum_{\lambda\in\text{Spec}(T)}\lambda\cdot P_{\lambda}(v)
+\]
+}%
+
+1. יהיו \L{$\lambda_{1},\dots,\lambda_{m}$} כל הערכים העצמיים של
+\L{$T$} )שונים זה מזה(, כלומר \L{%
+\[
+\text{Spec}(T)=\{\lambda_{1},\dots,\lambda_{m}\}
+\]
+}%
+
+2. נסדר את הבסיס הנתון לפי הערכים העצמיים )שינוי הסדר לא משנה את זה
+שהוא בסיס אורתונורמלי(: \L{%
+\[
+\mathcal{B}_{V}=(\underbrace{e_{1}^{(1)},\dots,e_{n_{1}}^{(1)}}_{\lambda_{1}},\underbrace{e_{1}^{(2)},\dots,e_{n_{2}}^{(2)}}_{\lambda_{2}},\dots,\underbrace{e_{1}^{(m)},\dots,e_{n_{m}}^{(m)}}_{\lambda_{m}})
+\]
+}%
+כאשר \L{$n_{1}+n_{2}+\dots+n_{m}=n$} ו- \L{%
+\[
+\forall1\leq l\leq m,\ \forall1\leq j\leq n_{l}:\quad T(e_{j}^{(l)})=\lambda_{l}e_{j}^{(l)}
+\]
+}%
+
+3. יש ל-\L{$V$} בסיס של וקטורים עצמיים של \L{$T$}, לכן לפי המשפט
+על התנאים השקולים ללכסינות )הרצאה \L{$7$}( \L{%
+\[
+V=\text{Null}(T-\lambda_{1}I)\oplus\dots\oplus\text{Null}(T-\lambda_{m}I)
+\]
+}%
+
+\textcolor{teal}{לכל \L{$1\leq l\leq m$} הוקטורים \L{$e_{1}^{(l)},\dots,e_{n_{l}}^{(l)}$}
+בת\textquotedblright ל ונמצאים ב-\L{$\text{Null}(T-\lambda_{l}I)$},
+לכן המימד שלו הוא לפחות \L{$n_{l}$}.}
+
+\textcolor{teal}{סכום המימדים של המרחבים העצמיים הוא \L{$n=n_{1}+\dots+n_{m}$},
+לכן יש שוויון לכל \L{$l$}.}
+
+מכאן שלכל \L{$1\leq l\leq m$} \L{%
+\[
+\text{Null}(T-\lambda_{l}I)=\text{Span}(e_{1}^{(l)},\dots,e_{n_{l}}^{(l)})
+\]
+}%
+
+4. יהי \L{$v\in V$}. אז קיימים \L{$v^{(1)}\in\text{Null}(T-\lambda_{1}I),\dots,v^{(m)}\in\text{Null}(T-\lambda_{m}I)$}
+יחידים כך ש- \L{%
+\[
+v=v^{(1)}+\dots+v^{(m)}
+\]
+}%
+יהי \L{$1\leq l\leq m$}. הבסיס \L{$\mathcal{B}_{V}$} אורתונורמלי,
+לכן לפי שלב \L{$3$} המרחבים העצמיים מאונכים זה לזה, ו- \L{$v-v^{(l)}$}
+מאונך לכל וקטור ב-\L{$\text{Null}(T-\lambda_{l}I)$}.
+
+לכן לפי ההגדרה של אופרטור ההטלה )הרצאה \L{$12$}( \L{%
+\[
+P_{\lambda_{l}}(v)=v^{(l)}
+\]
+}%
+
+5. נחשב: \L{%
+\begin{align*}
+T(v) & =T(v^{(1)}+\dots+v^{(m)})=T(v^{(1)})+\dots+T(v^{(m)})\\
+ & =\lambda_{1}v^{(1)}+\dots+\lambda_{m}v^{(m)}=\lambda_{1}\cdot P_{\lambda_{1}}(v)+\dots+\lambda_{m}\cdot P_{\lambda_{m}}(v)\\
+ & =\sum_{l=1}^{m}\lambda_{l}\cdot P_{\lambda_{l}}(v)=\sum_{\lambda\in\text{Spec}(T)}\lambda\cdot P_{\lambda}(v)
+\end{align*}
+}%
+זה נכון לכל \L{$v\in V$}, כלומר \L{$(\text{III})$} מתקיים, כנדרש. 
+\end{proof}
+
+\subsection{הוכחה: \L{$(\text{III})\Rightarrow(\text{I})$}}
+\begin{proof}
+נסמן \L{$\text{Spec}(T)=\{\lambda_{1},\dots,\lambda_{m}\}$}. 
+
+נניח ש- \L{%
+\[
+\forall v\in V:\quad T(v)=\sum_{l=1}^{m}\lambda_{l}\cdot P_{\lambda_{l}}(v)
+\]
+}%
+ונרצה להוכיח ש- \L{$TT^{*}=T^{*}T$}, כלומר \L{%
+\[
+\forall v\in V:\quad T\left(T^{*}(v)\right)=T^{*}\left(T(v)\right)
+\]
+}%
+
+1. יהי \L{$1\leq l\leq m$}, ונסמן \L{$U=\text{Null}(T-\lambda_{l}I)$}.
+
+לפי המשפט \L{$V=U\oplus U^{\perp}$} )הרצאה \L{$12$}( ולפי המסקנה
+על קיום בסיס אורתונורמלי )הרצאה \L{$10$}(, יש ל-\L{$V$} בסיס אורתונורמלי
+שמורכב מבסיס אורתונורמלי של \L{$U$} ואחריו בסיס אורתונורמלי של \L{$U^{\perp}$}.
+
+לפי הטענה על התכונות של אופרטור ההטלה )הרצאה \L{$12$}( בבסיס הזה
+המטריצה של \L{$P_{\lambda_{l}}$} אלכסונית, עם \L{$1$} או \L{$0$}
+בכל מקום על האלכסון, לכן היא שווה למטריצה הצמודה שלה.
+
+לפי המשפט שהמטריצה המייצגת של ההעתקה הצמודה בבסיסים אורתונורמליים
+היא המטריצה הצמודה )הרצאה \L{$13$}( זו גם המטריצה של \L{$P_{\lambda_{l}}^{*}$}.
+
+ה\textquotedblright ל נקבעת על ידי המטריצה המייצגת שלה )לינארית \L{$1$},
+הרצאה \L{$18$}(, לכן \L{%
+\[
+P_{\lambda_{l}}^{*}=P_{\lambda_{l}}
+\]
+}%
+
+2. יהיו \L{$1\leq l\leq m$} ו- \L{$v\in V$}, ונסמן \L{$u=P_{\lambda_{l}}(v)$}. 
+
+אז \L{$u\in\text{Null}(T-\lambda_{l}I)$} ו- \L{$P_{\lambda_{l}}(u)=u$},
+לכן לפי ההנחה \L{%
+\[
+\lambda_{l}u=T(u)=\lambda_{l}u+\sum_{j\neq l}\lambda_{j}\cdot P_{\lambda_{j}}(u)
+\]
+}%
+\L{%
+\[
+\therefore\quad\sum_{j\neq l}\lambda_{j}\cdot P_{\lambda_{j}}(u)=0_{V}
+\]
+}%
+המחובר ה-\L{$j$} נמצא ב-\L{$\text{Null}(T-\lambda_{j}I)$}, לכן לפי
+המשפט שוקטורים עצמיים השייכים לערכים עצמיים שונים הם בת\textquotedblright ל
+)הרצאה \L{$2$}(, כל המחוברים הם \L{$0_{V}$}. כלומר \L{%
+\[
+(**)\quad\forall v\in V,\ \forall j\neq l:\quad\lambda_{j}\cdot P_{\lambda_{j}}\left(P_{\lambda_{l}}(v)\right)=0_{V}
+\]
+}%
+
+3. יהיו \L{$j\neq l$} ו- \L{$v\in V$}. נרצה להוכיח ש- \L{$P_{\lambda_{j}}\left(P_{\lambda_{l}}(v)\right)=0_{V}$}.
+
+אם \L{$\lambda_{j}\neq0$}, זה נובע מ-\L{$(**)$}.
+
+אם \L{$\lambda_{j}=0$}, אז \L{$\lambda_{l}\neq0$}, ולפי \L{$(**)$}
+בתפקידים הפוכים \L{%
+\[
+\forall w\in V:\quad P_{\lambda_{l}}\left(P_{\lambda_{j}}(w)\right)=0_{V}
+\]
+}%
+לכן לפי שלב \L{$1$}, לכל \L{$w\in V$}: \L{%
+\[
+\left\langle P_{\lambda_{j}}\left(P_{\lambda_{l}}(v)\right),w\right\rangle =\left\langle P_{\lambda_{l}}(v),P_{\lambda_{j}}(w)\right\rangle =\left\langle v,P_{\lambda_{l}}\left(P_{\lambda_{j}}(w)\right)\right\rangle =\langle v,0_{V}\rangle=0
+\]
+}%
+הוקטור \L{$P_{\lambda_{j}}\left(P_{\lambda_{l}}(v)\right)$} מאונך
+לכל וקטור ב-\L{$V$}, ובפרט לעצמו, לכן הוא \L{$0_{V}$}.
+
+בנוסף, לפי הטענה על התכונות של אופרטור ההטלה )הרצאה \L{$12$}( \L{$P_{\lambda_{l}}\left(P_{\lambda_{l}}(v)\right)=P_{\lambda_{l}}(v)$},
+לכן \L{%
+\[
+\forall v\in V,\ \forall1\leq j,l\leq m:\quad P_{\lambda_{j}}\left(P_{\lambda_{l}}(v)\right)=\delta_{j,l}\cdot P_{\lambda_{l}}(v)
+\]
+}%
+
+4. לפי שלב \L{$1$} ולפי הטענה על התכונות של \L{$T^{*}$} )הרצאה \L{$13$}(
+\L{%
+\[
+\forall v\in V:\quad T^{*}(v)=\sum_{l=1}^{m}\overline{\lambda_{l}}\cdot P_{\lambda_{l}}^{*}(v)=\sum_{l=1}^{m}\overline{\lambda_{l}}\cdot P_{\lambda_{l}}(v)
+\]
+}%
+
+5. יהי \L{$v\in V$}. נחשב: \L{%
+\begin{align*}
+T\left(T^{*}(v)\right) & =\sum_{j=1}^{m}\lambda_{j}\cdot P_{\lambda_{j}}\left(\sum_{l=1}^{m}\overline{\lambda_{l}}\cdot P_{\lambda_{l}}(v)\right)=\sum_{j,l=1}^{m}\lambda_{j}\overline{\lambda_{l}}\cdot\underbrace{P_{\lambda_{j}}\left(P_{\lambda_{l}}(v)\right)}_{\delta_{j,l}\cdot P_{\lambda_{l}}(v)}\\
+ & \underset{(1)}{=}\sum_{l=1}^{m}|\lambda_{l}|^{2}\cdot P_{\lambda_{l}}(v)=\sum_{\lambda\in\text{Spec}(T)}|\lambda|^{2}\cdot P_{\lambda}(v)
+\end{align*}
+}%
+\L{%
+\begin{align*}
+T^{*}\left(T(v)\right) & =\sum_{l=1}^{m}\overline{\lambda_{l}}\cdot P_{\lambda_{l}}\left(\sum_{j=1}^{m}\lambda_{j}\cdot P_{\lambda_{j}}(v)\right)=\sum_{j,l=1}^{m}\lambda_{j}\overline{\lambda_{l}}\cdot\underbrace{P_{\lambda_{l}}\left(P_{\lambda_{j}}(v)\right)}_{\delta_{l,j}\cdot P_{\lambda_{l}}(v)}\\
+ & \underset{(1)}{=}\sum_{l=1}^{m}|\lambda_{l}|^{2}\cdot P_{\lambda_{l}}(v)=\sum_{\lambda\in\text{Spec}(T)}|\lambda|^{2}\cdot P_{\lambda}(v)
+\end{align*}
+}%
+
+\L{$(1)$} כאשר \L{$j\neq l$} המחובר מתאפס, לכן נשארים רק \L{$m$}
+המחוברים שבהם \L{$j=l$}.
+
+קיבלנו \L{%
+\[
+\forall v\in V:\quad T\left(T^{*}(v)\right)=T^{*}\left(T(v)\right)
+\]
+}%
+כלומר \L{$TT^{*}=T^{*}T$}, כנדרש. 
+\end{proof}
+\begin{rem*}
+בדרך קיבלנו נוסחה: אם \L{$T$} נורמלי, אז \L{%
+\[
+\forall v\in V:\quad T\left(T^{*}(v)\right)=T^{*}\left(T(v)\right)=\sum_{\lambda\in\text{Spec}(T)}|\lambda|^{2}\cdot P_{\lambda}(v)
+\]
+}%
+\end{rem*}
+
+\part{דוגמה לפירוק ספקטרלי}
+
+\section{דוגמה - הפירוק הספקטרלי של \L{$T\left((z_{1},z_{2})\right)=(-z_{2},z_{1})$}}
+\begin{problem*}
+\L{%
+\[
+V=\mathbb{C}^{2}=\left\{ (z_{1},z_{2})\ \middle|\ z_{1},z_{2}\in\mathbb{C}\right\} 
+\]
+}%
+עם המכפלה הפנימית הסטנדרטית \L{%
+\[
+\langle(z_{1},z_{2}),(w_{1},w_{2})\rangle=z_{1}\overline{w_{1}}+z_{2}\overline{w_{2}}
+\]
+}%
+נגדיר \L{$T\in\mathcal{L}(\mathbb{C}^{2})$} על ידי \L{%
+\[
+T\left((z_{1},z_{2})\right)=(-z_{2},z_{1})
+\]
+}%
+
+)א( הציגו את \L{$T$} בצורה \L{%
+\[
+T(v)=\sum\limits_{\lambda\in\text{Spec}(T)}\lambda\cdot P_{\lambda}(v)
+\]
+}%
+וחשבו את \L{$M(P_{\lambda},\mathcal{B}_{V},\mathcal{B}_{V})$} כאשר
+\L{$\mathcal{B}_{V}=((1,0),(0,1))$}.
+
+)ב( חשבו את \L{$\sqrt{T}$}. 
+\end{problem*}
+\begin{rem*}
+יבגני: מהנוסחה \L{$T(v)=\sum\limits_{\lambda\in\text{Spec}(T)}\lambda\cdot P_{\lambda}(v)$}
+אפשר לחשוב שהכל תלוי רק בערכים העצמיים, אבל הוקטורים העצמיים נמצאים
+בתוך \L{$P_{\lambda}$}: זו ההטלה על המרחב שהם פורשים.
+
+לכן תמיד מתחילים מחישוב של הערכים העצמיים ושל הוקטורים העצמיים. 
+\end{rem*}
+\begin{sol*}
+1. נסמן \L{$e_{1}=(1,0)$} ו- \L{$e_{2}=(0,1)$}.
+
+אז \L{$T(e_{1})=e_{2}$} ו- \L{$T(e_{2})=-e_{1}$}, לכן \L{%
+\[
+M(T,\mathcal{B}_{V},\mathcal{B}_{V})=\begin{pmatrix}0 & -1\\
+1 & 0
+\end{pmatrix}
+\]
+}%
+הבסיס הסטנדרטי אורתונורמלי, לכן לפי המשפט שהמטריצה המייצגת של ההעתקה
+הצמודה בבסיסים אורתונורמליים היא המטריצה הצמודה )הרצאה \L{$13$}(
+המטריצה של \L{$T^{*}$} היא המטריצה הצמודה, ומתקיים \L{%
+\[
+\underbrace{\begin{pmatrix}0 & -1\\
+1 & 0
+\end{pmatrix}\begin{pmatrix}0 & 1\\
+-1 & 0
+\end{pmatrix}}_{I_{2}}=\underbrace{\begin{pmatrix}0 & 1\\
+-1 & 0
+\end{pmatrix}\begin{pmatrix}0 & -1\\
+1 & 0
+\end{pmatrix}}_{I_{2}}
+\]
+}%
+כלומר \L{$TT^{*}=T^{*}T$}.
+
+\L{$T$} נורמלי, לכן לפי גרסת ההטלות של המשפט הספקטרלי המרוכב יש לו
+פירוק ספקטרלי.
+
+2. נחשב את הערכים העצמיים: \L{%
+\[
+\det\left(\lambda I_{2}-M(T,\mathcal{B}_{V},\mathcal{B}_{V})\right)=\det\begin{pmatrix}\lambda & 1\\
+-1 & \lambda
+\end{pmatrix}=\lambda^{2}+1=0
+\]
+}%
+\L{%
+\[
+\therefore\quad\lambda_{1}=i,\quad\lambda_{2}=-i
+\]
+}%
+
+3. נחשב את הוקטורים העצמיים: \L{%
+\[
+\begin{pmatrix}0 & -1\\
+1 & 0
+\end{pmatrix}\begin{pmatrix}x\\
+y
+\end{pmatrix}=i\begin{pmatrix}x\\
+y
+\end{pmatrix}\iff y=-ix
+\]
+}%
+\L{%
+\[
+\begin{pmatrix}0 & -1\\
+1 & 0
+\end{pmatrix}\begin{pmatrix}x\\
+y
+\end{pmatrix}=-i\begin{pmatrix}x\\
+y
+\end{pmatrix}\iff y=ix
+\]
+}%
+נבחר \L{$x=\frac{1}{\sqrt{2}}$} כדי שהנורמה תהיה \L{$1$}, ונקבל
+\L{%
+\[
+v_{1}=\left(\frac{1}{\sqrt{2}},-\frac{i}{\sqrt{2}}\right),\quad v_{2}=\left(\frac{1}{\sqrt{2}},\frac{i}{\sqrt{2}}\right)
+\]
+}%
+לפי המשפט על אורתוגונליות של וקטורים עצמיים של אופרטור נורמלי )הרצאה
+\L{$15$}( הם צריכים להיות מאונכים, ואכן \L{%
+\[
+\langle v_{1},v_{2}\rangle=\frac{1}{2}\left(1\cdot\overline{1}+(-i)\cdot\overline{i}\right)=\frac{1}{2}\left(1+(-i)(-i)\right)=0
+\]
+}%
+לכן \L{$\widetilde{\mathcal{B}}_{V}=(v_{1},v_{2})$} הוא בסיס אורתונורמלי
+של וקטורים עצמיים של \L{$T$}.
+
+4. נסמן ב-\L{$M(v,\mathcal{B}_{V})$} את עמודת המקדמים של \L{$v$}
+בבסיס \L{$\mathcal{B}_{V}$}. 
+
+נרצה להוכיח שלכל \L{$j\in\{1,2\}$} \L{%
+\[
+M(P_{\lambda_{j}},\mathcal{B}_{V},\mathcal{B}_{V})=M(v_{j},\mathcal{B}_{V})\cdot\left(M(v_{j},\mathcal{B}_{V})\right)^{*}
+\]
+}%
+לכל \L{$k\in\{1,2\}$} מתקיים \L{%
+\[
+\left(M(v_{j},\mathcal{B}_{V})\right)^{*}\cdot M(v_{k},\mathcal{B}_{V})=\langle v_{k},v_{j}\rangle=\delta_{k,j}
+\]
+}%
+לכן המטריצה שבאגף ימין שולחת את \L{$v_{j}$} לעצמו ואת הוקטור השני
+בבסיס \L{$\widetilde{\mathcal{B}}_{V}$} ל-\L{$0_{V}$}.
+
+גם \L{$P_{\lambda_{j}}$} עושה בדיוק את זה, כי הוא ההטלה על \L{$\text{Span}(v_{j})$}.
+
+לפי המשפט על קיום ויחידות של ה\textquotedblright ל לפי הערכים שלה
+על בסיס )לינארית \L{$1$}, הרצאה \L{$18$}(, השוויון מתקיים.
+
+\textcolor{violet}{אפשר גם: בבסיס \L{$\widetilde{\mathcal{B}}_{V}$}
+המטריצה של \L{$P_{\lambda_{1}}$} היא \L{$\begin{pmatrix}1 & 0\\
+0 & 0
+\end{pmatrix}$}, ומשם עוברים לבסיס \L{$\mathcal{B}_{V}$}. הקיצור כאן עובד כי כל
+מרחב עצמי הוא ממימד \L{$1$}.}
+
+5. נחשב: \L{%
+\begin{align*}
+M(P_{\lambda_{1}},\mathcal{B}_{V},\mathcal{B}_{V}) & =\underbrace{\begin{pmatrix}\frac{1}{\sqrt{2}}\\
+-\frac{i}{\sqrt{2}}
+\end{pmatrix}}_{M(v_{1},\mathcal{B}_{V})}\underbrace{\begin{pmatrix}\frac{1}{\sqrt{2}} & \frac{i}{\sqrt{2}}\end{pmatrix}}_{\left(M(v_{1},\mathcal{B}_{V})\right)^{*}}=\begin{pmatrix}\frac{1}{2} & \frac{i}{2}\\
+-\frac{i}{2} & \frac{1}{2}
+\end{pmatrix}=\frac{1}{2}\begin{pmatrix}1 & i\\
+-i & 1
+\end{pmatrix}\\
+M(P_{\lambda_{2}},\mathcal{B}_{V},\mathcal{B}_{V}) & =\underbrace{\begin{pmatrix}\frac{1}{\sqrt{2}}\\
+\frac{i}{\sqrt{2}}
+\end{pmatrix}}_{M(v_{2},\mathcal{B}_{V})}\underbrace{\begin{pmatrix}\frac{1}{\sqrt{2}} & -\frac{i}{\sqrt{2}}\end{pmatrix}}_{\left(M(v_{2},\mathcal{B}_{V})\right)^{*}}=\begin{pmatrix}\frac{1}{2} & -\frac{i}{2}\\
+\frac{i}{2} & \frac{1}{2}
+\end{pmatrix}=\frac{1}{2}\begin{pmatrix}1 & -i\\
+i & 1
+\end{pmatrix}
+\end{align*}
+}%
+
+6. לכן הפירוק הספקטרלי הוא \L{%
+\[
+\forall v\in V:\quad T(v)=i\cdot P_{\lambda_{1}}(v)+(-i)\cdot P_{\lambda_{2}}(v)
+\]
+}%
+ובמטריצות \L{%
+\[
+\begin{pmatrix}0 & -1\\
+1 & 0
+\end{pmatrix}=i\cdot\frac{1}{2}\begin{pmatrix}1 & i\\
+-i & 1
+\end{pmatrix}+(-i)\cdot\frac{1}{2}\begin{pmatrix}1 & -i\\
+i & 1
+\end{pmatrix}
+\]
+}%
+
+\textcolor{teal}{את סעיף )ב( יבגני לא הספיק לפתור בהרצאה. הפתרון נמצא
+בנספח.} 
+\end{sol*}
+
+\part{נספח - מהרשומות של יבגני}
+
+\section{דוגמה - חישוב \L{$\sqrt{T}$} בדוגמה שבהרצאה}
+\begin{sol*}
+נפתור את סעיף )ב( של הדוגמה.
+
+1. ראינו ש- \L{%
+\[
+\forall v\in V:\quad T(v)=i\cdot P_{\lambda_{1}}(v)+(-i)\cdot P_{\lambda_{2}}(v)
+\]
+}%
+לכן לפי ההגדרה של \L{$\sqrt{T}$} \L{%
+\[
+\forall v\in V:\quad\sqrt{T}(v)=\sqrt{i}\cdot P_{\lambda_{1}}(v)+\sqrt{-i}\cdot P_{\lambda_{2}}(v)
+\]
+}%
+
+2. \L{$i=e^{\frac{i\pi}{2}}$} ו- \L{$-i=e^{\frac{3i\pi}{2}}$}, והזוויות
+האלה ב- \L{$[0,2\pi)$}, לכן \L{%
+\[
+\forall v\in V:\quad\sqrt{T}(v)=e^{\frac{i\pi}{4}}\cdot P_{\lambda_{1}}(v)+e^{\frac{3i\pi}{4}}\cdot P_{\lambda_{2}}(v)
+\]
+}%
+ובבסיס הסטנדרטי \L{%
+\begin{align*}
+M(\sqrt{T},\mathcal{B}_{V},\mathcal{B}_{V}) & =\frac{1+i}{\sqrt{2}}\cdot\frac{1}{2}\begin{pmatrix}1 & i\\
+-i & 1
+\end{pmatrix}+\frac{-1+i}{\sqrt{2}}\cdot\frac{1}{2}\begin{pmatrix}1 & -i\\
+i & 1
+\end{pmatrix}\\
+ & =\frac{i}{\sqrt{2}}\begin{pmatrix}1 & 1\\
+-1 & 1
+\end{pmatrix}
+\end{align*}
+}%
+\end{sol*}
+
+\section{המשפט הספקטרלי המרוכב - הגרסה המטריציאלית}
+\begin{thm*}
+\L{$(\text{Matrix version of the complex spectral theorem})$}
+
+תהי \L{%
+\[
+A=(a_{i,j})_{1\leq i,j\leq n}=\begin{pmatrix}a_{1,1} & \cdots & a_{1,n}\\
+\vdots &  & \vdots\\
+a_{n,1} & \cdots & a_{n,n}
+\end{pmatrix}\in\text{Mat}(n\times n,\mathbb{C})
+\]
+}%
+אז התנאים הבאים שקולים:
+
+\L{$(\text{I})$} \L{$A$} מטריצה נורמלית, כלומר \L{%
+\[
+AA^{*}=A^{*}A
+\]
+}%
+
+\L{$(\text{II})$} קיימות מטריצה אוניטרית \L{$U\in\text{Mat}(n\times n,\mathbb{C})$}
+ומטריצה אלכסונית \L{$D\in\text{Mat}(n\times n,\mathbb{C})$} כך ש-
+\L{%
+\[
+A=UDU^{*},\quad D=\begin{pmatrix}\lambda_{1} &  & 0\\
+ & \ddots\\
+0 &  & \lambda_{n}
+\end{pmatrix}
+\]
+}%
+\end{thm*}
+
+\subsection{הוכחה: \L{$(\text{II})\Rightarrow(\text{I})$}}
+\begin{proof}
+נניח ש- \L{$A=UDU^{*}$}, ונרצה להוכיח ש- \L{$AA^{*}=A^{*}A$}.
+
+\L{$A^{*}=UD^{*}U^{*}$} ו- \L{$U^{*}U=I_{n}$}, ומטריצות אלכסוניות
+מתחלפות, לכן \L{%
+\begin{align*}
+AA^{*} & =(UDU^{*})(UD^{*}U^{*})=UDD^{*}U^{*}\\
+ & =UD^{*}DU^{*}=(UD^{*}U^{*})(UDU^{*})=A^{*}A
+\end{align*}
+}%
+כנדרש. 
+\end{proof}
+
+\subsection{הוכחה: \L{$(\text{I})\Rightarrow(\text{II})$}}
+\begin{proof}
+נניח ש- \L{$AA^{*}=A^{*}A$}, ונרצה למצוא \L{$U$} ו-\L{$D$} כמו
+ב-\L{$(\text{II})$}.
+
+1. יהי \L{$(V,\langle\cdot,\cdot\rangle)$} מרחב מכפלה פנימית מעל
+\L{$\mathbb{C}$} כך ש- \L{$\dim V=n$}, ויהי \L{$\widetilde{\mathcal{B}}_{V}=(\tilde{e}_{1},\dots,\tilde{e}_{n})$}
+בסיס אורתונורמלי שלו. נגדיר \L{$T\in\mathcal{L}(V)$} על ידי \L{%
+\[
+\forall1\leq j\leq n:\quad T(\tilde{e}_{j})=\sum_{i=1}^{n}a_{i,j}\tilde{e}_{i}
+\]
+}%
+אז \L{$M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=A$}.
+
+2. הבסיס אורתונורמלי, לכן לפי המשפט שהמטריצה המייצגת של ההעתקה הצמודה
+בבסיסים אורתונורמליים היא המטריצה הצמודה )הרצאה \L{$13$}( המטריצה
+של \L{$T^{*}$} בבסיס הזה היא \L{$A^{*}$}.
+
+לפי המשפט שהמטריצה של הרכבה היא מכפלת המטריצות )לינארית \L{$1$},
+הרצאה \L{$19$}(, המטריצות של \L{$TT^{*}$} ושל \L{$T^{*}T$} הן \L{$AA^{*}$}
+ו-\L{$A^{*}A$}, והן שוות לפי ההנחה. ה\textquotedblright ל נקבעת על
+ידי המטריצה המייצגת שלה )לינארית \L{$1$}, הרצאה \L{$18$}(, לכן \L{$TT^{*}=T^{*}T$},
+כלומר \L{$T$} נורמלי.
+
+3. לפי הגרסה האופרטורית של המשפט הספקטרלי המרוכב )הרצאה \L{$15$}(
+קיים בסיס אורתונורמלי \L{$\mathcal{B}_{V}$} של \L{$V$} כך ש- \L{$M(T,\mathcal{B}_{V},\mathcal{B}_{V})=D$}
+אלכסונית.
+
+4. נסמן \L{$U=M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})$}.
+
+לפי המשפט שמטריצת מעבר בין בסיסים אורתונורמליים היא אוניטרית )הרצאה
+\L{$15$}(, \L{$U$} אוניטרית ו- \L{$U^{-1}=U^{*}$}. 
+
+לפי נוסחת החלפת הבסיס )התזכורת מלינארית \L{$1$} בהרצאה \L{$15$}(
+\L{%
+\[
+A=M(T,\widetilde{\mathcal{B}}_{V},\widetilde{\mathcal{B}}_{V})=\underbrace{M(I,\mathcal{B}_{V},\widetilde{\mathcal{B}}_{V})}_{U}\cdot\underbrace{M(T,\mathcal{B}_{V},\mathcal{B}_{V})}_{D}\cdot\underbrace{M(I,\widetilde{\mathcal{B}}_{V},\mathcal{B}_{V})}_{U^{*}}
+\]
+}%
+כנדרש. 
+\end{proof}
+
+\section{משפט - העמודות של \L{$U$} הן בסיס אורתונורמלי של וקטורים עצמיים
+של \L{$A$}}
+\begin{thm*}
+תהי \L{$A\in\text{Mat}(n\times n,\mathbb{C})$} נורמלית, ונרשום \L{$A=UDU^{*}$}
+כמו במשפט הקודם.
+
+נסמן ב-\L{$u_{1},\dots,u_{n}$} את העמודות של \L{$U$}. אז:
+
+\L{$(\text{I})$} לכל \L{$1\leq j\leq n$}: \L{%
+\[
+Au_{j}=\lambda_{j}u_{j}
+\]
+}%
+
+\L{$(\text{II})$} עם המכפלה הפנימית הסטנדרטית על \L{$\mathbb{C}^{n}$},
+לכל \L{$1\leq j,k\leq n$}: \L{%
+\[
+\langle u_{j},u_{k}\rangle=\delta_{j,k}
+\]
+}%
+\end{thm*}
+\begin{proof}
+1. נכפול את \L{$A=UDU^{*}$} מימין ב-\L{$U$}.
+
+\L{$U^{*}U=I_{n}$}, לכן \L{$AU=UD$}.
+
+יהי \L{$1\leq j\leq n$}. 
+
+העמודה ה-\L{$j$} של \L{$AU$} היא \L{$Au_{j}$}, והעמודה ה-\L{$j$}
+של \L{$UD$} היא \L{$\lambda_{j}u_{j}$}, לכן \L{$Au_{j}=\lambda_{j}u_{j}$}.
+
+2. יהיו \L{$1\leq j,k\leq n$}. האיבר של \L{$U^{*}U$} במקום \L{$(k,j)$}
+הוא השורה ה-\L{$k$} של \L{$U^{*}$} כפול העמודה ה-\L{$j$} של \L{$U$},
+כלומר \L{$u_{k}^{*}u_{j}=\langle u_{j},u_{k}\rangle$}.
+
+\L{$U^{*}U=I_{n}$}, לכן \L{$\langle u_{j},u_{k}\rangle=\delta_{j,k}$},
+כנדרש. 
+\end{proof}
+\begin{rem*}
+לפי \L{$(\text{II})$} הרשימה \L{$(u_{1},\dots,u_{n})$} אורתונורמלית,
+לכן לפי הטענה שכל רשימה אורתונורמלית היא בת\textquotedblright ל )הרצאה
+\L{$10$}( היא בת\textquotedblright ל. 
+
+אלה \L{$n$} וקטורים ב-\L{$\mathbb{C}^{n}$}, לכן הם בסיס אורתונורמלי
+של \L{$\mathbb{C}^{n}$}, ולפי \L{$(\text{I})$} כולם וקטורים עצמיים
+של \L{$A$}. 
+\end{rem*}
+
+\section{דוגמה - שורש של אופרטור שאינו נורמלי}
+
+נגדיר \L{$T\in\mathcal{L}(\mathbb{C}^{3})$}, עם המכפלה הפנימית הסטנדרטית,
+על ידי \L{%
+\[
+T\left((z_{1},z_{2},z_{3})\right)=(z_{3},0,0)
+\]
+}%
+הבסיס הסטנדרטי אורתונורמלי, לכן לפי המשפט שהמטריצה המייצגת של ההעתקה
+הצמודה בבסיסים אורתונורמליים היא המטריצה הצמודה )הרצאה \L{$13$}(
+המטריצה של \L{$T^{*}$} היא המטריצה הצמודה. המטריצות של \L{$TT^{*}$}
+ושל \L{$T^{*}T$} הן \L{%
+\[
+\begin{pmatrix}0 & 0 & 1\\
+0 & 0 & 0\\
+0 & 0 & 0
+\end{pmatrix}\begin{pmatrix}0 & 0 & 0\\
+0 & 0 & 0\\
+1 & 0 & 0
+\end{pmatrix}=\begin{pmatrix}1 & 0 & 0\\
+0 & 0 & 0\\
+0 & 0 & 0
+\end{pmatrix}
+\]
+}%
+\L{%
+\[
+\begin{pmatrix}0 & 0 & 0\\
+0 & 0 & 0\\
+1 & 0 & 0
+\end{pmatrix}\begin{pmatrix}0 & 0 & 1\\
+0 & 0 & 0\\
+0 & 0 & 0
+\end{pmatrix}=\begin{pmatrix}0 & 0 & 0\\
+0 & 0 & 0\\
+0 & 0 & 1
+\end{pmatrix}
+\]
+}%
+לכן \L{$TT^{*}\neq T^{*}T$}, כלומר \L{$T$} לא נורמלי, ולפי גרסת
+ההטלות של המשפט הספקטרלי המרוכב אין לו פירוק ספקטרלי. למרות זאת יש
+לו שורש: אם \L{%
+\[
+R\left((z_{1},z_{2},z_{3})\right)=(z_{2},z_{3},0)
+\]
+}%
+אז \L{%
+\[
+R\left(R\left((z_{1},z_{2},z_{3})\right)\right)=R\left((z_{2},z_{3},0)\right)=(z_{3},0,0)=T\left((z_{1},z_{2},z_{3})\right)
+\]
+}%
+
+\end{document}
